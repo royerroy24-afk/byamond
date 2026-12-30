@@ -1,0 +1,465 @@
+{
+  "treatments": [
+    {
+      "slug": "bioestimulacion-colageno",
+      "title": "Bioestimulación de Colágeno",
+      "cat": "Calidad de Piel",
+      "source_dir": "BIOESTIMULACION DE COLÁGENO",
+      "photos": [
+        {
+          "orig": "B99EF406-EB73-40CF-A7A3-30E02F439588.JPG",
+          "web": "assets/casos/bioestimulacion-colageno/01-b99ef406-eb73-40cf-a7a3-30e02f439588.webp",
+          "w": 1170,
+          "h": 1019,
+          "ratio": 1.15,
+          "kb": 89.6,
+          "needs_mask": false
+        },
+        {
+          "orig": "E09140D7-BFAD-49D7-A7C6-B1ECB9A7AE11.JPG",
+          "web": "assets/casos/bioestimulacion-colageno/02-e09140d7-bfad-49d7-a7c6-b1ecb9a7ae11.webp",
+          "w": 1170,
+          "h": 1163,
+          "ratio": 1.01,
+          "kb": 71.0,
+          "needs_mask": false
+        },
+        {
+          "orig": "IMG_3880.PNG",
+          "web": "assets/casos/bioestimulacion-colageno/03-img-3880.webp",
+          "w": 1119,
+          "h": 1400,
+          "ratio": 0.8,
+          "kb": 140.4,
+          "needs_mask": false
+        },
+        {
+          "orig": "IMG_4351.JPG.jpeg",
+          "web": "assets/casos/bioestimulacion-colageno/04-img-4351-jpg.webp",
+          "w": 1051,
+          "h": 1400,
+          "ratio": 0.75,
+          "kb": 104.4,
+          "needs_mask": false
+        },
+        {
+          "orig": "IMG_4356.JPG.jpeg",
+          "web": "assets/casos/bioestimulacion-colageno/05-img-4356-jpg.webp",
+          "w": 787,
+          "h": 980,
+          "ratio": 0.8,
+          "kb": 71.5,
+          "needs_mask": false
+        }
+      ]
+    },
+    {
+      "slug": "escultura-labial",
+      "title": "Escultura Labial",
+      "cat": "Contorno Facial",
+      "source_dir": "ESCULTURA LABIAL",
+      "photos": [
+        {
+          "orig": "ANTES FOTO 1 .HEIC",
+          "web": "assets/casos/escultura-labial/01-antes-foto-1.webp",
+          "w": 1400,
+          "h": 482,
+          "ratio": 2.9,
+          "kb": 40.5,
+          "needs_mask": false
+        },
+        {
+          "orig": "despues foto 1 .PNG",
+          "web": "assets/casos/escultura-labial/02-despues-foto-1.webp",
+          "w": 1170,
+          "h": 1137,
+          "ratio": 1.03,
+          "kb": 62.8,
+          "needs_mask": false
+        },
+        {
+          "orig": "IMG_3333.JPG.jpeg",
+          "web": "assets/casos/escultura-labial/03-img-3333-jpg.webp",
+          "w": 787,
+          "h": 924,
+          "ratio": 0.85,
+          "kb": 98.0,
+          "needs_mask": false
+        },
+        {
+          "orig": "IMG_5388.PNG",
+          "web": "assets/casos/escultura-labial/04-img-5388.webp",
+          "w": 1165,
+          "h": 1400,
+          "ratio": 0.83,
+          "kb": 140.9,
+          "needs_mask": false
+        },
+        {
+          "orig": "IMG_5493.PNG",
+          "web": "assets/casos/escultura-labial/05-img-5493.webp",
+          "w": 1170,
+          "h": 1117,
+          "ratio": 1.05,
+          "kb": 156.7,
+          "needs_mask": false
+        },
+        {
+          "orig": "IMG_6576.JPG.jpeg",
+          "web": "assets/casos/escultura-labial/06-img-6576-jpg.webp",
+          "w": 1400,
+          "h": 1400,
+          "ratio": 1.0,
+          "kb": 112.3,
+          "needs_mask": false
+        },
+        {
+          "orig": "IMG_8202.PNG",
+          "web": "assets/casos/escultura-labial/07-img-8202.webp",
+          "w": 1170,
+          "h": 1172,
+          "ratio": 1.0,
+          "kb": 116.5,
+          "needs_mask": false
+        },
+        {
+          "orig": "WhatsApp Image 2025-05-09 at 5.16.13 PM.jpeg",
+          "web": "assets/casos/escultura-labial/08-whatsapp-image-2025-05-09-at-5-16-13-pm.webp",
+          "w": 1170,
+          "h": 1145,
+          "ratio": 1.02,
+          "kb": 143.4,
+          "needs_mask": false
+        },
+        {
+          "orig": "WhatsApp Image 2025-05-09 at 5.16.14 PM.jpeg",
+          "web": "assets/casos/escultura-labial/09-whatsapp-image-2025-05-09-at-5-16-14-pm.webp",
+          "w": 1170,
+          "h": 1147,
+          "ratio": 1.02,
+          "kb": 159.0,
+          "needs_mask": false
+        },
+        {
+          "orig": "WhatsApp Image 2025-05-09 at 5.16.15 PM.jpeg",
+          "web": "assets/casos/escultura-labial/10-whatsapp-image-2025-05-09-at-5-16-15-pm.webp",
+          "w": 1150,
+          "h": 1400,
+          "ratio": 0.82,
+          "kb": 107.4,
+          "needs_mask": false
+        }
+      ]
+    },
+    {
+      "slug": "hydrafacial",
+      "title": "Hydrafacial",
+      "cat": "Calidad de Piel",
+      "source_dir": "HYDRAFACIAL",
+      "photos": [
+        {
+          "orig": "IMG_3473.PNG",
+          "web": "assets/casos/hydrafacial/01-img-3473.webp",
+          "w": 1170,
+          "h": 1198,
+          "ratio": 0.98,
+          "kb": 129.2,
+          "needs_mask": false
+        },
+        {
+          "orig": "IMG_3514.PNG",
+          "web": "assets/casos/hydrafacial/02-img-3514.webp",
+          "w": 1170,
+          "h": 1174,
+          "ratio": 1.0,
+          "kb": 107.7,
+          "needs_mask": false
+        }
+      ]
+    },
+    {
+      "slug": "morpheus-8",
+      "title": "Morpheus 8",
+      "cat": "Remodelación",
+      "source_dir": "MORPHEUS",
+      "photos": [
+        {
+          "orig": "IMG_4778.PNG",
+          "web": "assets/casos/morpheus-8/01-img-4778.webp",
+          "w": 1170,
+          "h": 1034,
+          "ratio": 1.13,
+          "kb": 142.4,
+          "needs_mask": false
+        }
+      ]
+    },
+    {
+      "slug": "rinomodelacion",
+      "title": "Rinomodelación",
+      "cat": "Contorno Facial",
+      "source_dir": "RINOMODELACION",
+      "photos": [
+        {
+          "orig": "IMG_4885.JPG",
+          "web": "assets/casos/rinomodelacion/01-img-4885.webp",
+          "w": 1170,
+          "h": 921,
+          "ratio": 1.27,
+          "kb": 43.7,
+          "needs_mask": false
+        },
+        {
+          "orig": "IMG_5219.JPG.jpeg",
+          "web": "assets/casos/rinomodelacion/02-img-5219-jpg.webp",
+          "w": 787,
+          "h": 840,
+          "ratio": 0.94,
+          "kb": 46.8,
+          "needs_mask": false
+        },
+        {
+          "orig": "IMG_5546.PNG",
+          "web": "assets/casos/rinomodelacion/03-img-5546.webp",
+          "w": 1111,
+          "h": 1400,
+          "ratio": 0.79,
+          "kb": 62.8,
+          "needs_mask": false
+        },
+        {
+          "orig": "IMG_6571.JPG.jpeg",
+          "web": "assets/casos/rinomodelacion/04-img-6571-jpg.webp",
+          "w": 1120,
+          "h": 1400,
+          "ratio": 0.8,
+          "kb": 133.5,
+          "needs_mask": false
+        },
+        {
+          "orig": "IMG_8503.PNG",
+          "web": "assets/casos/rinomodelacion/05-img-8503.webp",
+          "w": 1170,
+          "h": 1012,
+          "ratio": 1.16,
+          "kb": 57.5,
+          "needs_mask": false
+        },
+        {
+          "orig": "IMG_8504.PNG",
+          "web": "assets/casos/rinomodelacion/06-img-8504.webp",
+          "w": 1170,
+          "h": 1009,
+          "ratio": 1.16,
+          "kb": 72.6,
+          "needs_mask": false
+        },
+        {
+          "orig": "TAPAR .JPG",
+          "web": "assets/casos/rinomodelacion/07-tapar.webp",
+          "w": 1400,
+          "h": 1400,
+          "ratio": 1.0,
+          "kb": 50.2,
+          "needs_mask": true
+        },
+        {
+          "orig": "TAPAR .JPG.jpeg",
+          "web": "assets/casos/rinomodelacion/08-tapar-jpg.webp",
+          "w": 1120,
+          "h": 1400,
+          "ratio": 0.8,
+          "kb": 64.1,
+          "needs_mask": true
+        },
+        {
+          "orig": "TAPAR IDENTIDAD .JPG.jpeg",
+          "web": "assets/casos/rinomodelacion/09-tapar-identidad-jpg.webp",
+          "w": 1120,
+          "h": 1400,
+          "ratio": 0.8,
+          "kb": 104.8,
+          "needs_mask": true
+        },
+        {
+          "orig": "TAPAR TAPAR .JPG.jpeg",
+          "web": "assets/casos/rinomodelacion/10-tapar-tapar-jpg.webp",
+          "w": 1400,
+          "h": 1400,
+          "ratio": 1.0,
+          "kb": 72.6,
+          "needs_mask": true
+        }
+      ]
+    },
+    {
+      "slug": "skinbooster",
+      "title": "Skinbooster",
+      "cat": "Calidad de Piel",
+      "source_dir": "SKINBOOSTER",
+      "photos": [
+        {
+          "orig": "IMG_6574.JPG.jpeg",
+          "web": "assets/casos/skinbooster/01-img-6574-jpg.webp",
+          "w": 1120,
+          "h": 1400,
+          "ratio": 0.8,
+          "kb": 143.5,
+          "needs_mask": false
+        }
+      ]
+    },
+    {
+      "slug": "toxina-botulinica",
+      "title": "Toxina Botulínica",
+      "cat": "Expresión",
+      "source_dir": "toxina botulinica",
+      "photos": [
+        {
+          "orig": "ENTRECEJO.JPG.jpeg",
+          "web": "assets/casos/toxina-botulinica/01-entrecejo-jpg.webp",
+          "w": 1120,
+          "h": 1400,
+          "ratio": 0.8,
+          "kb": 143.9,
+          "needs_mask": false
+        },
+        {
+          "orig": "FRENTE .jpeg",
+          "web": "assets/casos/toxina-botulinica/02-frente.webp",
+          "w": 1169,
+          "h": 1182,
+          "ratio": 0.99,
+          "kb": 179.6,
+          "needs_mask": false
+        },
+        {
+          "orig": "FRENTE .JPG.jpeg",
+          "web": "assets/casos/toxina-botulinica/03-frente-jpg.webp",
+          "w": 1400,
+          "h": 1400,
+          "ratio": 1.0,
+          "kb": 153.4,
+          "needs_mask": false
+        },
+        {
+          "orig": "frente hombre ..PNG",
+          "web": "assets/casos/toxina-botulinica/04-frente-hombre.webp",
+          "w": 1125,
+          "h": 1129,
+          "ratio": 1.0,
+          "kb": 176.2,
+          "needs_mask": false
+        },
+        {
+          "orig": "PATAS DE GALLO .jpeg",
+          "web": "assets/casos/toxina-botulinica/05-patas-de-gallo.webp",
+          "w": 1400,
+          "h": 1400,
+          "ratio": 1.0,
+          "kb": 204.1,
+          "needs_mask": false
+        },
+        {
+          "orig": "PATAS DE GALLO 2 .jpeg",
+          "web": "assets/casos/toxina-botulinica/06-patas-de-gallo-2.webp",
+          "w": 1400,
+          "h": 1400,
+          "ratio": 1.0,
+          "kb": 173.3,
+          "needs_mask": false
+        }
+      ]
+    },
+    {
+      "slug": "sonrisa-gingival",
+      "title": "Toxina para Sonrisa Gingival",
+      "cat": "Expresión",
+      "source_dir": "TOXINA PARA SONRISA GINGIVAL",
+      "photos": [
+        {
+          "orig": "ANTES .JPG.jpeg",
+          "web": "assets/casos/sonrisa-gingival/01-antes-jpg.webp",
+          "w": 1170,
+          "h": 574,
+          "ratio": 2.04,
+          "kb": 54.4,
+          "needs_mask": false
+        },
+        {
+          "orig": "ANTES FOTO 1 HEIC.HEIC",
+          "web": "assets/casos/sonrisa-gingival/02-antes-foto-1-heic.webp",
+          "w": 1400,
+          "h": 1050,
+          "ratio": 1.33,
+          "kb": 112.2,
+          "needs_mask": false
+        },
+        {
+          "orig": "ANTES FOTO 2 .HEIC",
+          "web": "assets/casos/sonrisa-gingival/03-antes-foto-2.webp",
+          "w": 1400,
+          "h": 1050,
+          "ratio": 1.33,
+          "kb": 157.0,
+          "needs_mask": false
+        },
+        {
+          "orig": "DESPUES .PNG",
+          "web": "assets/casos/sonrisa-gingival/04-despues.webp",
+          "w": 1170,
+          "h": 573,
+          "ratio": 2.04,
+          "kb": 66.0,
+          "needs_mask": false
+        },
+        {
+          "orig": "despues foto 1 .PNG",
+          "web": "assets/casos/sonrisa-gingival/05-despues-foto-1.webp",
+          "w": 1400,
+          "h": 1050,
+          "ratio": 1.33,
+          "kb": 113.9,
+          "needs_mask": false
+        },
+        {
+          "orig": "DESPUES FOTO 2 .HEIC",
+          "web": "assets/casos/sonrisa-gingival/06-despues-foto-2.webp",
+          "w": 1400,
+          "h": 1050,
+          "ratio": 1.33,
+          "kb": 136.0,
+          "needs_mask": false
+        },
+        {
+          "orig": "IMG_3423.JPG.jpeg",
+          "web": "assets/casos/sonrisa-gingival/07-img-3423-jpg.webp",
+          "w": 1400,
+          "h": 1400,
+          "ratio": 1.0,
+          "kb": 152.9,
+          "needs_mask": false
+        },
+        {
+          "orig": "IMG_3503.PNG",
+          "web": "assets/casos/sonrisa-gingival/08-img-3503.webp",
+          "w": 791,
+          "h": 1400,
+          "ratio": 0.56,
+          "kb": 75.8,
+          "needs_mask": false
+        },
+        {
+          "orig": "IMG_6575.JPG.jpeg",
+          "web": "assets/casos/sonrisa-gingival/09-img-6575-jpg.webp",
+          "w": 1120,
+          "h": 1400,
+          "ratio": 0.8,
+          "kb": 165.3,
+          "needs_mask": false
+        }
+      ]
+    }
+  ],
+  "errors": []
+}
