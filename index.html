@@ -493,10 +493,10 @@
         }
 
         /* =====================================================
-           FONDO DE SEDA VIVA EN MOVIMIENTO CONSTANTE + DESVANECIMIENTO SUAVE AL DESLIZAR
-           - CERO destellos, CERO círculos de luz, CERO opacadores de texto
-           - Dos lienzos sedosos de alta costura (Perla -> Cuarzo Malva) que respiran
-             y se funden suavemente (crossfade) al recorrer la página en PC y celular
+           FONDO EDITORIAL CON MOVIMIENTO REAL AL DESLIZAR (PC Y CELULAR)
+           - Seda Perla <-> Seda Cuarzo-Malva (crossfade suave + paralaje amplio visible)
+           - 2 Ondas translúcidas de organza satinada que se deslizan en profundidad al bajar
+           - CERO destellos, CERO círculos que opaquen el texto
         ====================================================== */
         .bya-backdrop-stage {
             position: fixed;
@@ -509,11 +509,11 @@
         }
         .bya-silk-parallax {
             position: absolute;
-            inset: -14%;
-            width: 128%;
-            height: 128%;
+            inset: -24%;
+            width: 148%;
+            height: 148%;
             will-change: transform;
-            transition: transform 480ms var(--ease-silk);
+            transition: transform 340ms var(--ease-silk);
         }
         .bya-silk-layer {
             position: absolute;
@@ -529,34 +529,55 @@
             max-height: none !important;
             object-fit: cover;
             object-position: center;
+            filter: contrast(1.07) saturate(1.04);
             display: block;
         }
-        /* Fondo 1 (parte superior): Seda perla con movimiento continuo sereno */
         .bya-silk-a {
-            opacity: 0.90;
-            transition: opacity 520ms var(--ease-silk);
-            animation: silkDriftA 22s ease-in-out infinite alternate;
+            opacity: 0.94;
+            transition: opacity 480ms var(--ease-silk);
+            animation: silkDriftA 18s ease-in-out infinite alternate;
         }
-        /* Fondo 2 (al deslizar): Seda cuarzo-malva que aparece con desvanecimiento suave */
         .bya-silk-b {
             opacity: 0;
-            transition: opacity 520ms var(--ease-silk);
-            animation: silkDriftB 26s ease-in-out infinite alternate;
+            transition: opacity 480ms var(--ease-silk);
+            animation: silkDriftB 22s ease-in-out infinite alternate;
         }
         @keyframes silkDriftA {
-            0%   { transform: translate3d(-3.0%, -2.2%, 0) scale(1.03) rotate(-0.55deg); }
-            50%  { transform: translate3d(2.8%, 1.8%, 0) scale(1.08) rotate(0.55deg); }
-            100% { transform: translate3d(-1.5%, 2.8%, 0) scale(1.05) rotate(-0.25deg); }
+            0%   { transform: translate3d(-4.2%, -3.0%, 0) scale(1.03) rotate(-0.9deg); }
+            50%  { transform: translate3d(4.0%, 2.4%, 0) scale(1.09) rotate(0.9deg); }
+            100% { transform: translate3d(-2.2%, 3.6%, 0) scale(1.06) rotate(-0.4deg); }
         }
         @keyframes silkDriftB {
-            0%   { transform: translate3d(2.6%, -2.4%, 0) scale(1.06) rotate(0.5deg); }
-            50%  { transform: translate3d(-2.6%, 2.0%, 0) scale(1.03) rotate(-0.5deg); }
-            100% { transform: translate3d(1.4%, 2.8%, 0) scale(1.08) rotate(0.25deg); }
+            0%   { transform: translate3d(3.8%, -3.2%, 0) scale(1.07) rotate(0.8deg); }
+            50%  { transform: translate3d(-3.8%, 2.6%, 0) scale(1.03) rotate(-0.8deg); }
+            100% { transform: translate3d(2.0%, 3.4%, 0) scale(1.09) rotate(0.4deg); }
         }
-        /* Velo clarificador ultra ligero para que el texto siempre luzca nítido y jamás distraiga */
+        /* Ondas translúcidas de organza satinada que se deslizan en 2 planos al hacer scroll */
+        .bya-satin-wave {
+            position: absolute;
+            left: -15vw;
+            width: 130vw;
+            height: 52vh;
+            pointer-events: none;
+            will-change: transform;
+            transition: transform 280ms var(--ease-silk);
+        }
+        .bya-satin-wave-1 {
+            top: 8vh;
+            transform: translate3d(0, 0, 0);
+        }
+        .bya-satin-wave-2 {
+            bottom: 4vh;
+            transform: translate3d(0, 0, 0);
+        }
+        .bya-satin-wave svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
         .bya-silk-veil {
             position: absolute; inset: 0;
-            background: rgba(255, 253, 251, 0.26);
+            background: rgba(255, 253, 251, 0.16);
         }
 
         .luxe-progress {
@@ -800,6 +821,45 @@
         [data-view="servicios"] .card-luxe .mt-auto {
             margin-top: 1.15rem !important;
         }
+        /* Subtítulos de tarjetas en Servicios diferenciados con píldora blanco-crema/plomo suave y separador */
+        [data-view="servicios"] .card-luxe > div:last-child > div:first-child > span:first-child {
+            display: inline-block !important;
+            padding: 0.34rem 0.78rem !important;
+            border-radius: 9999px !important;
+            background: #F4ECEE !important;
+            border: 1px solid rgba(116, 86, 93, 0.24) !important;
+            color: #543D44 !important;
+            font-size: 9.5px !important;
+            letter-spacing: 0.12em !important;
+            line-height: 1.35 !important;
+            margin-bottom: 0.7rem !important;
+        }
+        [data-view="servicios"] .card-luxe > div:last-child > div:first-child > h4 {
+            padding-bottom: 0.65rem !important;
+            margin-bottom: 0.65rem !important;
+            border-bottom: 1px solid rgba(158, 123, 130, 0.18) !important;
+            color: #231C1F !important;
+        }
+        /* En Máquinas escritorio: las 2 imágenes de equipo llenan la columna sin espacio vacío arriba/abajo */
+        @media (min-width: 1024px) {
+            [data-view="maquinas"] .maq-visual-col {
+                display: flex !important;
+                flex-direction: column !important;
+                gap: 1rem !important;
+            }
+            [data-view="maquinas"] .maq-pair-grid {
+                flex: 1 1 auto !important;
+                align-items: stretch !important;
+                margin-top: 0 !important;
+                margin-bottom: 0 !important;
+                padding-top: 0 !important;
+                padding-bottom: 0 !important;
+                min-height: 360px !important;
+            }
+            [data-view="maquinas"] .maq-pair-grid img.maq-cutout-img {
+                max-height: 290px !important;
+            }
+        }
         [data-view="servicios"] .card-luxe > div:first-child { position: relative; background: #F4ECEE; }
         [data-view="servicios"] .card-luxe > div:first-child::after {
             content: ''; position: absolute; inset: 0;
@@ -936,7 +996,24 @@
         }
         #accesos a.group:hover { transform: translate3d(0, -3px, 0); box-shadow: 0 30px 64px -24px rgb(var(--malva-950-rgb) / 0.22); }
         @media (max-width: 639.98px) {
-            #bentoOdonto { min-height: 172px !important; }
+            /* SOLO EN CELULAR: tarjetas Bento de Inicio más limpias, solo títulos protagonistas sin párrafos largos sobre los rostros */
+            #accesos a.group p {
+                display: none !important;
+            }
+            #accesos a.group {
+                min-height: 228px !important;
+                padding: 1.45rem !important;
+            }
+            #accesos a.group h3 {
+                font-size: 1.6rem !important;
+                line-height: 1.18 !important;
+                margin-top: 0.3rem !important;
+                text-shadow: 0 2px 12px rgba(20, 14, 16, 0.38);
+            }
+            #bentoOdonto h3 {
+                text-shadow: none !important;
+            }
+            #bentoOdonto { min-height: 158px !important; }
         }
         @media (min-width: 768px) and (max-width: 1023.98px) {
             #accesos .grid { grid-auto-rows: auto !important; }
@@ -1207,6 +1284,32 @@
             <div id="byaSilkB" class="bya-silk-layer bya-silk-b">
                 <img src="assets/img/bg-velvet-quartz.webp" alt="" loading="eager" decoding="async">
             </div>
+        </div>
+        <div id="byaWave1" class="bya-satin-wave bya-satin-wave-1">
+            <svg viewBox="0 0 1440 420" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="byaWaveGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#C8A2AE" stop-opacity="0.02" />
+                        <stop offset="35%" stop-color="#B98E9B" stop-opacity="0.16" />
+                        <stop offset="70%" stop-color="#DFB8AA" stop-opacity="0.18" />
+                        <stop offset="100%" stop-color="#C8A2AE" stop-opacity="0.02" />
+                    </linearGradient>
+                </defs>
+                <path d="M0,190 C320,60 580,310 920,175 C1180,75 1330,220 1440,145 L1440,340 C1180,415 860,260 520,350 C260,418 110,300 0,345 Z" fill="url(#byaWaveGrad1)" />
+            </svg>
+        </div>
+        <div id="byaWave2" class="bya-satin-wave bya-satin-wave-2">
+            <svg viewBox="0 0 1440 420" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="byaWaveGrad2" x1="100%" y1="0%" x2="0%" y2="0%">
+                        <stop offset="0%" stop-color="#DFB8AA" stop-opacity="0.02" />
+                        <stop offset="40%" stop-color="#CFA4B0" stop-opacity="0.15" />
+                        <stop offset="75%" stop-color="#E4C1B5" stop-opacity="0.16" />
+                        <stop offset="100%" stop-color="#CFA4B0" stop-opacity="0.02" />
+                    </linearGradient>
+                </defs>
+                <path d="M0,250 C290,360 640,115 980,235 C1210,315 1340,165 1440,210 L1440,65 C1180,15 840,170 500,85 C260,25 120,145 0,100 Z" fill="url(#byaWaveGrad2)" />
+            </svg>
         </div>
         <div class="bya-silk-veil"></div>
     </div>
@@ -2362,7 +2465,7 @@
                         <!-- Cabecera y presentación -->
                         <div class="grid grid-cols-1 lg:grid-cols-12">
                             <!-- Visual: Fotos oficiales de la Máquina y Aplicación en Cabina -->
-                            <div class="lg:col-span-5 bg-mauve-50/60 p-6 sm:p-8 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-plomo-200">
+                            <div class="maq-visual-col lg:col-span-5 bg-mauve-50/60 p-6 sm:p-7 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-plomo-200">
                                 <div class="flex items-center justify-between mb-4">
                                     <div>
                                         <span class="eyebrow">Aparatología Estética</span>
@@ -2374,12 +2477,12 @@
                                 </div>
                                 
                                 <!-- Composición de 2 imágenes: La Máquina y la Aplicación en Cabina -->
-                                <div class="grid grid-cols-2 gap-3 sm:gap-4 my-auto py-2">
+                                <div class="maq-pair-grid grid grid-cols-2 gap-3 sm:gap-4 my-auto py-2">
                                     <div class="bg-gradient-to-b from-white via-perla/50 to-mauve-50/40 rounded-2xl border border-plomo-200/80 p-3 sm:p-4 flex flex-col items-center justify-between group overflow-hidden shadow-2xs relative">
                                         <span class="text-[10px] tracking-wider uppercase text-mauve-deep font-semibold bg-white/90 backdrop-blur-xs px-2.5 py-0.5 rounded-full border border-plomo-200/80 shadow-2xs z-10">Consola Original</span>
                                         <div class="my-auto py-3 flex items-center justify-center relative w-full">
                                             <div class="absolute bottom-1 w-24 h-5 bg-mauve/20 rounded-full blur-md -z-0 pointer-events-none"></div>
-                                            <img src="assets/img/morpheus8-equipo.webp" alt="Consola Estética InMode Morpheus 8 Original" class="max-h-44 sm:max-h-52 w-auto object-contain transition-all duration-500 ease-spring group-hover:scale-105 group-hover:-translate-y-1 drop-shadow-[0_10px_16px_rgba(0,0,0,0.08)] relative z-10" loading="lazy" decoding="async">
+                                            <img src="assets/img/morpheus8-equipo.webp" alt="Consola Estética InMode Morpheus 8 Original" class="maq-cutout-img max-h-48 sm:max-h-56 w-auto object-contain transition-all duration-500 ease-spring group-hover:scale-105 group-hover:-translate-y-1 drop-shadow-[0_10px_16px_rgba(0,0,0,0.08)] relative z-10" loading="lazy" decoding="async">
                                         </div>
                                         <p class="text-[11px] text-plomo-500 text-center font-light z-10">Estación InMode Original</p>
                                     </div>
@@ -2526,7 +2629,7 @@
                         <!-- Cabecera y presentación -->
                         <div class="grid grid-cols-1 lg:grid-cols-12">
                             <!-- Visual: Fotos oficiales de la Máquina y Aplicación en Cabina -->
-                            <div class="lg:col-span-5 bg-mauve-50/60 p-6 sm:p-8 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-plomo-200">
+                            <div class="maq-visual-col lg:col-span-5 bg-mauve-50/60 p-6 sm:p-7 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-plomo-200">
                                 <div class="flex items-center justify-between mb-4">
                                     <div>
                                         <span class="eyebrow">Hidrodermoabrasión Avanzada</span>
@@ -2538,12 +2641,12 @@
                                 </div>
                                 
                                 <!-- Composición de 2 imágenes: La Máquina Oficial y la Aplicación en Cabina -->
-                                <div class="grid grid-cols-2 gap-3 sm:gap-4 my-auto py-2">
+                                <div class="maq-pair-grid grid grid-cols-2 gap-3 sm:gap-4 my-auto py-2">
                                     <div class="bg-gradient-to-b from-white via-perla/50 to-mauve-50/40 rounded-2xl border border-plomo-200/80 p-3 sm:p-4 flex flex-col items-center justify-between group overflow-hidden shadow-2xs relative">
                                         <span class="text-[10px] tracking-wider uppercase text-mauve-deep font-medium bg-white/90 px-2.5 py-0.5 rounded-full border border-plomo-200/80 shadow-2xs z-10">Equipo Original</span>
-                                        <div class="my-auto py-3 flex items-center justify-center relative w-full">
+                                        <div class="my-auto py-3 flex items-center justify-center relative w-full flex-1">
                                             <div class="absolute bottom-1 w-24 h-5 bg-mauve/20 rounded-full blur-md -z-0 pointer-events-none"></div>
-                                            <img src="assets/img/hydrafacial-equipo-clean.png" alt="Torre Oficial Hydrafacial Original Byamond" class="max-h-48 sm:max-h-56 w-auto object-contain transition-transform duration-700 group-hover:scale-105 group-hover:-translate-y-1 drop-shadow-[0_10px_18px_rgba(69,48,54,0.12)] relative z-10" style="filter: none;" loading="lazy" decoding="async">
+                                            <img src="assets/img/hydrafacial-equipo-clean.png" alt="Torre Oficial Hydrafacial Original Byamond" class="maq-cutout-img max-h-48 sm:max-h-56 w-auto object-contain transition-transform duration-700 group-hover:scale-105 group-hover:-translate-y-1 drop-shadow-[0_10px_18px_rgba(69,48,54,0.12)] relative z-10" style="filter: none;" loading="lazy" decoding="async">
                                         </div>
                                         <p class="text-[11px] text-plomo-500 text-center font-light z-10">Torre Oficial Hydrafacial®</p>
                                     </div>
@@ -2697,14 +2800,18 @@
                                     <img src="assets/img/zona-cabina-principal.webp" alt="Cabina de Estética Orofacial y Tecnología Byamond" loading="lazy" class="foto-centro w-full h-full object-cover" style="object-position: center 48%;">
                                     <span class="bya-zone-pill absolute top-4 left-4 px-3.5 py-1 rounded-full text-[10px] font-medium uppercase tracking-wider text-mauve-dark">Zona de Estética Orofacial</span>
                                 </div>
-                                <div class="p-6 flex flex-col gap-3.5">
+                                <div class="p-6 sm:p-7 flex flex-col gap-3 flex-1 justify-between">
                                     <div>
-                                        <div class="bya-subtitle-frame">
-                                            <span class="w-1.5 h-1.5 rounded-full bg-mauve shrink-0" aria-hidden="true"></span>
-                                            <h3 class="font-serif text-lg sm:text-xl text-carbon leading-snug">Cabina de Estética Orofacial y Tecnología</h3>
-                                        </div>
+                                        <h3 class="font-serif text-xl sm:text-2xl text-carbon leading-snug pb-3 border-b border-mauve-200/25">Cabina de Estética Orofacial y Tecnología</h3>
+                                        <p class="text-xs sm:text-sm text-plomo-500 font-light mt-3 leading-relaxed">Vista real de nuestra cabina equipada con tecnología original, camilla Byamond, espejo circular retroiluminado y área de evaluación.</p>
                                     </div>
-                                    <p class="text-xs sm:text-sm text-plomo-500 font-light leading-relaxed">Vista real de nuestra cabina equipada con tecnología original, camilla Byamond, espejo circular retroiluminado y área de evaluación.</p>
+                                    <div class="pt-3 flex items-center justify-between gap-3">
+                                        <span class="text-[11px] text-mauve-dark/80 font-light">Tecnología original · Privacidad total</span>
+                                        <a href="#contacto" onclick="quickWhatsApp('Evaluación en Cabina de Estética Orofacial'); return false;" class="btn-mauve rounded-full px-5 py-2.5 min-h-[44px] text-[11px] font-medium uppercase tracking-[0.14em] inline-flex items-center gap-2 shrink-0">
+                                            <span>Reservar cabina</span>
+                                            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                                        </a>
+                                    </div>
                                 </div>
                             </article>
                             <article class="card-luxe overflow-hidden flex flex-col bya-reveal">
@@ -2712,14 +2819,18 @@
                                     <img src="assets/img/zona-sala-atencion.webp" alt="Suite de Odontología Estética y Evaluación Byamond" loading="lazy" class="foto-centro w-full h-full object-cover" style="object-position: center 50%;">
                                     <span class="bya-zone-pill absolute top-4 left-4 px-3.5 py-1 rounded-full text-[10px] font-medium uppercase tracking-wider text-mauve-dark">Zona Odontológica y Evaluación</span>
                                 </div>
-                                <div class="p-6 flex flex-col gap-3.5">
+                                <div class="p-6 sm:p-7 flex flex-col gap-3 flex-1 justify-between">
                                     <div>
-                                        <div class="bya-subtitle-frame">
-                                            <span class="w-1.5 h-1.5 rounded-full bg-mauve shrink-0" aria-hidden="true"></span>
-                                            <h3 class="font-serif text-lg sm:text-xl text-carbon leading-snug">Suite Odontológica y Área de Evaluación</h3>
-                                        </div>
+                                        <h3 class="font-serif text-xl sm:text-2xl text-carbon leading-snug pb-3 border-b border-mauve-200/25">Suite Odontológica y Área de Evaluación</h3>
+                                        <p class="text-xs sm:text-sm text-plomo-500 font-light mt-3 leading-relaxed">Ambiente integral equipado con unidad dental de alta precisión y sala de atención personalizada para planificar tu tratamiento.</p>
                                     </div>
-                                    <p class="text-xs sm:text-sm text-plomo-500 font-light leading-relaxed">Ambiente integral equipado con unidad dental de alta precisión y sala de atención personalizada para planificar tu tratamiento.</p>
+                                    <div class="pt-3 flex items-center justify-between gap-3">
+                                        <span class="text-[11px] text-mauve-dark/80 font-light">Unidad integral · Plan a tu medida</span>
+                                        <a href="#contacto" onclick="quickWhatsApp('Evaluación en Suite Odontológica'); return false;" class="btn-mauve rounded-full px-5 py-2.5 min-h-[44px] text-[11px] font-medium uppercase tracking-[0.14em] inline-flex items-center gap-2 shrink-0">
+                                            <span>Agendar evaluación</span>
+                                            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                                        </a>
+                                    </div>
                                 </div>
                             </article>
                         </div>
@@ -3744,11 +3855,13 @@
             triggerReveals();
             window.addEventListener('hashchange', () => setTimeout(triggerReveals, 90));
 
-            // B) SEDA VIVA EN MOVIMIENTO CONSTANTE + DESVANECIMIENTO SUAVE A SEGUNDO FONDO AL DESLIZAR (PC Y CELULAR · 120 FPS)
+            // B) ANIMACIÓN REAL DE SEDA + ONDAS DE ORGANZA EN PARALAJE AL DESLIZAR (PC Y CELULAR · 120 FPS)
             const progBar = document.getElementById('luxeProgress');
             const silkPar = document.getElementById('byaSilkParallax');
             const silkA = document.getElementById('byaSilkA');
             const silkB = document.getElementById('byaSilkB');
+            const wave1 = document.getElementById('byaWave1');
+            const wave2 = document.getElementById('byaWave2');
             let scrollPending = false;
             const syncScroll = () => {
                 scrollPending = false;
@@ -3758,15 +3871,27 @@
                 if (progBar) progBar.style.transform = `scaleX(${p.toFixed(4)})`;
                 if (!reduced) {
                     if (silkPar) {
-                        const sx = Math.sin(p * Math.PI * 1.6) * 3.2;
-                        const sy = -p * 4.8;
-                        silkPar.style.transform = `translate3d(${sx.toFixed(2)}%, ${sy.toFixed(2)}%, 0)`;
+                        const sx = Math.sin(p * Math.PI * 2.4) * 5.6;
+                        const sy = -p * 13.5;
+                        const sc = 1.03 + p * 0.05;
+                        const rt = Math.sin(p * Math.PI * 1.8) * 1.4;
+                        silkPar.style.transform = `translate3d(${sx.toFixed(2)}%, ${sy.toFixed(2)}%, 0) scale(${sc.toFixed(3)}) rotate(${rt.toFixed(2)}deg)`;
                     }
-                    // Desvanecimiento suave (crossfade) entre Fondo 1 (Seda Perla) y Fondo 2 (Seda Cuarzo-Malva) al deslizar
-                    const blend = Math.min(1, Math.max(0, (p - 0.08) / 0.52));
-                    const smoothBlend = blend * blend * (3 - 2 * blend); // curva smoothstep ultra elegante
-                    if (silkA) silkA.style.opacity = (0.90 * (1 - smoothBlend * 0.85)).toFixed(3);
-                    if (silkB) silkB.style.opacity = (0.92 * smoothBlend).toFixed(3);
+                    if (wave1) {
+                        const w1x = Math.sin(p * Math.PI * 2.0) * 8.5;
+                        const w1y = p * 26;
+                        wave1.style.transform = `translate3d(${w1x.toFixed(2)}vw, ${w1y.toFixed(2)}vh, 0)`;
+                    }
+                    if (wave2) {
+                        const w2x = -Math.sin(p * Math.PI * 2.2) * 9.5;
+                        const w2y = -p * 28;
+                        wave2.style.transform = `translate3d(${w2x.toFixed(2)}vw, ${w2y.toFixed(2)}vh, 0)`;
+                    }
+                    // Desvanecimiento suave (crossfade) entre Fondo 1 (Seda Perla) y Fondo 2 (Seda Cuarzo-Malva)
+                    const blend = Math.min(1, Math.max(0, (p - 0.06) / 0.50));
+                    const smoothBlend = blend * blend * (3 - 2 * blend);
+                    if (silkA) silkA.style.opacity = (0.94 * (1 - smoothBlend * 0.85)).toFixed(3);
+                    if (silkB) silkB.style.opacity = (0.94 * smoothBlend).toFixed(3);
                 }
             };
             window.addEventListener('scroll', () => {
