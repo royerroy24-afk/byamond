@@ -493,7 +493,10 @@
         }
 
         /* =====================================================
-           FONDO VIVO SIN CUADROS SOMBRA · CORRIENTE DE LUZ SERPENTEANTE (ESCRITORIO + MÓVIL)
+           FONDO DE SEDA VIVA EN MOVIMIENTO CONSTANTE + DESVANECIMIENTO SUAVE AL DESLIZAR
+           - CERO destellos, CERO círculos de luz, CERO opacadores de texto
+           - Dos lienzos sedosos de alta costura (Perla -> Cuarzo Malva) que respiran
+             y se funden suavemente (crossfade) al recorrer la página en PC y celular
         ====================================================== */
         .bya-backdrop-stage {
             position: fixed;
@@ -501,87 +504,59 @@
             z-index: 0;
             overflow: hidden;
             pointer-events: none;
-            background: #FBF7F6;
+            background: #FAF6F5;
             contain: strict;
         }
         .bya-silk-parallax {
             position: absolute;
-            inset: -16%;
-            width: 132%;
-            height: 132%;
+            inset: -14%;
+            width: 128%;
+            height: 128%;
             will-change: transform;
-            transition: transform 420ms var(--ease-silk);
+            transition: transform 480ms var(--ease-silk);
         }
-        .bya-silk-motion {
+        .bya-silk-layer {
+            position: absolute;
+            inset: 0;
             width: 100%;
             height: 100%;
-            will-change: transform;
-            animation: silkGlideV11 20s ease-in-out infinite alternate;
+            will-change: transform, opacity;
         }
-        .bya-silk-motion img {
+        .bya-silk-layer img {
             width: 100%;
             height: 100%;
             max-width: none !important;
             max-height: none !important;
             object-fit: cover;
             object-position: center;
-            opacity: 0.86;
             display: block;
         }
-        @keyframes silkGlideV11 {
-            0%   { transform: translate3d(-2.5%, -2%, 0) scale(1.03) rotate(-0.5deg); }
-            50%  { transform: translate3d(2.5%, 1.8%, 0) scale(1.07) rotate(0.5deg); }
-            100% { transform: translate3d(-1.4%, 2.6%, 0) scale(1.05) rotate(-0.2deg); }
+        /* Fondo 1 (parte superior): Seda perla con movimiento continuo sereno */
+        .bya-silk-a {
+            opacity: 0.90;
+            transition: opacity 520ms var(--ease-silk);
+            animation: silkDriftA 22s ease-in-out infinite alternate;
         }
-
-        /* Corriente de luz serpenteante full-viewport (colores de la marca: marfil, oro-rosa y malva suave) */
-        .bya-light-stream-wrap {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            overflow: hidden;
+        /* Fondo 2 (al deslizar): Seda cuarzo-malva que aparece con desvanecimiento suave */
+        .bya-silk-b {
+            opacity: 0;
+            transition: opacity 520ms var(--ease-silk);
+            animation: silkDriftB 26s ease-in-out infinite alternate;
         }
-        .bya-light-stream-svg {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            display: block;
-            will-change: transform, opacity;
-            animation: streamPulseV11 10s ease-in-out infinite alternate;
+        @keyframes silkDriftA {
+            0%   { transform: translate3d(-3.0%, -2.2%, 0) scale(1.03) rotate(-0.55deg); }
+            50%  { transform: translate3d(2.8%, 1.8%, 0) scale(1.08) rotate(0.55deg); }
+            100% { transform: translate3d(-1.5%, 2.8%, 0) scale(1.05) rotate(-0.25deg); }
         }
-        @keyframes streamPulseV11 {
-            0%   { opacity: 0.78; transform: scale(1.0); }
-            100% { opacity: 0.98; transform: scale(1.025); }
+        @keyframes silkDriftB {
+            0%   { transform: translate3d(2.6%, -2.4%, 0) scale(1.06) rotate(0.5deg); }
+            50%  { transform: translate3d(-2.6%, 2.0%, 0) scale(1.03) rotate(-0.5deg); }
+            100% { transform: translate3d(1.4%, 2.8%, 0) scale(1.08) rotate(0.25deg); }
         }
-        #byaRibbonAura, #byaRibbonMid, #byaRibbonCore {
-            transition: stroke-dashoffset 260ms var(--ease-silk);
-        }
-        /* Destello viajero suave que recorre la curva de arriba hacia abajo con el scroll */
-        #byaLightOrb {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: min(74vw, 640px);
-            height: min(74vw, 640px);
-            border-radius: 9999px;
-            pointer-events: none;
-            will-change: transform;
-            transition: transform 320ms var(--ease-silk);
-            background: radial-gradient(
-                circle,
-                rgba(255, 253, 249, 0.84) 0%,
-                rgba(234, 196, 182, 0.44) 30%,
-                rgba(190, 152, 164, 0.24) 54%,
-                transparent 74%
-            );
-            transform: translate3d(18vw, -12vh, 0);
-        }
+        /* Velo clarificador ultra ligero para que el texto siempre luzca nítido y jamás distraiga */
         .bya-silk-veil {
             position: absolute; inset: 0;
-            background: linear-gradient(180deg, rgba(255, 253, 251, 0.14) 0%, rgba(250, 245, 246, 0.04) 50%, rgba(255, 253, 251, 0.14) 100%);
+            background: rgba(255, 253, 251, 0.26);
         }
 
         .luxe-progress {
@@ -1216,7 +1191,7 @@
             .srv-sticky-bar { top: calc(4.55rem + var(--sat)); border-radius: 1.15rem; }
         }
         @media (prefers-reduced-motion: reduce) {
-            .bya-silk-motion, .bya-light-stream-svg, .hero-ken-burns, .hero-prism-veil, .hero-scroll-line::after, [data-view].is-active, .tstage-panel { animation: none !important; }
+            .bya-silk-a, .bya-silk-b, .hero-ken-burns, .hero-prism-veil, .hero-scroll-line::after, [data-view].is-active, .tstage-panel { animation: none !important; }
             .bya-reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
             .tgroup-card:hover, .tgroup-card:hover img, .caso-card:hover, #accesos a.group:hover, .card-luxe:hover, .exp-feature-card:hover, .exp-pillar-card:hover { transform: none !important; }
         }
@@ -1226,50 +1201,12 @@
 <body class="bg-perla text-carbon antialiased overflow-x-hidden selection:bg-quartz selection:text-mauve-deep">
     <div class="bya-backdrop-stage" aria-hidden="true">
         <div id="byaSilkParallax" class="bya-silk-parallax">
-            <div class="bya-silk-motion">
+            <div id="byaSilkA" class="bya-silk-layer bya-silk-a">
                 <img src="assets/img/bg-silk-pearl.webp" alt="" fetchpriority="high" decoding="async">
             </div>
-        </div>
-        <div class="bya-light-stream-wrap">
-            <div id="byaLightOrb"></div>
-            <svg class="bya-light-stream-svg" viewBox="0 0 1440 1000" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                    <filter id="byaGlowWide" x="-30%" y="-30%" width="160%" height="160%">
-                        <feGaussianBlur stdDeviation="24" />
-                    </filter>
-                    <filter id="byaGlowSoft" x="-25%" y="-25%" width="150%" height="150%">
-                        <feGaussianBlur stdDeviation="9" />
-                    </filter>
-                    <linearGradient id="byaStreamGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                        <stop offset="0%" stop-color="#FFFDFB" stop-opacity="0.0" />
-                        <stop offset="18%" stop-color="#DFA995" stop-opacity="0.78" />
-                        <stop offset="48%" stop-color="#FFFDFB" stop-opacity="0.98" />
-                        <stop offset="76%" stop-color="#B0818F" stop-opacity="0.72" />
-                        <stop offset="100%" stop-color="#FFFDFB" stop-opacity="0.0" />
-                    </linearGradient>
-                    <linearGradient id="byaAuraGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                        <stop offset="0%" stop-color="#D9A99A" stop-opacity="0.0" />
-                        <stop offset="30%" stop-color="#BA8B98" stop-opacity="0.62" />
-                        <stop offset="60%" stop-color="#E2AE98" stop-opacity="0.66" />
-                        <stop offset="100%" stop-color="#BA8B98" stop-opacity="0.0" />
-                    </linearGradient>
-                </defs>
-                <!-- Estela amplia de luz malva-oro rosa que baja serpenteando -->
-                <path id="byaRibbonAura"
-                    d="M 240,-90 C 660,120 1240,180 1120,380 C 990,590 220,560 320,780 C 410,960 1080,960 1220,1120"
-                    fill="none" stroke="url(#byaAuraGrad)" stroke-width="110" stroke-linecap="round"
-                    filter="url(#byaGlowWide)" stroke-dasharray="1100 1800" stroke-dashoffset="900" />
-                <!-- Banda media satinada oro rosa -->
-                <path id="byaRibbonMid"
-                    d="M 240,-90 C 660,120 1240,180 1120,380 C 990,590 220,560 320,780 C 410,960 1080,960 1220,1120"
-                    fill="none" stroke="url(#byaStreamGrad)" stroke-width="34" stroke-linecap="round"
-                    filter="url(#byaGlowSoft)" stroke-dasharray="780 2100" stroke-dashoffset="700" />
-                <!-- Núcleo perlado luminoso ultra sutil -->
-                <path id="byaRibbonCore"
-                    d="M 240,-90 C 660,120 1240,180 1120,380 C 990,590 220,560 320,780 C 410,960 1080,960 1220,1120"
-                    fill="none" stroke="rgba(255,253,250,0.88)" stroke-width="7" stroke-linecap="round"
-                    filter="url(#byaGlowSoft)" stroke-dasharray="460 2400" stroke-dashoffset="540" />
-            </svg>
+            <div id="byaSilkB" class="bya-silk-layer bya-silk-b">
+                <img src="assets/img/bg-velvet-quartz.webp" alt="" loading="eager" decoding="async">
+            </div>
         </div>
         <div class="bya-silk-veil"></div>
     </div>
@@ -3807,13 +3744,11 @@
             triggerReveals();
             window.addEventListener('hashchange', () => setTimeout(triggerReveals, 90));
 
-            // B) CORRIENTE DE LUZ SERPENTEANTE QUE DESCIENDE CON EL SCROLL (ESCRITORIO Y CELULAR · 120 FPS)
+            // B) SEDA VIVA EN MOVIMIENTO CONSTANTE + DESVANECIMIENTO SUAVE A SEGUNDO FONDO AL DESLIZAR (PC Y CELULAR · 120 FPS)
             const progBar = document.getElementById('luxeProgress');
             const silkPar = document.getElementById('byaSilkParallax');
-            const ribAura = document.getElementById('byaRibbonAura');
-            const ribMid = document.getElementById('byaRibbonMid');
-            const ribCore = document.getElementById('byaRibbonCore');
-            const lightOrb = document.getElementById('byaLightOrb');
+            const silkA = document.getElementById('byaSilkA');
+            const silkB = document.getElementById('byaSilkB');
             let scrollPending = false;
             const syncScroll = () => {
                 scrollPending = false;
@@ -3823,19 +3758,15 @@
                 if (progBar) progBar.style.transform = `scaleX(${p.toFixed(4)})`;
                 if (!reduced) {
                     if (silkPar) {
-                        const sx = Math.sin(y * 0.0012) * 3.8;
-                        const sy = Math.cos(y * 0.0010) * 4.4 - p * 3.4;
+                        const sx = Math.sin(p * Math.PI * 1.6) * 3.2;
+                        const sy = -p * 4.8;
                         silkPar.style.transform = `translate3d(${sx.toFixed(2)}%, ${sy.toFixed(2)}%, 0)`;
                     }
-                    // La corriente serpenteante de luz desciende suavemente desde arriba hacia abajo
-                    if (ribAura) ribAura.style.strokeDashoffset = (950 - p * 2350).toFixed(1);
-                    if (ribMid)  ribMid.style.strokeDashoffset  = (750 - p * 2350).toFixed(1);
-                    if (ribCore) ribCore.style.strokeDashoffset = (580 - p * 2350).toFixed(1);
-                    if (lightOrb) {
-                        const orbX = 22 + Math.sin(p * Math.PI * 2.2) * 34;
-                        const orbY = -10 + p * 82;
-                        lightOrb.style.transform = `translate3d(${orbX.toFixed(2)}vw, ${orbY.toFixed(2)}vh, 0)`;
-                    }
+                    // Desvanecimiento suave (crossfade) entre Fondo 1 (Seda Perla) y Fondo 2 (Seda Cuarzo-Malva) al deslizar
+                    const blend = Math.min(1, Math.max(0, (p - 0.08) / 0.52));
+                    const smoothBlend = blend * blend * (3 - 2 * blend); // curva smoothstep ultra elegante
+                    if (silkA) silkA.style.opacity = (0.90 * (1 - smoothBlend * 0.85)).toFixed(3);
+                    if (silkB) silkB.style.opacity = (0.92 * smoothBlend).toFixed(3);
                 }
             };
             window.addEventListener('scroll', () => {
