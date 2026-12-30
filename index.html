@@ -707,11 +707,11 @@
             max-height: none !important;
             object-fit: cover;
             object-position: center;
-            filter: contrast(1.07) saturate(1.04);
+            filter: brightness(1.03) contrast(1.02) saturate(0.85);
             display: block;
         }
         .bya-silk-a {
-            opacity: 0.94;
+            opacity: 0.90;
             transition: opacity 480ms var(--ease-silk);
             animation: silkDriftA 18s ease-in-out infinite alternate;
         }
@@ -730,32 +730,16 @@
             50%  { transform: translate3d(-3.8%, 2.6%, 0) scale(1.03) rotate(-0.8deg); }
             100% { transform: translate3d(2.0%, 3.4%, 0) scale(1.09) rotate(0.4deg); }
         }
-        /* Ondas translúcidas de organza satinada que se deslizan en 2 planos al hacer scroll */
-        .bya-satin-wave {
-            position: absolute;
-            left: -15vw;
-            width: 130vw;
-            height: 52vh;
-            pointer-events: none;
-            will-change: transform;
-            transition: transform 280ms var(--ease-silk);
-        }
-        .bya-satin-wave-1 {
-            top: 8vh;
-            transform: translate3d(0, 0, 0);
-        }
-        .bya-satin-wave-2 {
-            bottom: 4vh;
-            transform: translate3d(0, 0, 0);
-        }
-        .bya-satin-wave svg {
-            width: 100%;
-            height: 100%;
-            display: block;
-        }
         .bya-silk-veil {
             position: absolute; inset: 0;
-            background: rgba(255, 253, 251, 0.16);
+            background: rgba(255, 254, 253, 0.36);
+        }
+        /* SOLO EN ESCRITORIO (>= 768px): mantener Inicio limpio sin franja ticker ni tarjetas extra de 3 momentos */
+        @media (min-width: 768px) {
+            .bya-maison-ticker,
+            .bya-moments-wrap {
+                display: none !important;
+            }
         }
 
         .luxe-progress {
@@ -1463,41 +1447,14 @@
     <div class="bya-backdrop-stage" aria-hidden="true">
         <div id="byaSilkParallax" class="bya-silk-parallax">
             <div id="byaSilkA" class="bya-silk-layer bya-silk-a">
-                <img src="assets/img/bg-atelier-maison.webp" alt="" fetchpriority="high" decoding="async">
+                <img src="assets/img/bg-silk-pearl.webp" alt="" fetchpriority="high" decoding="async">
             </div>
             <div id="byaSilkB" class="bya-silk-layer bya-silk-b">
                 <img src="assets/img/bg-velvet-quartz.webp" alt="" loading="eager" decoding="async">
             </div>
         </div>
-        <div id="byaWave1" class="bya-satin-wave bya-satin-wave-1">
-            <svg viewBox="0 0 1440 420" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                    <linearGradient id="byaWaveGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" stop-color="#C8A2AE" stop-opacity="0.02" />
-                        <stop offset="35%" stop-color="#B98E9B" stop-opacity="0.16" />
-                        <stop offset="70%" stop-color="#DFB8AA" stop-opacity="0.18" />
-                        <stop offset="100%" stop-color="#C8A2AE" stop-opacity="0.02" />
-                    </linearGradient>
-                </defs>
-                <path d="M0,190 C320,60 580,310 920,175 C1180,75 1330,220 1440,145 L1440,340 C1180,415 860,260 520,350 C260,418 110,300 0,345 Z" fill="url(#byaWaveGrad1)" />
-            </svg>
-        </div>
-        <div id="byaWave2" class="bya-satin-wave bya-satin-wave-2">
-            <svg viewBox="0 0 1440 420" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                    <linearGradient id="byaWaveGrad2" x1="100%" y1="0%" x2="0%" y2="0%">
-                        <stop offset="0%" stop-color="#DFB8AA" stop-opacity="0.02" />
-                        <stop offset="40%" stop-color="#CFA4B0" stop-opacity="0.15" />
-                        <stop offset="75%" stop-color="#E4C1B5" stop-opacity="0.16" />
-                        <stop offset="100%" stop-color="#CFA4B0" stop-opacity="0.02" />
-                    </linearGradient>
-                </defs>
-                <path d="M0,250 C290,360 640,115 980,235 C1210,315 1340,165 1440,210 L1440,65 C1180,15 840,170 500,85 C260,25 120,145 0,100 Z" fill="url(#byaWaveGrad2)" />
-            </svg>
-        </div>
         <div class="bya-silk-veil"></div>
     </div>
-    <div id="byaCursorSheen" class="bya-cursor-sheen" aria-hidden="true"></div>
     <div id="luxeProgress" class="luxe-progress" aria-hidden="true"></div>
 
     <!-- =====================================================
@@ -4008,29 +3965,8 @@
             window.addEventListener('load', syncDock);
             syncDock();
 
-            // 0C) BRILLO SEDOSO SUTIL REACTIVO AL CURSOR + BOTONES MAGNÉTICOS SUAVES (SOLO PC)
+            // 0C) BOTONES MAGNÉTICOS SUAVES EN PC (SIN BRILLO DORADO EN EL FONDO)
             if (!reduced && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-                const sheen = document.getElementById('byaCursorSheen');
-                let mx = -500, my = -500, sx = -500, sy = -500, sheenRunning = false, sheenTimer = null;
-                const tickSheen = () => {
-                    sx += (mx - sx) * 0.14;
-                    sy += (my - sy) * 0.14;
-                    if (sheen) sheen.style.transform = `translate3d(${(sx - 220).toFixed(1)}px, ${(sy - 220).toFixed(1)}px, 0)`;
-                    if (Math.abs(mx - sx) > 0.6 || Math.abs(my - sy) > 0.6) {
-                        requestAnimationFrame(tickSheen);
-                    } else {
-                        sheenRunning = false;
-                    }
-                };
-                window.addEventListener('pointermove', (e) => {
-                    if (e.pointerType !== 'mouse') return;
-                    mx = e.clientX; my = e.clientY;
-                    if (sheen) sheen.style.opacity = '1';
-                    if (!sheenRunning) { sheenRunning = true; requestAnimationFrame(tickSheen); }
-                    clearTimeout(sheenTimer);
-                    sheenTimer = setTimeout(() => { if (sheen) sheen.style.opacity = '0.35'; }, 1400);
-                }, { passive: true });
-
                 document.querySelectorAll('.btn-mauve, .btn-ivory').forEach((btn) => {
                     btn.addEventListener('pointermove', (e) => {
                         if (e.pointerType !== 'mouse') return;
