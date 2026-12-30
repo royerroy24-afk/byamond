@@ -438,19 +438,29 @@
         }
     
         /* =====================================================
-           BYAMOND V7 · GRAND ATELIER 2026
-           Conserva toda la estructura y riqueza tonal de byamond.vercel.app/
-           + Seda cinética en 3 planos al deslizar + Tarjetas elaboradas con filo oro-rosa
-           + Galería de Clientes agrupada con 44 fotografías reales sin recortes
+           BYAMOND V8 · SOLAIRE FLUIDE 2026 (60/120 FPS REAL)
         ====================================================== */
         html, body {
             background-color: #FAF6F5;
-            letter-spacing: -0.006em;
+            letter-spacing: -0.005em;
+            color: #2B2427;
         }
         main#app, footer {
             position: relative;
             z-index: 2;
         }
+
+        /* Tipografía refinada y sutil: menos negrita pesada, más gracia editorial */
+        h1, h2, h3, h4, .font-serif {
+            font-weight: 400 !important;
+            letter-spacing: -0.014em;
+            color: #251F22;
+        }
+        .text-carbon { color: #262023 !important; }
+        .text-plomo-500 { color: #63595D !important; }
+        .font-semibold { font-weight: 500 !important; }
+        .font-bold { font-weight: 500 !important; }
+        .btn-mauve, .btn-ivory { font-weight: 500 !important; }
 
         a:focus:not(:focus-visible),
         button:focus:not(:focus-visible),
@@ -466,7 +476,8 @@
         }
 
         /* =====================================================
-           FONDO CINÉTICO DE SEDA EN 3 PLANOS + DESTELLOS NACARADOS SUTILES
+           FONDO VIVO 100 % GPU (CERO TRABAS · MOVIMIENTO Y DESTELLOS VISIBLES)
+           Seda fotográfica en flujo continuo + auroras cuarzo/malva + 14 destellos nacarados
         ====================================================== */
         .bya-backdrop-stage {
             position: fixed;
@@ -474,49 +485,105 @@
             z-index: 0;
             overflow: hidden;
             pointer-events: none;
-            background: #FAF5F6;
+            background: #FBF7F6;
+            contain: strict;
         }
-        .bya-silk-far,
-        .bya-silk-near {
+        .bya-silk-motion {
             position: absolute;
-            inset: -26%;
-            width: 152%;
-            height: 152%;
+            inset: -16%;
+            width: 132%;
+            height: 132%;
+            will-change: transform;
+            animation: silkGlideV8 18s ease-in-out infinite alternate;
+        }
+        .bya-silk-motion img {
+            width: 100%;
+            height: 100%;
             max-width: none !important;
             max-height: none !important;
             object-fit: cover;
             object-position: center;
-            will-change: transform;
+            opacity: 0.90;
+            display: block;
+        }
+        @keyframes silkGlideV8 {
+            0%   { transform: translate3d(-4.5%, -3.2%, 0) scale(1.04) rotate(-0.8deg); }
+            50%  { transform: translate3d(3.8%, 2.4%, 0) scale(1.10) rotate(0.9deg); }
+            100% { transform: translate3d(-2.2%, 4.2%, 0) scale(1.07) rotate(-0.4deg); }
+        }
+        /* Dos auroras cálidas cuarzo-malva visibles deslizándose suavemente en contrafase */
+        .bya-aurora {
+            position: absolute;
+            border-radius: 9999px;
+            pointer-events: none;
+            will-change: transform, opacity;
+        }
+        .bya-aurora-1 {
+            width: min(88vw, 820px);
+            height: min(88vw, 820px);
+            top: -18%;
+            left: -16%;
+            background: radial-gradient(circle, rgba(242, 206, 198, 0.56) 0%, rgba(232, 200, 210, 0.24) 48%, transparent 72%);
+            animation: auroraArc1 14s ease-in-out infinite alternate;
+        }
+        .bya-aurora-2 {
+            width: min(84vw, 780px);
+            height: min(84vw, 780px);
+            bottom: -18%;
+            right: -16%;
+            background: radial-gradient(circle, rgba(214, 184, 194, 0.50) 0%, rgba(244, 217, 208, 0.22) 48%, transparent 72%);
+            animation: auroraArc2 16s ease-in-out infinite alternate;
+        }
+        @keyframes auroraArc1 {
+            0%   { transform: translate3d(0%, 0%, 0) scale(1); opacity: 0.72; }
+            100% { transform: translate3d(26%, 22%, 0) scale(1.14); opacity: 0.94; }
+        }
+        @keyframes auroraArc2 {
+            0%   { transform: translate3d(0%, 0%, 0) scale(1.06); opacity: 0.70; }
+            100% { transform: translate3d(-24%, -20%, 0) scale(0.96); opacity: 0.92; }
+        }
+        /* Destellos nacarados champagne/diamante flotando suavemente (100 % GPU compositor) */
+        .bya-glint {
+            position: absolute;
+            border-radius: 9999px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.98) 0%, rgba(244, 217, 208, 0.78) 42%, rgba(201, 163, 142, 0.22) 70%, transparent 100%);
+            box-shadow: 0 0 14px 3px rgba(244, 217, 208, 0.55);
+            will-change: transform, opacity;
+            animation: glintFloat linear infinite;
             pointer-events: none;
         }
-        .bya-silk-far { opacity: 0.94; transform: translate3d(0, 0, 0) scale(1.06); }
-        .bya-silk-near { opacity: 0.30; mix-blend-mode: soft-light; transform: translate3d(0, 0, 0) scaleX(-1.08) scaleY(1.08); }
-        .bya-shimmer { position: absolute; border-radius: 9999px; pointer-events: none; will-change: transform, opacity; }
-        .bya-shimmer-a {
-            width: min(74vw, 760px); height: min(74vw, 760px); top: -12%; left: -10%;
-            background: radial-gradient(circle, rgba(255, 250, 244, 0.72) 0%, rgba(244, 217, 208, 0.28) 42%, transparent 72%);
-            opacity: 0.65;
-        }
-        .bya-shimmer-b {
-            width: min(68vw, 680px); height: min(68vw, 680px); bottom: -14%; right: -10%;
-            background: radial-gradient(circle, rgba(246, 224, 218, 0.56) 0%, rgba(220, 194, 202, 0.22) 45%, transparent 72%);
-            opacity: 0.62;
+        @keyframes glintFloat {
+            0%   { transform: translate3d(0, 36px, 0) scale(0.55); opacity: 0; }
+            22%  { opacity: 0.82; }
+            55%  { transform: translate3d(14px, -28px, 0) scale(1.12); opacity: 0.92; }
+            82%  { opacity: 0.55; }
+            100% { transform: translate3d(-10px, -96px, 0) scale(0.6); opacity: 0; }
         }
         .bya-silk-veil {
-            position: absolute; inset: 0;
-            background: linear-gradient(180deg, rgba(255, 253, 251, 0.38) 0%, rgba(250, 244, 246, 0.24) 50%, rgba(255, 253, 251, 0.38) 100%);
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(255, 253, 251, 0.28) 0%, rgba(250, 244, 246, 0.16) 50%, rgba(255, 253, 251, 0.28) 100%);
         }
 
         .luxe-progress {
-            position: fixed; top: 0; left: 0; right: 0; height: 2.5px; z-index: 80;
+            position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 80;
             background: linear-gradient(90deg, var(--cuarzo), var(--oro-rosa), var(--malva-500));
             transform-origin: 0 50%; transform: scaleX(0); pointer-events: none; will-change: transform;
         }
 
         /* =====================================================
-           RIQUEZA TONAL PRESERVADA DE byamond.vercel.app/ (SIN QUITAR FONDOS)
-           Capas translúcidas diferenciadas para mantener contraste arquitectónico
-           entre secciones mientras la seda en movimiento respira detrás
+           TRANSICIONES DE VISTA VISIBLES Y SEDOSAS (FUNCIONA EN TODOS LOS CELULARES Y PC)
+        ====================================================== */
+        @keyframes viewEnterV8 {
+            from { opacity: 0; transform: translate3d(0, 18px, 0); }
+            to   { opacity: 1; transform: translate3d(0, 0, 0); }
+        }
+        [data-view].is-active {
+            animation: viewEnterV8 440ms cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        /* =====================================================
+           BANDAS TONALES EQUILIBRADAS (DEJAN VER LA ANIMACIÓN DEL FONDO SIN LAVAR EL SITIO)
         ====================================================== */
         [data-view="servicios"],
         [data-view="clientes"],
@@ -525,83 +592,72 @@
         [data-view="maquinas"] {
             background: transparent !important;
         }
-        /* Encabezados de página con velo cálido marfil-perla y delicado borde malva */
         [data-view="servicios"] > header,
         [data-view="maquinas"] > header,
         [data-view="experiencia"] > header,
         [data-view="contacto"] > header,
         [data-view="clientes"] > header {
-            background: linear-gradient(180deg, rgba(255, 253, 251, 0.78) 0%, rgba(250, 245, 246, 0.48) 100%) !important;
-            border-bottom: 1px solid rgb(var(--malva-200-rgb) / 0.36) !important;
+            background: linear-gradient(180deg, rgba(255, 253, 251, 0.62) 0%, rgba(250, 245, 246, 0.24) 100%) !important;
+            border-bottom: 0 !important;
         }
-        /* Bandas primarias claras (Armonización Orofacial, Inicio Bento, Experiencia) */
         [data-view="servicios"] > section.bg-perla,
         [data-view="experiencia"] > section:not(.bg-plomo-100),
         [data-view="contacto"] > section {
-            background: rgba(255, 253, 251, 0.42) !important;
+            background: rgba(255, 253, 251, 0.24) !important;
+            border-top: 0 !important;
         }
-        /* Bandas de contraste malva-perla (Odontología, Máquinas, Bioseguridad, Accesos Bento) -> NO se lavan! */
         #accesos {
-            background: linear-gradient(180deg, rgba(246, 239, 241, 0.56) 0%, rgba(250, 245, 246, 0.36) 100%) !important;
-            border-top: 1px solid rgb(var(--malva-200-rgb) / 0.42) !important;
+            background: linear-gradient(180deg, rgba(244, 236, 238, 0.42) 0%, rgba(250, 245, 246, 0.18) 100%) !important;
+            border-top: 0 !important;
             scroll-margin-top: 108px;
         }
         [data-view="servicios"] > section.bg-plomo-100,
         [data-view="maquinas"] > section,
         [data-view="experiencia"] > section.bg-plomo-100 {
-            background: linear-gradient(180deg, rgba(242, 233, 236, 0.64) 0%, rgba(248, 241, 243, 0.50) 100%) !important;
-            border-top: 1px solid rgb(var(--malva-200-rgb) / 0.44) !important;
-            border-bottom: 1px solid rgb(var(--malva-200-rgb) / 0.44) !important;
+            background: linear-gradient(180deg, rgba(239, 229, 233, 0.52) 0%, rgba(246, 239, 241, 0.36) 100%) !important;
+            border-top: 0 !important;
+            border-bottom: 0 !important;
         }
         #tgroupStage { scroll-margin-top: 112px; }
-        .srv-group-anchor { scroll-margin-top: 168px; }
+        .srv-group-anchor { scroll-margin-top: 164px; }
         @media (max-width: 767.98px) {
             #accesos { scroll-margin-top: 84px; }
-            #tgroupStage { scroll-margin-top: 90px; }
-            .srv-group-anchor { scroll-margin-top: 142px; }
+            #tgroupStage { scroll-margin-top: 88px; }
+            .srv-group-anchor { scroll-margin-top: 138px; }
         }
 
         /* =====================================================
-           NAVBAR FLOTANTE ATELIER (LOGO CENTRADO + CÁPSULA DESLIZANTE + FILO PERLA)
+           NAVBAR FLOTANTE SIN TRAZOS DUROS · LOGO CENTRADO Y AIREADO
+           Único elemento con backdrop-filter -> fluidez 120 fps garantizada
         ====================================================== */
         #navbar {
-            background: transparent !important;
-            border-bottom: 0 !important;
-            box-shadow: none !important;
-            backdrop-filter: none !important;
-            -webkit-backdrop-filter: none !important;
-            padding: calc(0.75rem + var(--sat)) 1rem 0 !important;
-            pointer-events: none;
+            background: transparent !important; border-bottom: 0 !important; box-shadow: none !important;
+            backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+            padding: calc(0.7rem + var(--sat)) 1rem 0 !important; pointer-events: none;
         }
         #navbar > div:first-child {
-            pointer-events: auto;
-            height: 68px;
-            border-radius: 9999px;
-            padding-inline: 1.45rem 0.9rem;
-            transition: background-color 420ms var(--ease-out-luxe), border-color 420ms var(--ease-out-luxe), box-shadow 420ms var(--ease-out-luxe);
+            pointer-events: auto; height: 66px; border-radius: 9999px;
+            padding-inline: 1.45rem 0.9rem; border: 0 !important;
+            transition: background-color 360ms ease, box-shadow 360ms ease;
         }
         #navbar.on-hero > div:first-child {
-            background: linear-gradient(135deg, rgb(var(--malva-700-rgb) / 0.50), rgb(var(--malva-500-rgb) / 0.34));
-            backdrop-filter: blur(26px) saturate(145%);
-            -webkit-backdrop-filter: blur(26px) saturate(145%);
-            border: 1px solid rgb(var(--blanco-rgb) / 0.22);
-            box-shadow: 0 20px 48px -20px rgb(var(--malva-950-rgb) / 0.45), inset 0 1px 0 rgb(var(--blanco-rgb) / 0.24);
+            background: rgb(var(--malva-700-rgb) / 0.54);
+            backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+            box-shadow: 0 18px 42px -18px rgb(var(--malva-950-rgb) / 0.42), inset 0 1px 0 rgb(var(--blanco-rgb) / 0.22);
             color: var(--marfil);
         }
         #navbar.on-light > div:first-child {
-            background: rgba(255, 253, 251, 0.88);
-            backdrop-filter: blur(28px) saturate(170%);
-            -webkit-backdrop-filter: blur(28px) saturate(170%);
-            border: 1px solid rgb(var(--malva-200-rgb) / 0.42);
-            box-shadow: 0 18px 46px -18px rgb(var(--malva-950-rgb) / 0.14), 0 2px 10px rgb(var(--malva-950-rgb) / 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.98);
-            color: var(--carbon);
+            background: rgba(255, 253, 251, 0.90);
+            backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+            box-shadow: 0 16px 40px -18px rgb(var(--malva-950-rgb) / 0.14), 0 2px 8px rgb(var(--malva-950-rgb) / 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.98);
+            color: #262023;
         }
         #navLogo {
-            height: 30px !important; max-height: 30px !important; width: auto !important;
-            transform: translateY(-2px); transition: transform 300ms var(--ease-out-luxe);
+            height: 29px !important; max-height: 29px !important; width: auto !important;
+            transform: translateY(-2px); transition: transform 280ms var(--ease-out-luxe);
         }
         @media (min-width: 768px) {
-            #navLogo { height: 34px !important; max-height: 34px !important; transform: translateY(-2.5px); }
+            #navLogo { height: 33px !important; max-height: 33px !important; transform: translateY(-2.5px); }
         }
         a:hover #navLogo { transform: translateY(-2.5px) scale(1.03); }
 
@@ -610,80 +666,91 @@
         .nav-glide-pill {
             position: absolute; top: 4px; left: 0; height: calc(100% - 8px); border-radius: 9999px;
             pointer-events: none; opacity: 0; transform: translate3d(0, 0, 0);
-            transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), width 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 260ms ease, background-color 320ms ease;
+            transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1), width 380ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
             will-change: transform, width; z-index: 0;
         }
-        #navbar.on-hero .nav-glide-pill { background: rgb(var(--blanco-rgb) / 0.18); box-shadow: inset 0 1px 0 rgb(var(--blanco-rgb) / 0.24); }
-        #navbar.on-light .nav-glide-pill {
-            background: linear-gradient(135deg, rgb(var(--malva-50-rgb) / 0.98), rgb(var(--cuarzo-rgb) / 0.55));
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92);
-        }
+        #navbar.on-hero .nav-glide-pill { background: rgb(var(--blanco-rgb) / 0.18); }
+        #navbar.on-light .nav-glide-pill { background: rgb(var(--malva-50-rgb) / 0.96); }
         .nav-item {
             position: relative; z-index: 1; padding: 0 0.72rem !important; min-height: 40px; border-radius: 9999px;
-            opacity: 0.80; letter-spacing: 0.16em; transition: opacity 240ms ease, color 240ms ease;
+            opacity: 0.80; letter-spacing: 0.16em; transition: opacity 220ms ease, color 220ms ease;
         }
-        @media (min-width: 1200px) { .nav-item { padding: 0 1rem !important; letter-spacing: 0.21em; } }
+        @media (min-width: 1200px) { .nav-item { padding: 0 1rem !important; letter-spacing: 0.20em; } }
         .nav-item:hover, .nav-item.active { opacity: 1; }
         .nav-item::after { display: none !important; }
-        #navbar.on-light .nav-item.active { color: var(--malva-900); font-weight: 600; }
-        #navbar.on-hero .nav-item.active { color: var(--marfil); font-weight: 600; }
+        #navbar.on-light .nav-item.active { color: var(--malva-900); font-weight: 500; }
+        #navbar.on-hero .nav-item.active { color: var(--marfil); font-weight: 500; }
+
+        #menuBtn { border: 0 !important; background: rgba(255, 255, 255, 0.14); }
+        #navbar.on-light #menuBtn { background: rgba(244, 236, 238, 0.85); color: var(--malva-900); }
 
         #mobileNav {
             pointer-events: auto; max-width: 80rem; margin: 0.6rem auto 0; border-radius: 1.5rem;
-            border: 1px solid rgb(var(--malva-200-rgb) / 0.45) !important;
-            background: rgba(255, 253, 251, 0.96); backdrop-filter: blur(28px); -webkit-backdrop-filter: blur(28px);
+            border: 0 !important; background: rgba(255, 253, 251, 0.98);
             box-shadow: 0 28px 60px -18px rgb(var(--malva-950-rgb) / 0.22);
         }
-        #mobileNav .m-item.active { color: var(--malva-700); font-weight: 600; }
+        #mobileNav .m-item.active { color: var(--malva-700); font-weight: 500; }
 
         /* =====================================================
-           PORTADA HERO · KEN BURNS + VELO PRISMÁTICO + COREOOGRAFÍA
+           PORTADA HERO · ROSTRO COMPLETO VISIBLE EN CELULAR + MOVIMIENTO FLUIDO
         ====================================================== */
         @keyframes heroKenBurns {
-            0%   { transform: scale(1.03) translate3d(0%, 0%, 0); }
-            50%  { transform: scale(1.10) translate3d(-1.6%, -1.0%, 0); }
-            100% { transform: scale(1.06) translate3d(1.2%, -0.5%, 0); }
+            0%   { transform: scale(1.02) translate3d(0%, 0%, 0); }
+            100% { transform: scale(1.09) translate3d(-1.4%, -0.8%, 0); }
         }
-        .hero-ken-burns { will-change: transform; animation: heroKenBurns 24s ease-in-out infinite alternate; }
+        .hero-ken-burns {
+            will-change: transform;
+            animation: heroKenBurns 22s ease-in-out infinite alternate;
+            object-position: 38% 50%;
+        }
+        /* En celular vertical: encuadre exacto en el rostro completo de la mujer (ojos, nariz, labios y serenidad) */
+        @media (max-width: 767.98px) {
+            .hero-ken-burns {
+                object-position: 28% 54% !important;
+                opacity: 0.46 !important;
+            }
+            [data-view="inicio"] > section:first-child {
+                align-items: flex-end !important;
+                padding-bottom: calc(5.2rem + var(--sab)) !important;
+            }
+        }
         @keyframes heroPrismShift {
-            0%   { transform: translate3d(-4%, -2%, 0) scale(1); opacity: 0.42; }
-            50%  { transform: translate3d(4%, 3%, 0) scale(1.08); opacity: 0.62; }
-            100% { transform: translate3d(-2%, 2%, 0) scale(1.03); opacity: 0.46; }
+            0%   { transform: translate3d(-3%, -2%, 0) scale(1); opacity: 0.36; }
+            100% { transform: translate3d(4%, 3%, 0) scale(1.08); opacity: 0.58; }
         }
         .hero-prism-veil {
-            position: absolute; inset: -12%; pointer-events: none; z-index: 2;
+            position: absolute; inset: -10%; pointer-events: none; z-index: 2;
             background:
-                radial-gradient(ellipse 46% 42% at 24% 28%, rgba(255, 246, 240, 0.24) 0%, transparent 70%),
-                radial-gradient(ellipse 52% 46% at 76% 68%, rgba(244, 217, 208, 0.22) 0%, transparent 72%),
-                radial-gradient(ellipse 38% 36% at 50% 42%, rgba(255, 253, 251, 0.14) 0%, transparent 66%);
-            will-change: transform, opacity; animation: heroPrismShift 18s ease-in-out infinite alternate;
+                radial-gradient(ellipse 46% 42% at 24% 28%, rgba(255, 246, 240, 0.26) 0%, transparent 70%),
+                radial-gradient(ellipse 52% 46% at 76% 68%, rgba(244, 217, 208, 0.24) 0%, transparent 72%);
+            will-change: transform, opacity; animation: heroPrismShift 16s ease-in-out infinite alternate;
         }
         @keyframes heroRise {
-            from { opacity: 0; transform: translate3d(0, 20px, 0); }
+            from { opacity: 0; transform: translate3d(0, 18px, 0); }
             to   { opacity: 1; transform: translate3d(0, 0, 0); }
         }
-        [data-view="inicio"].is-active .hero-stagger-1 { animation: heroRise 760ms var(--ease-out-luxe) 60ms both; }
-        [data-view="inicio"].is-active .hero-stagger-2 { animation: heroRise 760ms var(--ease-out-luxe) 200ms both; }
-        [data-view="inicio"].is-active .hero-stagger-3 { animation: heroRise 760ms var(--ease-out-luxe) 340ms both; }
+        [data-view="inicio"].is-active .hero-stagger-1 { animation: heroRise 700ms cubic-bezier(0.22, 1, 0.36, 1) 50ms both; }
+        [data-view="inicio"].is-active .hero-stagger-2 { animation: heroRise 700ms cubic-bezier(0.22, 1, 0.36, 1) 170ms both; }
+        [data-view="inicio"].is-active .hero-stagger-3 { animation: heroRise 700ms cubic-bezier(0.22, 1, 0.36, 1) 290ms both; }
 
         .btn-ivory {
             position: relative; overflow: hidden;
-            box-shadow: 0 14px 34px -12px rgb(var(--malva-950-rgb) / 0.36), inset 0 1px 0 rgba(255,255,255,0.96);
+            box-shadow: 0 14px 32px -12px rgb(var(--malva-950-rgb) / 0.34);
         }
         .btn-ivory::after {
             content: ''; position: absolute; inset: 0;
             background: linear-gradient(110deg, transparent 25%, rgba(255,255,255,0.78) 50%, transparent 75%);
-            transform: translateX(-125%); transition: transform 760ms var(--ease-out-luxe); pointer-events: none;
+            transform: translateX(-125%); transition: transform 720ms var(--ease-out-luxe); pointer-events: none;
         }
         .btn-ivory:hover::after { transform: translateX(125%); }
 
         .hero-scroll-cue {
-            position: absolute; bottom: max(1.3rem, env(safe-area-inset-bottom)); left: 50%;
+            position: absolute; bottom: max(1.2rem, env(safe-area-inset-bottom)); left: 50%;
             transform: translateX(-50%); z-index: 12; display: flex; flex-direction: column;
             align-items: center; gap: 6px; color: rgb(var(--marfil-rgb) / 0.80);
             font-size: 9px; letter-spacing: 0.32em; text-transform: uppercase; pointer-events: none;
         }
-        .hero-scroll-line { width: 1px; height: 26px; background: rgb(var(--blanco-rgb) / 0.24); overflow: hidden; position: relative; }
+        .hero-scroll-line { width: 1px; height: 24px; background: rgb(var(--blanco-rgb) / 0.24); overflow: hidden; position: relative; }
         .hero-scroll-line::after {
             content: ''; position: absolute; top: -100%; left: 0; width: 100%; height: 100%;
             background: linear-gradient(180deg, transparent, var(--marfil), var(--cuarzo));
@@ -695,144 +762,83 @@
             100% { transform: translateY(200%); opacity: 0; }
         }
 
-        /* Ornamento editorial diamante BYAMOND */
-        .ornament-luxe {
-            display: inline-flex; align-items: center; justify-content: center; gap: 12px; margin-inline: auto;
-        }
-        .ornament-luxe i.line { display: block; width: 44px; height: 1px; background: linear-gradient(90deg, transparent, var(--oro-rosa), var(--malva-300)); }
+        .ornament-luxe { display: inline-flex; align-items: center; justify-content: center; gap: 12px; margin-inline: auto; }
+        .ornament-luxe i.line { display: block; width: 42px; height: 1px; background: linear-gradient(90deg, transparent, var(--oro-rosa), var(--malva-300)); }
         .ornament-luxe i.line:last-child { background: linear-gradient(90deg, var(--malva-300), var(--oro-rosa), transparent); }
         .ornament-luxe i.gem { display: block; width: 6px; height: 6px; background: linear-gradient(135deg, var(--oro-rosa), var(--malva-500)); transform: rotate(45deg); }
 
         /* =====================================================
-           TARJETAS ELABORADAS DE ALTA COSTURA (PRESENCIA + PROFUNDIDAD + FILO ORO-ROSA)
-           NO lavadas ni desnudas: marco perla-malva fino, cuerpo cremoso luminoso,
-           brillo superior en hover y detalles cuidados en cada tarjeta
+           TARJETAS ELABORADAS SIN TRAZOS DUROS NI BACKDROP-BLUR PESADO (120 FPS REAL)
+           Sólido-cremoso luminoso + sombra ambiental suave + filo oro-rosa en hover
         ====================================================== */
         .card-luxe {
             position: relative;
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(252, 248, 249, 0.92) 100%);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgb(var(--malva-200-rgb) / 0.48) !important;
+            background: rgba(255, 254, 253, 0.94);
+            border: 0 !important;
+            outline: 0 !important;
             border-radius: 1.55rem;
             box-shadow:
-                0 2px 6px rgb(var(--malva-950-rgb) / 0.035),
-                0 20px 48px -22px rgb(var(--malva-950-rgb) / 0.14),
-                inset 0 1px 0 rgba(255, 255, 255, 0.98);
-            transition: transform 400ms var(--ease-spring), border-color 300ms var(--ease-out-luxe), box-shadow 400ms var(--ease-out-luxe);
+                0 2px 8px rgb(var(--malva-950-rgb) / 0.035),
+                0 20px 48px -22px rgb(var(--malva-950-rgb) / 0.14);
+            transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 360ms ease;
         }
-        /* Filo luminoso oro-rosa que aparece sutilmente en el borde superior al pasar el cursor */
         .card-luxe::after {
-            content: '';
-            position: absolute;
-            top: 0; left: 12%; right: 12%;
-            height: 2px;
+            content: ''; position: absolute; top: 0; left: 14%; right: 14%; height: 2px;
             background: linear-gradient(90deg, transparent, var(--oro-rosa), var(--malva-400), transparent);
-            opacity: 0;
-            transform: scaleX(0.4);
-            transition: opacity 360ms ease, transform 420ms var(--ease-out-luxe);
-            pointer-events: none;
-            z-index: 8;
+            opacity: 0; transform: scaleX(0.4);
+            transition: opacity 320ms ease, transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+            pointer-events: none; z-index: 8;
         }
         .card-luxe:hover {
-            transform: translate3d(0, -6px, 0);
-            border-color: rgb(var(--malva-400-rgb) / 0.58) !important;
-            box-shadow:
-                0 10px 24px -10px rgb(var(--malva-950-rgb) / 0.09),
-                0 34px 70px -22px rgb(var(--malva-950-rgb) / 0.22),
-                inset 0 1px 0 rgba(255, 255, 255, 1);
+            transform: translate3d(0, -5px, 0);
+            box-shadow: 0 10px 24px -10px rgb(var(--malva-950-rgb) / 0.08), 0 32px 66px -22px rgb(var(--malva-950-rgb) / 0.21);
         }
         .card-luxe:hover::after { opacity: 1; transform: scaleX(1); }
 
-        /* Acabado editorial en la fotografía superior de cada servicio */
-        [data-view="servicios"] .card-luxe > div:first-child {
-            position: relative;
-            background: #F4ECEE;
-        }
+        [data-view="servicios"] .card-luxe > div:first-child { position: relative; background: #F4ECEE; }
         [data-view="servicios"] .card-luxe > div:first-child::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(180deg, rgba(255,255,255,0) 68%, rgba(44, 30, 34, 0.14) 100%);
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(180deg, rgba(255,255,255,0) 68%, rgba(44, 30, 34, 0.12) 100%);
             pointer-events: none;
         }
-        /* Encabezados de grupo en Servicios: cápsula arquitectónica numerada */
         .srv-group-head {
-            display: flex;
-            flex-direction: column;
-            gap: 0.35rem;
-            padding: 1.35rem 1.65rem;
-            margin-bottom: 2rem !important;
-            border-radius: 1.35rem;
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(250, 243, 245, 0.78) 100%);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgb(var(--malva-200-rgb) / 0.44) !important;
-            box-shadow: 0 14px 36px -22px rgb(var(--malva-950-rgb) / 0.14), inset 0 1px 0 rgba(255,255,255,0.95);
+            display: flex; flex-direction: column; gap: 0.35rem;
+            padding: 1.35rem 1.65rem; margin-bottom: 2rem !important; border-radius: 1.4rem;
+            background: rgba(255, 254, 253, 0.92);
+            border: 0 !important;
+            box-shadow: 0 14px 36px -20px rgb(var(--malva-950-rgb) / 0.13), 0 2px 8px rgb(var(--malva-950-rgb) / 0.03);
         }
-        .srv-group-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.55rem;
-        }
+        .srv-group-badge { display: inline-flex; align-items: center; gap: 0.55rem; }
         .srv-group-num {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 26px;
-            height: 26px;
-            border-radius: 9999px;
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 26px; height: 26px; border-radius: 9999px;
             background: linear-gradient(135deg, var(--malva-500), var(--malva-700));
-            color: var(--marfil);
-            font-size: 10px;
-            font-weight: 700;
-            letter-spacing: 0.06em;
-            box-shadow: 0 6px 14px -6px rgb(var(--malva-900-rgb) / 0.5);
+            color: var(--marfil); font-size: 10px; font-weight: 500; letter-spacing: 0.06em;
         }
 
-        /* Acordeón de Cuidado Post Tratamiento más cuidado y táctil */
         .disclosure-luxe {
-            background: linear-gradient(135deg, rgba(248, 242, 244, 0.92), rgba(255, 253, 251, 0.88)) !important;
-            border: 1px solid rgb(var(--malva-200-rgb) / 0.48) !important;
-            transition: border-color 240ms ease, background-color 240ms ease;
+            background: rgba(247, 241, 243, 0.85) !important;
+            border: 0 !important;
+            transition: background-color 220ms ease;
         }
-        .disclosure-luxe[open] {
-            border-color: rgb(var(--malva-400-rgb) / 0.55) !important;
-            background: #FFFFFF !important;
-        }
-
-        .luxe-spot::before {
-            content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 6;
-            opacity: 0;
-            background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 252, 248, 0.24), transparent 62%);
-            transition: opacity 320ms ease;
-        }
-        .luxe-spot:hover::before { opacity: 1; }
+        .disclosure-luxe[open] { background: #FAF5F6 !important; }
 
         .card-luxe img, article img {
             filter: contrast(1.015) saturate(1.02);
-            transition: transform 700ms var(--ease-out-luxe), filter 320ms var(--ease-out-luxe);
+            transition: transform 640ms cubic-bezier(0.22, 1, 0.36, 1);
         }
-        .card-luxe:hover img { filter: contrast(1.03) saturate(1.04); }
-
-        .btn-mauve {
-            box-shadow: 0 12px 28px -12px rgb(var(--malva-900-rgb) / 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.26);
-        }
+        .btn-mauve { box-shadow: 0 12px 26px -12px rgb(var(--malva-900-rgb) / 0.44); }
         .btn-mauve:active, .btn-ivory:active { transform: scale(0.97) !important; }
 
-        /* Bento Grid con presencia rica y marco fino (sin doble caja detrás de Reserva tu Evaluación) */
+        /* Bento Grid sin trazos duros + iPad balanceado */
         #accesos a.group {
-            position: relative;
-            border: 1px solid rgb(var(--malva-200-rgb) / 0.45) !important;
-            outline: 0 !important;
-            box-shadow: 0 22px 54px -24px rgb(var(--malva-950-rgb) / 0.18), 0 2px 10px rgb(var(--malva-950-rgb) / 0.04), inset 0 1px 0 rgba(255,255,255,0.65);
-            transition: transform 440ms var(--ease-out-luxe), box-shadow 440ms var(--ease-out-luxe), border-color 300ms ease;
-            will-change: transform;
+            position: relative; border: 0 !important; outline: 0 !important;
+            box-shadow: 0 20px 50px -22px rgb(var(--malva-950-rgb) / 0.16), 0 2px 8px rgb(var(--malva-950-rgb) / 0.04);
+            transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 380ms ease;
         }
         #accesos a.group:hover {
             transform: translate3d(0, -5px, 0);
-            border-color: rgb(var(--malva-400-rgb) / 0.65) !important;
-            box-shadow: 0 36px 76px -24px rgb(var(--malva-950-rgb) / 0.26);
+            box-shadow: 0 34px 72px -24px rgb(var(--malva-950-rgb) / 0.24);
         }
         @media (min-width: 768px) and (max-width: 1023.98px) {
             #accesos .grid { grid-auto-rows: auto !important; }
@@ -842,38 +848,35 @@
             #accesos .grid > a:nth-child(4) { grid-column: span 6 / span 6 !important; min-height: 230px !important; }
         }
         #accesos a.col-span-12[href="#contacto"] {
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.94) 0%, rgba(251, 245, 247, 0.88) 100%) !important;
-            backdrop-filter: blur(22px) saturate(145%);
-            -webkit-backdrop-filter: blur(22px) saturate(145%);
-            border: 1px solid rgb(var(--malva-200-rgb) / 0.45) !important;
-            outline: 0 !important;
-            box-shadow: 0 24px 60px -24px rgb(var(--malva-950-rgb) / 0.16), 0 2px 10px rgb(var(--malva-950-rgb) / 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.98) !important;
+            background: rgba(255, 254, 253, 0.95) !important;
+            border: 0 !important; outline: 0 !important;
+            box-shadow: 0 22px 54px -22px rgb(var(--malva-950-rgb) / 0.15), 0 2px 8px rgb(var(--malva-950-rgb) / 0.04) !important;
         }
         @media (min-width: 1024px) {
             #accesos a.col-span-12[href="#contacto"] .btn-mauve { margin-right: 4rem; }
         }
 
-        /* Navegador fijo de especialidades en Servicios */
+        /* Navegador fijo de especialidades en Servicios (SIN trazos duros) */
         .srv-sticky-bar {
-            position: sticky; top: calc(5.2rem + var(--sat)); z-index: 30;
-            margin: 1.5rem auto 2rem; width: fit-content; max-width: calc(100% - 1.5rem);
-            padding: 0.42rem; border-radius: 9999px;
-            background: rgba(255, 253, 251, 0.90); backdrop-filter: blur(24px) saturate(165%); -webkit-backdrop-filter: blur(24px) saturate(165%);
-            border: 1px solid rgb(var(--malva-200-rgb) / 0.48);
-            box-shadow: 0 18px 42px -18px rgb(var(--malva-950-rgb) / 0.16), 0 2px 8px rgb(var(--malva-950-rgb) / 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.98);
+            position: sticky; top: calc(5.1rem + var(--sat)); z-index: 30;
+            margin: 1.25rem auto 2rem; width: fit-content; max-width: calc(100% - 1.5rem);
+            padding: 0.4rem; border-radius: 9999px;
+            background: rgba(255, 253, 251, 0.95);
+            border: 0 !important;
+            box-shadow: 0 16px 38px -16px rgb(var(--malva-950-rgb) / 0.15), 0 2px 8px rgb(var(--malva-950-rgb) / 0.04);
             display: flex; align-items: center; gap: 0.3rem; overflow-x: auto; scrollbar-width: none;
         }
         .srv-sticky-bar::-webkit-scrollbar { display: none; }
         .srv-jump-pill {
-            min-height: 44px; padding: 0.45rem 1.05rem; border-radius: 9999px;
+            min-height: 44px; padding: 0.45rem 1.05rem; border-radius: 9999px; border: 0;
             font-size: 0.72rem; font-weight: 500; letter-spacing: 0.04em; white-space: nowrap;
-            color: var(--plomo-500); transition: background-color 240ms ease, color 240ms ease, transform 200ms var(--ease-spring);
+            color: #63595D; transition: background-color 220ms ease, color 220ms ease;
             display: inline-flex; align-items: center;
         }
         .srv-jump-pill:hover { color: var(--malva-900); background: rgb(var(--malva-50-rgb) / 0.85); }
         .srv-jump-pill.is-active {
             background: linear-gradient(135deg, var(--malva-500), var(--malva-700)); color: var(--marfil);
-            box-shadow: 0 8px 20px -10px rgb(var(--malva-900-rgb) / 0.48);
+            box-shadow: 0 8px 20px -10px rgb(var(--malva-900-rgb) / 0.44);
         }
 
         @media (max-width: 767.98px) {
@@ -884,79 +887,68 @@
             }
         }
 
-        .v2-reveal {
-            opacity: 0; transform: translate3d(0, 18px, 0);
-            transition: opacity 560ms var(--ease-out-luxe), transform 640ms var(--ease-out-luxe);
-            will-change: transform, opacity;
-        }
-        .v2-reveal.is-in { opacity: 1; transform: translate3d(0, 0, 0); }
-
         /* =====================================================
-           CLIENTES V7 · PORTALES EDITORIALES + CASOS REALES SIN RECORTES NI HUECOS
+           CLIENTES V8 · ÓVALOS SIN TRAZOS · GRID REAL 100 % ESTABLE EN ANDROID/iPHONE
         ====================================================== */
         .clientes-stats-pill {
             display: inline-grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: center;
-            width: min(100%, 420px); padding: 0.7rem 1rem; border-radius: 1.4rem;
-            background: rgba(255, 255, 255, 0.90); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-            border: 1px solid rgb(var(--malva-200-rgb) / 0.45);
-            box-shadow: 0 14px 32px -16px rgba(94, 67, 74, 0.16), inset 0 1px 0 rgba(255,255,255,0.98);
+            width: min(100%, 420px); padding: 0.75rem 1rem; border-radius: 1.4rem;
+            background: rgba(255, 254, 253, 0.94); border: 0;
+            box-shadow: 0 14px 32px -16px rgba(94, 67, 74, 0.14), 0 2px 6px rgba(94, 67, 74, 0.03);
         }
         .clientes-stat-cell { display: flex; flex-direction: column; align-items: center; padding-inline: 0.5rem; }
-        .clientes-stat-cell + .clientes-stat-cell { border-left: 1px solid rgb(var(--malva-200-rgb) / 0.45); }
+        .clientes-stat-cell + .clientes-stat-cell { border-left: 1px solid rgb(var(--malva-200-rgb) / 0.35); }
         @media (min-width: 640px) {
             .clientes-stats-pill { display: inline-flex; width: auto; border-radius: 9999px; padding: 0.65rem 1.5rem; gap: 1.25rem; }
             .clientes-stat-cell { flex-direction: row; gap: 0.4rem; padding-inline: 0; }
-            .clientes-stat-cell + .clientes-stat-cell { padding-left: 1.25rem; border-left: 1px solid rgb(var(--malva-200-rgb) / 0.45); }
+            .clientes-stat-cell + .clientes-stat-cell { padding-left: 1.25rem; border-left: 1px solid rgb(var(--malva-200-rgb) / 0.35); }
         }
 
         .tgroup-card {
             position: relative;
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(252, 248, 249, 0.90) 100%);
-            backdrop-filter: blur(20px) saturate(145%); -webkit-backdrop-filter: blur(20px) saturate(145%);
-            border: 1px solid rgb(var(--malva-200-rgb) / 0.48) !important;
+            background: rgba(255, 254, 253, 0.96);
+            border: 0 !important; outline: 0 !important;
             border-radius: 1.75rem; overflow: hidden;
-            box-shadow: 0 2px 10px rgb(var(--malva-950-rgb) / 0.035), 0 24px 58px -24px rgb(var(--malva-950-rgb) / 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.98);
-            transition: transform 420ms var(--ease-out-luxe), border-color 300ms ease, box-shadow 420ms var(--ease-out-luxe);
-            will-change: transform;
+            box-shadow: 0 2px 10px rgb(var(--malva-950-rgb) / 0.035), 0 22px 54px -22px rgb(var(--malva-950-rgb) / 0.14);
+            transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 360ms ease;
         }
         .tgroup-card:hover {
-            transform: translate3d(0, -6px, 0);
-            border-color: rgb(var(--malva-400-rgb) / 0.62) !important;
-            box-shadow: 0 10px 26px -10px rgb(var(--malva-950-rgb) / 0.09), 0 38px 78px -24px rgb(var(--malva-950-rgb) / 0.24);
+            transform: translate3d(0, -5px, 0);
+            box-shadow: 0 10px 26px -10px rgb(var(--malva-950-rgb) / 0.08), 0 36px 74px -24px rgb(var(--malva-950-rgb) / 0.22);
         }
         .tgroup-card.is-open {
-            border-color: var(--malva-500) !important;
-            box-shadow: 0 0 0 1px rgb(var(--malva-500-rgb) / 0.35), 0 32px 74px -24px rgb(var(--malva-900-rgb) / 0.24);
+            box-shadow: 0 0 0 2px rgb(var(--malva-400-rgb) / 0.45), 0 30px 68px -22px rgb(var(--malva-900-rgb) / 0.22);
         }
 
         .tgroup-hero-media { position: relative; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; background: #F4ECEE; }
         .tgroup-hero-media img {
             width: 100%; height: 100%; object-fit: cover; display: block;
             filter: contrast(1.01) saturate(1.02) !important;
-            transition: transform 820ms var(--ease-out-luxe); will-change: transform;
+            transition: transform 720ms cubic-bezier(0.22, 1, 0.36, 1);
         }
-        .tgroup-card:hover .tgroup-hero-media img { transform: scale(1.045); }
+        .tgroup-card:hover .tgroup-hero-media img { transform: scale(1.04); }
         .tgroup-hero-media::after {
             content: ''; position: absolute; inset: 0;
-            background: linear-gradient(180deg, rgba(255,255,255,0) 64%, rgba(44, 30, 34, 0.10) 100%);
+            background: linear-gradient(180deg, rgba(255,255,255,0) 68%, rgba(44, 30, 34, 0.09) 100%);
             pointer-events: none;
         }
 
         .tgroup-chevron {
-            width: 44px; height: 44px; border-radius: 9999px;
-            background: rgb(var(--malva-50-rgb) / 0.95); color: var(--malva-700);
-            border: 1px solid rgb(var(--malva-200-rgb) / 0.45);
+            width: 44px; height: 44px; border-radius: 9999px; border: 0;
+            background: rgba(245, 237, 239, 0.95); color: var(--malva-700);
             display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
-            transition: transform 360ms var(--ease-spring), background-color 260ms ease, color 260ms ease, border-color 260ms ease;
+            transition: transform 340ms var(--ease-spring), background-color 240ms ease, color 240ms ease;
         }
-        .tgroup-card:hover .tgroup-chevron { background: var(--malva-400); border-color: transparent; color: var(--blanco); }
-        .tgroup-card.is-open .tgroup-chevron { background: var(--malva-700); border-color: transparent; color: var(--marfil); transform: rotate(180deg); }
+        .tgroup-card:hover .tgroup-chevron { background: var(--malva-400); color: var(--blanco); }
+        .tgroup-card.is-open .tgroup-chevron { background: var(--malva-700); color: var(--marfil); transform: rotate(180deg); }
 
+        /* Escenario desplegado: sin backdrop-filter -> 0 tiles en blanco en Android Chrome */
         .tstage-panel {
-            background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(24px) saturate(150%); -webkit-backdrop-filter: blur(24px) saturate(150%);
-            border: 1px solid rgb(var(--malva-300-rgb) / 0.52); border-radius: 1.85rem;
-            box-shadow: 0 4px 14px rgb(var(--malva-950-rgb) / 0.04), 0 38px 86px -26px rgb(var(--malva-950-rgb) / 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.98);
-            overflow: hidden; animation: tstageIn 460ms var(--ease-out-luxe) both;
+            background: rgba(255, 254, 253, 0.97);
+            border: 0; border-radius: 1.85rem;
+            box-shadow: 0 4px 14px rgb(var(--malva-950-rgb) / 0.04), 0 34px 80px -24px rgb(var(--malva-950-rgb) / 0.19);
+            overflow: hidden;
+            animation: tstageIn 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
         }
         @keyframes tstageIn {
             from { opacity: 0; transform: translate3d(0, 16px, 0) scale(0.99); }
@@ -966,67 +958,64 @@
         .subtab-bar { scrollbar-width: none; -ms-overflow-style: none; }
         .subtab-bar::-webkit-scrollbar { display: none; }
         .subtab-btn {
-            min-height: 44px; padding: 0.5rem 1.15rem; border-radius: 9999px;
-            border: 1px solid rgb(var(--malva-200-rgb) / 0.55);
-            background: rgba(255, 253, 251, 0.92); color: var(--plomo-500);
+            min-height: 44px; padding: 0.5rem 1.15rem; border-radius: 9999px; border: 0;
+            background: rgba(245, 238, 240, 0.92); color: #5E5458;
             font-size: 0.75rem; font-weight: 500; letter-spacing: 0.03em; white-space: nowrap;
             display: inline-flex; align-items: center; gap: 0.45rem; cursor: pointer;
-            transition: transform 180ms var(--ease-spring), background-color 240ms ease, color 240ms ease, border-color 240ms ease, box-shadow 240ms ease;
+            transition: background-color 220ms ease, color 220ms ease, transform 180ms ease;
         }
-        .subtab-btn:hover { border-color: var(--malva-400); color: var(--malva-900); transform: translate3d(0, -1px, 0); }
+        .subtab-btn:hover { background: rgb(var(--malva-50-rgb) / 1); color: var(--malva-900); }
         .subtab-btn[aria-selected="true"] {
             background: linear-gradient(135deg, var(--malva-500) 0%, var(--malva-700) 100%);
-            border-color: transparent; color: var(--marfil);
-            box-shadow: 0 10px 24px -10px rgb(var(--malva-900-rgb) / 0.48);
+            color: var(--marfil);
+            box-shadow: 0 10px 22px -10px rgb(var(--malva-900-rgb) / 0.44);
         }
 
         .quick-treat-pill {
-            min-height: 44px; padding: 0.48rem 1.08rem; border-radius: 9999px;
-            border: 1px solid rgb(var(--malva-200-rgb) / 0.55);
-            background: rgba(255, 253, 251, 0.90); backdrop-filter: blur(14px);
-            color: var(--plomo-500); font-size: 0.74rem; font-weight: 500; white-space: nowrap;
+            min-height: 44px; padding: 0.48rem 1.1rem; border-radius: 9999px; border: 0;
+            background: rgba(255, 254, 253, 0.94); color: #5E5458;
+            font-size: 0.74rem; font-weight: 500; white-space: nowrap;
             display: inline-flex; align-items: center; gap: 0.45rem; cursor: pointer;
-            box-shadow: 0 6px 20px -10px rgb(var(--malva-950-rgb) / 0.14), inset 0 1px 0 rgba(255,255,255,0.94);
-            transition: transform 180ms var(--ease-spring), background-color 220ms ease, color 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+            box-shadow: 0 8px 22px -12px rgb(var(--malva-950-rgb) / 0.14), 0 1px 4px rgb(var(--malva-950-rgb) / 0.04);
+            transition: background-color 220ms ease, color 220ms ease, transform 180ms ease;
         }
-        .quick-treat-pill:hover { border-color: var(--malva-400); color: var(--malva-900); transform: translate3d(0, -1px, 0); }
+        .quick-treat-pill:hover { color: var(--malva-900); transform: translate3d(0, -1px, 0); }
         .quick-treat-pill.is-active {
             background: linear-gradient(135deg, var(--malva-700), var(--malva-900));
-            border-color: transparent; color: var(--marfil);
-            box-shadow: 0 12px 26px -10px rgb(var(--malva-950-rgb) / 0.42);
+            color: var(--marfil);
+            box-shadow: 0 12px 24px -10px rgb(var(--malva-950-rgb) / 0.38);
         }
 
-        .caso-masonry { column-count: 1; column-gap: 1.4rem; }
-        @media (min-width: 640px) { .caso-masonry { column-count: 2; } }
-        @media (min-width: 1024px) { .caso-masonry { column-count: 3; } }
+        /* GRID REAL 100 % ESTABLE (REEMPLAZA CSS COLUMNS PARA CERO TEXTOS CORTADOS EN ANDROID) */
+        .caso-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 1.35rem;
+            align-items: start;
+        }
+        @media (min-width: 640px) { .caso-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (min-width: 1024px) { .caso-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
         .caso-carousel {
-            display: flex; align-items: flex-start; gap: 1.25rem;
+            display: flex; align-items: flex-start; gap: 1.2rem;
             overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 0.75rem;
             scrollbar-width: thin; scrollbar-color: var(--malva-300) transparent;
         }
-        .caso-carousel .caso-card { flex: 0 0 min(84vw, 370px); scroll-snap-align: start; margin-bottom: 0; }
+        .caso-carousel .caso-card { flex: 0 0 min(84vw, 370px); scroll-snap-align: start; }
 
         .caso-card {
-            display: flex; flex-direction: column; width: 100%; break-inside: avoid;
-            margin-bottom: 1.4rem; background: #FFFFFF;
-            border: 1px solid rgb(var(--malva-200-rgb) / 0.48); border-radius: 1.35rem;
+            display: flex; flex-direction: column; width: 100%;
+            background: #FFFFFF; border: 0; border-radius: 1.35rem;
             overflow: hidden; text-align: left; cursor: pointer;
-            box-shadow: 0 16px 38px -22px rgb(var(--malva-950-rgb) / 0.16), 0 2px 8px rgb(var(--malva-950-rgb) / 0.04);
-            transition: transform 340ms var(--ease-spring), border-color 240ms ease, box-shadow 340ms var(--ease-out-luxe);
-            animation: cardPop 440ms var(--ease-out-luxe) both; will-change: transform;
-        }
-        @keyframes cardPop {
-            from { opacity: 0; transform: translate3d(0, 14px, 0); }
-            to   { opacity: 1; transform: translate3d(0, 0, 0); }
+            box-shadow: 0 14px 34px -20px rgb(var(--malva-950-rgb) / 0.16), 0 2px 8px rgb(var(--malva-950-rgb) / 0.04);
+            transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 320ms ease;
         }
         .caso-card:hover {
-            transform: translate3d(0, -5px, 0); border-color: rgb(var(--malva-400-rgb) / 0.68);
-            box-shadow: 0 28px 58px -20px rgb(var(--malva-950-rgb) / 0.24);
+            transform: translate3d(0, -4px, 0);
+            box-shadow: 0 26px 52px -20px rgb(var(--malva-950-rgb) / 0.24);
         }
         .caso-media-natural { position: relative; width: 100%; overflow: hidden; background: #F6F0F1; }
-        .caso-media-natural img { width: 100%; height: auto; display: block; filter: none !important; transition: transform 620ms var(--ease-out-luxe); will-change: transform; }
-        .caso-card:hover .caso-media-natural img { transform: scale(1.025); }
+        .caso-media-natural img { width: 100%; height: auto; display: block; filter: none !important; }
 
         .caso-pair-stack { display: flex; flex-direction: column; gap: 3px; background: #FAF6F5; }
         .caso-pair-slot { position: relative; width: 100%; overflow: hidden; background: #F4ECEE; }
@@ -1034,53 +1023,49 @@
 
         .caso-tag-ba {
             position: absolute; top: 10px; left: 10px; z-index: 4; padding: 4px 11px; border-radius: 9999px;
-            font-size: 0.625rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
-            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            font-size: 0.625rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase;
         }
-        .caso-tag-antes { background: rgb(var(--carbon-rgb) / 0.72); color: var(--marfil); }
-        .caso-tag-despues { background: rgb(var(--malva-700-rgb) / 0.92); color: var(--marfil); }
+        .caso-tag-antes { background: rgb(var(--carbon-rgb) / 0.78); color: var(--marfil); }
+        .caso-tag-despues { background: rgb(var(--malva-700-rgb) / 0.94); color: var(--marfil); }
         .caso-zoom-badge {
             position: absolute; right: 12px; bottom: 12px; z-index: 5; width: 36px; height: 36px; border-radius: 9999px;
-            background: rgba(255, 255, 255, 0.94); color: var(--malva-700);
+            background: rgba(255, 255, 255, 0.95); color: var(--malva-700);
             display: flex; align-items: center; justify-content: center; font-size: 0.76rem;
-            box-shadow: 0 6px 18px rgb(var(--carbon-rgb) / 0.18);
-            transition: transform 280ms var(--ease-spring), background-color 220ms ease, color 220ms ease;
+            box-shadow: 0 6px 16px rgb(var(--carbon-rgb) / 0.18);
+            transition: transform 240ms ease, background-color 200ms ease, color 200ms ease;
         }
         .caso-card:hover .caso-zoom-badge { transform: scale(1.07); background: var(--malva-500); color: var(--blanco); }
 
-        .view-mode-switch {
-            display: inline-flex; padding: 3px; border-radius: 9999px;
-            background: rgba(244, 236, 238, 0.92); border: 1px solid rgb(var(--malva-200-rgb) / 0.45); gap: 2px;
-        }
+        .view-mode-switch { display: inline-flex; padding: 3px; border-radius: 9999px; background: rgba(244, 236, 238, 0.95); border: 0; gap: 2px; }
         .view-mode-btn {
-            min-height: 40px; padding: 0.35rem 0.9rem; border-radius: 9999px;
-            font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
-            color: var(--plomo-500); display: inline-flex; align-items: center; gap: 0.35rem;
-            transition: background-color 220ms ease, color 220ms ease, box-shadow 220ms ease;
+            min-height: 40px; padding: 0.35rem 0.9rem; border-radius: 9999px; border: 0;
+            font-size: 0.7rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+            color: #63595D; display: inline-flex; align-items: center; gap: 0.35rem;
+            transition: background-color 200ms ease, color 200ms ease;
         }
-        .view-mode-btn.is-on { background: #FFFFFF; color: var(--malva-900); box-shadow: 0 4px 12px -4px rgb(var(--malva-950-rgb) / 0.18); }
+        .view-mode-btn.is-on { background: #FFFFFF; color: var(--malva-900); box-shadow: 0 4px 12px -4px rgb(var(--malva-950-rgb) / 0.16); }
 
+        /* Lightbox */
         .caso-lightbox {
             position: fixed; inset: 0; z-index: 95; background: rgb(var(--carbon-rgb) / 0.88);
-            backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+            backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
             display: flex; align-items: center; justify-content: center;
             padding: calc(1rem + var(--sat)) 1rem calc(1rem + var(--sab));
-            opacity: 0; pointer-events: none; transition: opacity 280ms var(--ease-out-luxe);
+            opacity: 0; pointer-events: none; transition: opacity 260ms ease;
         }
         .caso-lightbox.is-open { opacity: 1; pointer-events: auto; }
         .caso-lb-panel {
-            width: min(100%, 960px); max-height: 92dvh; background: var(--marfil);
-            border: 1px solid rgb(var(--malva-200-rgb) / 0.45); border-radius: 1.65rem;
+            width: min(100%, 960px); max-height: 92dvh; background: var(--marfil); border: 0; border-radius: 1.65rem;
             overflow: hidden; display: flex; flex-direction: column;
             box-shadow: 0 40px 96px -20px rgb(var(--negro-rgb) / 0.65);
-            transform: translate3d(0, 14px, 0) scale(0.98); transition: transform 320ms var(--ease-out-luxe);
+            transform: translate3d(0, 14px, 0) scale(0.98); transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
         }
         .caso-lightbox.is-open .caso-lb-panel { transform: translate3d(0, 0, 0) scale(1); }
-        .lb-mode-pill { display: inline-flex; padding: 3px; border-radius: 9999px; background: rgba(255, 255, 255, 0.12); gap: 2px; }
+        .lb-mode-pill { display: inline-flex; padding: 3px; border-radius: 9999px; background: rgba(255, 255, 255, 0.14); gap: 2px; }
         .lb-mode-btn {
             min-height: 38px; padding: 0.3rem 0.9rem; border-radius: 9999px;
-            font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600;
-            color: rgba(255, 253, 251, 0.74); transition: background-color 220ms ease, color 220ms ease;
+            font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500;
+            color: rgba(255, 253, 251, 0.76); transition: background-color 200ms ease, color 200ms ease;
         }
         .lb-mode-btn.is-on { background: var(--marfil); color: var(--malva-900); }
         .lb-compare-box {
@@ -1102,6 +1087,24 @@
         }
         .lb-compare-range { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; z-index: 6; }
 
+        /* Footer ordenado y completo en celular y escritorio (CERO corte inferior) */
+        footer {
+            background: linear-gradient(180deg, #6E5159 0%, #4E373E 100%) !important;
+            padding-bottom: calc(3.25rem + var(--sab)) !important;
+            border-top: 0 !important;
+        }
+        @media (max-width: 767.98px) {
+            footer nav {
+                display: grid !important;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 0.25rem 0.5rem !important;
+                width: 100%;
+                max-width: 340px;
+                text-align: center;
+            }
+            footer nav a { justify-content: center; }
+        }
+
         @media (max-width: 639.98px) {
             #waFloatBtn {
                 width: 52px; height: 52px; padding: 0 !important;
@@ -1115,8 +1118,8 @@
             .srv-sticky-bar { top: calc(4.55rem + var(--sat)); border-radius: 1.15rem; }
         }
         @media (prefers-reduced-motion: reduce) {
-            .hero-ken-burns, .hero-prism-veil, .hero-scroll-line::after { animation: none !important; }
-            .v2-reveal, .tstage-panel, .caso-card { opacity: 1 !important; transform: none !important; animation: none !important; }
+            .bya-silk-motion, .bya-aurora, .bya-glint, .hero-ken-burns, .hero-prism-veil, .hero-scroll-line::after, [data-view].is-active { animation: none !important; }
+            .tstage-panel { animation: none !important; }
             .tgroup-card:hover, .tgroup-card:hover img, .caso-card:hover, #accesos a.group:hover { transform: none !important; }
         }
 
@@ -1124,10 +1127,12 @@
 </head>
 <body class="bg-perla text-carbon antialiased overflow-x-hidden selection:bg-quartz selection:text-mauve-deep">
     <div class="bya-backdrop-stage" aria-hidden="true">
-        <img id="byaSilkFar" src="assets/img/bg-silk-pearl.webp" alt="" class="bya-silk-far" fetchpriority="high" decoding="async">
-        <img id="byaSilkNear" src="assets/img/bg-silk-pearl.webp" alt="" class="bya-silk-near" loading="eager" decoding="async">
-        <div id="byaShimmerA" class="bya-shimmer bya-shimmer-a"></div>
-        <div id="byaShimmerB" class="bya-shimmer bya-shimmer-b"></div>
+        <div id="byaSilkWrap" class="bya-silk-motion">
+            <img src="assets/img/bg-silk-pearl.webp" alt="" fetchpriority="high" decoding="async">
+        </div>
+        <div class="bya-aurora bya-aurora-1"></div>
+        <div class="bya-aurora bya-aurora-2"></div>
+        <span class="bya-glint" style="left:8%;top:14%;width:7px;height:7px;animation-duration:11.5s;animation-delay:-0.0s;"></span><span class="bya-glint" style="left:18%;top:72%;width:5px;height:5px;animation-duration:13.0s;animation-delay:-1.8s;"></span><span class="bya-glint" style="left:27%;top:36%;width:9px;height:9px;animation-duration:14.5s;animation-delay:-3.2s;"></span><span class="bya-glint" style="left:36%;top:84%;width:6px;height:6px;animation-duration:10.5s;animation-delay:-0.9s;"></span><span class="bya-glint" style="left:45%;top:22%;width:8px;height:8px;animation-duration:15.0s;animation-delay:-4.1s;"></span><span class="bya-glint" style="left:54%;top:62%;width:5px;height:5px;animation-duration:12.2s;animation-delay:-2.3s;"></span><span class="bya-glint" style="left:63%;top:18%;width:9px;height:9px;animation-duration:13.8s;animation-delay:-5.0s;"></span><span class="bya-glint" style="left:72%;top:76%;width:6px;height:6px;animation-duration:11.0s;animation-delay:-1.4s;"></span><span class="bya-glint" style="left:81%;top:40%;width:8px;height:8px;animation-duration:14.2s;animation-delay:-3.7s;"></span><span class="bya-glint" style="left:90%;top:68%;width:6px;height:6px;animation-duration:12.6s;animation-delay:-0.6s;"></span><span class="bya-glint" style="left:14%;top:48%;width:5px;height:5px;animation-duration:16.0s;animation-delay:-6.2s;"></span><span class="bya-glint" style="left:40%;top:52%;width:7px;height:7px;animation-duration:13.4s;animation-delay:-2.9s;"></span><span class="bya-glint" style="left:68%;top:44%;width:5px;height:5px;animation-duration:11.8s;animation-delay:-4.8s;"></span><span class="bya-glint" style="left:86%;top:20%;width:7px;height:7px;animation-duration:15.2s;animation-delay:-1.1s;"></span>
         <div class="bya-silk-veil"></div>
     </div>
     <div id="luxeProgress" class="luxe-progress" aria-hidden="true"></div>
@@ -2634,7 +2639,7 @@
         </div>
 
         <!-- =====================================================
-             VISTA 4: CLIENTES (PORTADAS EDITORIALES FULL-BLEED + 44 RESULTADOS REALES SIN RECORTES)
+             VISTA 4: CLIENTES (PORTADAS EDITORIALES FULL-BLEED + 44 RESULTADOS REALES EN GRID ESTABLE)
         ====================================================== -->
         <div data-view="clientes" class="bg-perla">
             <header class="pt-32 md:pt-36 pb-8 md:pb-12 text-center px-4 sm:px-6">
@@ -2644,27 +2649,27 @@
                 <p class="text-plomo-500 fs-sub font-light max-w-2xl mx-auto mt-4">Resultados reales que transmiten confianza, armonía visual y bienestar duradero en cada expresión.</p>
                 <div class="mt-6 flex justify-center">
                     <div class="clientes-stats-pill text-xs text-plomo-500">
-                        <div class="clientes-stat-cell"><strong class="font-semibold text-carbon text-sm sm:text-xs tabular-nums">8</strong><span class="text-[11px] sm:text-xs">tratamientos</span></div>
-                        <div class="clientes-stat-cell"><strong class="font-semibold text-carbon text-sm sm:text-xs tabular-nums">40</strong><span class="text-[11px] sm:text-xs">casos reales</span></div>
-                        <div class="clientes-stat-cell"><strong class="font-semibold text-carbon text-sm sm:text-xs tabular-nums">44</strong><span class="text-[11px] sm:text-xs">fotografías</span></div>
+                        <div class="clientes-stat-cell"><strong class="font-medium text-carbon text-sm sm:text-xs tabular-nums">8</strong><span class="text-[11px] sm:text-xs font-light">tratamientos</span></div>
+                        <div class="clientes-stat-cell"><strong class="font-medium text-carbon text-sm sm:text-xs tabular-nums">40</strong><span class="text-[11px] sm:text-xs font-light">casos reales</span></div>
+                        <div class="clientes-stat-cell"><strong class="font-medium text-carbon text-sm sm:text-xs tabular-nums">44</strong><span class="text-[11px] sm:text-xs font-light">fotografías</span></div>
                     </div>
                 </div>
             </header>
 
             <!-- [[CONFIRMAR: cifras reales y verificables del centro (clientes atendidos, valoración en Google, etc.). Si no hay datos, esta franja se elimina]] -->
 
-            <section class="max-w-7xl mx-auto px-5 sm:px-8 pt-8 pb-16 md:pb-24" aria-labelledby="galeria-casos-titulo">
+            <section class="max-w-7xl mx-auto px-5 sm:px-8 pt-6 pb-16 md:pb-24" aria-labelledby="galeria-casos-titulo">
                 <h2 id="galeria-casos-titulo" class="sr-only">Galería de casos reales agrupados por tratamiento</h2>
 
                 <div class="subtab-bar mob-scroll-fade flex items-center justify-start md:flex-wrap md:justify-center gap-2.5 overflow-x-auto md:overflow-visible pb-2 md:pb-0 mb-8 -mx-2 px-2" aria-label="Seleccionar tratamiento para desplegar">
-                    <button type="button" class="quick-treat-pill" data-tquick="escultura-labial"><span>Escultura Labial</span><span class="opacity-70 text-[10px] tabular-nums">9</span></button><button type="button" class="quick-treat-pill" data-tquick="rinomodelacion"><span>Rinomodelación</span><span class="opacity-70 text-[10px] tabular-nums">10</span></button><button type="button" class="quick-treat-pill" data-tquick="toxina-botulinica"><span>Toxina Botulínica</span><span class="opacity-70 text-[10px] tabular-nums">6</span></button><button type="button" class="quick-treat-pill" data-tquick="sonrisa-gingival"><span>Toxina para Sonrisa Gingival</span><span class="opacity-70 text-[10px] tabular-nums">6</span></button><button type="button" class="quick-treat-pill" data-tquick="bioestimulacion-colageno"><span>Bioestimulación de Colágeno</span><span class="opacity-70 text-[10px] tabular-nums">5</span></button><button type="button" class="quick-treat-pill" data-tquick="hydrafacial"><span>Hydrafacial</span><span class="opacity-70 text-[10px] tabular-nums">2</span></button><button type="button" class="quick-treat-pill" data-tquick="morpheus-8"><span>Morpheus 8</span><span class="opacity-70 text-[10px] tabular-nums">1</span></button><button type="button" class="quick-treat-pill" data-tquick="skinbooster"><span>Skinbooster</span><span class="opacity-70 text-[10px] tabular-nums">1</span></button>
+                    <button type="button" class="quick-treat-pill" data-tquick="escultura-labial"><span>Escultura Labial</span><span class="opacity-65 text-[10px] tabular-nums">9</span></button><button type="button" class="quick-treat-pill" data-tquick="rinomodelacion"><span>Rinomodelación</span><span class="opacity-65 text-[10px] tabular-nums">10</span></button><button type="button" class="quick-treat-pill" data-tquick="toxina-botulinica"><span>Toxina Botulínica</span><span class="opacity-65 text-[10px] tabular-nums">6</span></button><button type="button" class="quick-treat-pill" data-tquick="sonrisa-gingival"><span>Toxina para Sonrisa Gingival</span><span class="opacity-65 text-[10px] tabular-nums">6</span></button><button type="button" class="quick-treat-pill" data-tquick="bioestimulacion-colageno"><span>Bioestimulación de Colágeno</span><span class="opacity-65 text-[10px] tabular-nums">5</span></button><button type="button" class="quick-treat-pill" data-tquick="hydrafacial"><span>Hydrafacial</span><span class="opacity-65 text-[10px] tabular-nums">2</span></button><button type="button" class="quick-treat-pill" data-tquick="morpheus-8"><span>Morpheus 8</span><span class="opacity-65 text-[10px] tabular-nums">1</span></button><button type="button" class="quick-treat-pill" data-tquick="skinbooster"><span>Skinbooster</span><span class="opacity-65 text-[10px] tabular-nums">1</span></button>
                 </div>
 
                 <div id="tgroupStage" class="hidden mb-10" aria-live="polite"></div>
 
                 <div id="tgroupGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-7 md:gap-8">
                     
-                    <article class="tgroup-card luxe-spot v2-reveal" data-tgroup="escultura-labial">
+                    <article class="tgroup-card" data-tgroup="escultura-labial">
                         <button type="button" class="w-full text-left flex flex-col focus:outline-none" data-topen="escultura-labial" aria-expanded="false" aria-controls="tgroupStage">
                             <div class="tgroup-hero-media">
                                 <img src="assets/casos/portadas/escultura-labial.webp" alt="Escultura Labial — Estética natural en BYAMOND" loading="eager" decoding="async" style="object-position:50% 48%;">
@@ -2673,9 +2678,9 @@
                                 <div class="flex items-start justify-between gap-4">
                                     <div class="min-w-0 flex-1">
                                         <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                                            <span class="text-[10px] tracking-[0.24em] uppercase text-mauve-dark font-semibold">Contorno Facial</span>
+                                            <span class="text-[10px] tracking-[0.22em] uppercase text-mauve-dark font-medium">Contorno Facial</span>
                                             <span class="w-1 h-1 rounded-full bg-mauve-300" aria-hidden="true"></span>
-                                            <span class="text-[11px] font-medium text-plomo-500 tabular-nums">9 casos · 10 fotos</span>
+                                            <span class="text-[11px] font-normal text-plomo-500 tabular-nums">9 casos · 10 fotos</span>
                                         </div>
                                         <h3 class="font-serif text-xl sm:text-2xl text-carbon mt-1.5 leading-snug">Escultura Labial</h3>
                                         <p class="text-xs sm:text-sm text-plomo-500 font-light mt-1.5 leading-relaxed">Definición del borde bermellón, hidratación profunda y proporción armónica.</p>
@@ -2684,16 +2689,16 @@
                                         <i class="fa-solid fa-chevron-down text-xs"></i>
                                     </span>
                                 </div>
-                                <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-mauve-200/40">
-                                    <div class="flex flex-wrap gap-1.5"><span class="px-2.5 py-1 rounded-full bg-mauve-50/95 border border-mauve-200/45 text-[10px] text-mauve-900/85 font-medium">Antes y Después</span><span class="px-2.5 py-1 rounded-full bg-mauve-50/95 border border-mauve-200/45 text-[10px] text-mauve-900/85 font-medium">Volumen y Definición</span><span class="px-2.5 py-1 rounded-full bg-mauve-50/95 border border-mauve-200/45 text-[10px] text-mauve-900/85 font-medium">Resultados Reales</span></div>
-                                    <span class="tgroup-cta-txt text-[11px] font-semibold uppercase tracking-[0.16em] text-mauve-700 inline-flex items-center gap-1.5">
+                                <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-mauve-200/25">
+                                    <div class="flex flex-wrap gap-1.5"><span class="px-2.5 py-1 rounded-full bg-mauve-50/90 text-[10px] text-mauve-900/80 font-normal">Antes y Después</span><span class="px-2.5 py-1 rounded-full bg-mauve-50/90 text-[10px] text-mauve-900/80 font-normal">Volumen y Definición</span><span class="px-2.5 py-1 rounded-full bg-mauve-50/90 text-[10px] text-mauve-900/80 font-normal">Resultados Reales</span></div>
+                                    <span class="tgroup-cta-txt text-[11px] font-medium uppercase tracking-[0.16em] text-mauve-700 inline-flex items-center gap-1.5">
                                         Ver resultados <i class="fa-solid fa-arrow-right text-[9px]"></i>
                                     </span>
                                 </div>
                             </div>
                         </button>
                     </article>
-                    <article class="tgroup-card luxe-spot v2-reveal" data-tgroup="rinomodelacion">
+                    <article class="tgroup-card" data-tgroup="rinomodelacion">
                         <button type="button" class="w-full text-left flex flex-col focus:outline-none" data-topen="rinomodelacion" aria-expanded="false" aria-controls="tgroupStage">
                             <div class="tgroup-hero-media">
                                 <img src="assets/casos/portadas/rinomodelacion.webp" alt="Rinomodelación — Estética natural en BYAMOND" loading="eager" decoding="async" style="object-position:52% 38%;">
@@ -2702,9 +2707,9 @@
                                 <div class="flex items-start justify-between gap-4">
                                     <div class="min-w-0 flex-1">
                                         <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                                            <span class="text-[10px] tracking-[0.24em] uppercase text-mauve-dark font-semibold">Contorno Facial</span>
+                                            <span class="text-[10px] tracking-[0.22em] uppercase text-mauve-dark font-medium">Contorno Facial</span>
                                             <span class="w-1 h-1 rounded-full bg-mauve-300" aria-hidden="true"></span>
-                                            <span class="text-[11px] font-medium text-plomo-500 tabular-nums">10 casos · 10 fotos</span>
+                                            <span class="text-[11px] font-normal text-plomo-500 tabular-nums">10 casos · 10 fotos</span>
                                         </div>
                                         <h3 class="font-serif text-xl sm:text-2xl text-carbon mt-1.5 leading-snug">Rinomodelación</h3>
                                         <p class="text-xs sm:text-sm text-plomo-500 font-light mt-1.5 leading-relaxed">Perfil nasal estilizado y equilibrado sin cirugía, con ácido hialurónico de alta precisión.</p>
@@ -2713,16 +2718,16 @@
                                         <i class="fa-solid fa-chevron-down text-xs"></i>
                                     </span>
                                 </div>
-                                <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-mauve-200/40">
-                                    <div class="flex flex-wrap gap-1.5"><span class="px-2.5 py-1 rounded-full bg-mauve-50/95 border border-mauve-200/45 text-[10px] text-mauve-900/85 font-medium">Perfil Nasal</span><span class="px-2.5 py-1 rounded-full bg-mauve-50/95 border border-mauve-200/45 text-[10px] text-mauve-900/85 font-medium">Comparativos Perfilados</span></div>
-                                    <span class="tgroup-cta-txt text-[11px] font-semibold uppercase tracking-[0.16em] text-mauve-700 inline-flex items-center gap-1.5">
+                                <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-mauve-200/25">
+                                    <div class="flex flex-wrap gap-1.5"><span class="px-2.5 py-1 rounded-full bg-mauve-50/90 text-[10px] text-mauve-900/80 font-normal">Perfil Nasal</span><span class="px-2.5 py-1 rounded-full bg-mauve-50/90 text-[10px] text-mauve-900/80 font-normal">Comparativos Perfilados</span></div>
+                                    <span class="tgroup-cta-txt text-[11px] font-medium uppercase tracking-[0.16em] text-mauve-700 inline-flex items-center gap-1.5">
                                         Ver resultados <i class="fa-solid fa-arrow-right text-[9px]"></i>
                                     </span>
                                 </div>
                             </div>
                         </button>
                     </article>
-                    <article class="tgroup-card luxe-spot v2-reveal" data-tgroup="toxina-botulinica">
+                    <article class="tgroup-card" data-tgroup="toxina-botulinica">
                         <button type="button" class="w-full text-left flex flex-col focus:outline-none" data-topen="toxina-botulinica" aria-expanded="false" aria-controls="tgroupStage">
                             <div class="tgroup-hero-media">
                                 <img src="assets/casos/portadas/toxina-botulinica.webp" alt="Toxina Botulínica — Estética natural en BYAMOND" loading="eager" decoding="async" style="object-position:50% 34%;">
@@ -2731,9 +2736,9 @@
                                 <div class="flex items-start justify-between gap-4">
                                     <div class="min-w-0 flex-1">
                                         <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                                            <span class="text-[10px] tracking-[0.24em] uppercase text-mauve-dark font-semibold">Expresión</span>
+                                            <span class="text-[10px] tracking-[0.22em] uppercase text-mauve-dark font-medium">Expresión</span>
                                             <span class="w-1 h-1 rounded-full bg-mauve-300" aria-hidden="true"></span>
-                                            <span class="text-[11px] font-medium text-plomo-500 tabular-nums">6 casos · 6 fotos</span>
+                                            <span class="text-[11px] font-normal text-plomo-500 tabular-nums">6 casos · 6 fotos</span>
                                         </div>
                                         <h3 class="font-serif text-xl sm:text-2xl text-carbon mt-1.5 leading-snug">Toxina Botulínica</h3>
                                         <p class="text-xs sm:text-sm text-plomo-500 font-light mt-1.5 leading-relaxed">Suavizado natural de líneas dinámicas preservando tu expresión auténtica.</p>
@@ -2742,16 +2747,16 @@
                                         <i class="fa-solid fa-chevron-down text-xs"></i>
                                     </span>
                                 </div>
-                                <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-mauve-200/40">
-                                    <div class="flex flex-wrap gap-1.5"><span class="px-2.5 py-1 rounded-full bg-mauve-50/95 border border-mauve-200/45 text-[10px] text-mauve-900/85 font-medium">Entrecejo</span><span class="px-2.5 py-1 rounded-full bg-mauve-50/95 border border-mauve-200/45 text-[10px] text-mauve-900/85 font-medium">Frente</span><span class="px-2.5 py-1 rounded-full bg-mauve-50/95 border border-mauve-200/45 text-[10px] text-mauve-900/85 font-medium">Patas de Gallo</span></div>
-                                    <span class="tgroup-cta-txt text-[11px] font-semibold uppercase tracking-[0.16em] text-mauve-700 inline-flex items-center gap-1.5">
+                                <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-mauve-200/25">
+                                    <div class="flex flex-wrap gap-1.5"><span class="px-2.5 py-1 rounded-full bg-mauve-50/90 text-[10px] text-mauve-900/80 font-normal">Entrecejo</span><span class="px-2.5 py-1 rounded-full bg-mauve-50/90 text-[10px] text-mauve-900/80 font-normal">Frente</span><span class="px-2.5 py-1 rounded-full bg-mauve-50/90 text-[10px] text-mauve-900/80 font-normal">Patas de Gallo</span></div>
+                                    <span class="tgroup-cta-txt text-[11px] font-medium uppercase tracking-[0.16em] text-mauve-700 inline-flex items-center gap-1.5">
                                         Ver resultados <i class="fa-solid fa-arrow-right text-[9px]"></i>
                                     </span>
                                 </div>
                             </div>
                         </button>
                     </article>
-                    <article class="tgroup-card luxe-spot v2-reveal" data-tgroup="sonrisa-gingival">
+                    <article class="tgroup-card" data-tgroup="sonrisa-gingival">
                         <button type="button" class="w-full text-left flex flex-col focus:outline-none" data-topen="sonrisa-gingival" aria-expanded="false" aria-controls="tgroupStage">
                             <div class="tgroup-hero-media">
                                 <img src="assets/casos/portadas/sonrisa-gingival.webp" alt="Toxina para Sonrisa Gingival — Estética natural en BYAMOND" loading="eager" decoding="async" style="object-position:50% 34%;">
@@ -2760,9 +2765,9 @@
                                 <div class="flex items-start justify-between gap-4">
                                     <div class="min-w-0 flex-1">
                                         <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                                            <span class="text-[10px] tracking-[0.24em] uppercase text-mauve-dark font-semibold">Expresión</span>
+                                            <span class="text-[10px] tracking-[0.22em] uppercase text-mauve-dark font-medium">Expresión</span>
                                             <span class="w-1 h-1 rounded-full bg-mauve-300" aria-hidden="true"></span>
-                                            <span class="text-[11px] font-medium text-plomo-500 tabular-nums">6 casos · 9 fotos</span>
+                                            <span class="text-[11px] font-normal text-plomo-500 tabular-nums">6 casos · 9 fotos</span>
                                         </div>
                                         <h3 class="font-serif text-xl sm:text-2xl text-carbon mt-1.5 leading-snug">Toxina para Sonrisa Gingival</h3>
                                         <p class="text-xs sm:text-sm text-plomo-500 font-light mt-1.5 leading-relaxed">Armonización sutil del labio superior para una sonrisa equilibrada y natural.</p>
@@ -2771,16 +2776,16 @@
                                         <i class="fa-solid fa-chevron-down text-xs"></i>
                                     </span>
                                 </div>
-                                <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-mauve-200/40">
-                                    <div class="flex flex-wrap gap-1.5"><span class="px-2.5 py-1 rounded-full bg-mauve-50/95 border border-mauve-200/45 text-[10px] text-mauve-900/85 font-medium">Antes y Después</span><span class="px-2.5 py-1 rounded-full bg-mauve-50/95 border border-mauve-200/45 text-[10px] text-mauve-900/85 font-medium">Casos Reales</span></div>
-                                    <span class="tgroup-cta-txt text-[11px] font-semibold uppercase tracking-[0.16em] text-mauve-700 inline-flex items-center gap-1.5">
+                                <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-mauve-200/25">
+                                    <div class="flex flex-wrap gap-1.5"><span class="px-2.5 py-1 rounded-full bg-mauve-50/90 text-[10px] text-mauve-900/80 font-normal">Antes y Después</span><span class="px-2.5 py-1 rounded-full bg-mauve-50/90 text-[10px] text-mauve-900/80 font-normal">Casos Reales</span></div>
+                                    <span class="tgroup-cta-txt text-[11px] font-medium uppercase tracking-[0.16em] text-mauve-700 inline-flex items-center gap-1.5">
                                         Ver resultados <i class="fa-solid fa-arrow-right text-[9px]"></i>
                                     </span>
                                 </div>
                             </div>
                         </button>
                     </article>
-                    <article class="tgroup-card luxe-spot v2-reveal" data-tgroup="bioestimulacion-colageno">
+                    <article class="tgroup-card" data-tgroup="bioestimulacion-colageno">
                         <button type="button" class="w-full text-left flex flex-col focus:outline-none" data-topen="bioestimulacion-colageno" aria-expanded="false" aria-controls="tgroupStage">
                             <div class="tgroup-hero-media">
                                 <img src="assets/casos/portadas/bioestimulacion-colageno.webp" alt="Bioestimulación de Colágeno — Estética natural en BYAMOND" loading="lazy" decoding="async" style="object-position:50% 34%;">
@@ -2789,9 +2794,9 @@
                                 <div class="flex items-start justify-between gap-4">
                                     <div class="min-w-0 flex-1">
                                         <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                                            <span class="text-[10px] tracking-[0.24em] uppercase text-mauve-dark font-semibold">Calidad de Piel</span>
+                                            <span class="text-[10px] tracking-[0.22em] uppercase text-mauve-dark font-medium">Calidad de Piel</span>
                                             <span class="w-1 h-1 rounded-full bg-mauve-300" aria-hidden="true"></span>
-                                            <span class="text-[11px] font-medium text-plomo-500 tabular-nums">5 casos · 5 fotos</span>
+                                            <span class="text-[11px] font-normal text-plomo-500 tabular-nums">5 casos · 5 fotos</span>
                                         </div>
                                         <h3 class="font-serif text-xl sm:text-2xl text-carbon mt-1.5 leading-snug">Bioestimulación de Colágeno</h3>
                                         <p class="text-xs sm:text-sm text-plomo-500 font-light mt-1.5 leading-relaxed">Firmeza progresiva, densidad dérmica y luminosidad desde las capas profundas.</p>
@@ -2800,16 +2805,16 @@
                                         <i class="fa-solid fa-chevron-down text-xs"></i>
                                     </span>
                                 </div>
-                                <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-mauve-200/40">
-                                    <div class="flex flex-wrap gap-1.5"><span class="px-2.5 py-1 rounded-full bg-mauve-50/95 border border-mauve-200/45 text-[10px] text-mauve-900/85 font-medium">Serie 01–03</span><span class="px-2.5 py-1 rounded-full bg-mauve-50/95 border border-mauve-200/45 text-[10px] text-mauve-900/85 font-medium">Serie 04–05</span></div>
-                                    <span class="tgroup-cta-txt text-[11px] font-semibold uppercase tracking-[0.16em] text-mauve-700 inline-flex items-center gap-1.5">
+                                <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-mauve-200/25">
+                                    <div class="flex flex-wrap gap-1.5"><span class="px-2.5 py-1 rounded-full bg-mauve-50/90 text-[10px] text-mauve-900/80 font-normal">Serie 01–03</span><span class="px-2.5 py-1 rounded-full bg-mauve-50/90 text-[10px] text-mauve-900/80 font-normal">Serie 04–05</span></div>
+                                    <span class="tgroup-cta-txt text-[11px] font-medium uppercase tracking-[0.16em] text-mauve-700 inline-flex items-center gap-1.5">
                                         Ver resultados <i class="fa-solid fa-arrow-right text-[9px]"></i>
                                     </span>
                                 </div>
                             </div>
                         </button>
                     </article>
-                    <article class="tgroup-card luxe-spot v2-reveal" data-tgroup="hydrafacial">
+                    <article class="tgroup-card" data-tgroup="hydrafacial">
                         <button type="button" class="w-full text-left flex flex-col focus:outline-none" data-topen="hydrafacial" aria-expanded="false" aria-controls="tgroupStage">
                             <div class="tgroup-hero-media">
                                 <img src="assets/img/hydrafacial.webp" alt="Hydrafacial — Estética natural en BYAMOND" loading="lazy" decoding="async" style="object-position:50% 42%;">
@@ -2818,9 +2823,9 @@
                                 <div class="flex items-start justify-between gap-4">
                                     <div class="min-w-0 flex-1">
                                         <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                                            <span class="text-[10px] tracking-[0.24em] uppercase text-mauve-dark font-semibold">Calidad de Piel</span>
+                                            <span class="text-[10px] tracking-[0.22em] uppercase text-mauve-dark font-medium">Calidad de Piel</span>
                                             <span class="w-1 h-1 rounded-full bg-mauve-300" aria-hidden="true"></span>
-                                            <span class="text-[11px] font-medium text-plomo-500 tabular-nums">2 casos · 2 fotos</span>
+                                            <span class="text-[11px] font-normal text-plomo-500 tabular-nums">2 casos · 2 fotos</span>
                                         </div>
                                         <h3 class="font-serif text-xl sm:text-2xl text-carbon mt-1.5 leading-snug">Hydrafacial</h3>
                                         <p class="text-xs sm:text-sm text-plomo-500 font-light mt-1.5 leading-relaxed">Limpieza profunda, exfoliación suave e hidratación inmediata con tecnología original.</p>
@@ -2829,16 +2834,16 @@
                                         <i class="fa-solid fa-chevron-down text-xs"></i>
                                     </span>
                                 </div>
-                                <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-mauve-200/40">
-                                    <div class="flex flex-wrap gap-1.5"><span class="px-2.5 py-1 rounded-full bg-mauve-50/95 border border-mauve-200/45 text-[10px] text-mauve-900/85 font-medium">Caso 01</span><span class="px-2.5 py-1 rounded-full bg-mauve-50/95 border border-mauve-200/45 text-[10px] text-mauve-900/85 font-medium">Caso 02</span></div>
-                                    <span class="tgroup-cta-txt text-[11px] font-semibold uppercase tracking-[0.16em] text-mauve-700 inline-flex items-center gap-1.5">
+                                <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-mauve-200/25">
+                                    <div class="flex flex-wrap gap-1.5"><span class="px-2.5 py-1 rounded-full bg-mauve-50/90 text-[10px] text-mauve-900/80 font-normal">Caso 01</span><span class="px-2.5 py-1 rounded-full bg-mauve-50/90 text-[10px] text-mauve-900/80 font-normal">Caso 02</span></div>
+                                    <span class="tgroup-cta-txt text-[11px] font-medium uppercase tracking-[0.16em] text-mauve-700 inline-flex items-center gap-1.5">
                                         Ver resultados <i class="fa-solid fa-arrow-right text-[9px]"></i>
                                     </span>
                                 </div>
                             </div>
                         </button>
                     </article>
-                    <article class="tgroup-card luxe-spot v2-reveal" data-tgroup="morpheus-8">
+                    <article class="tgroup-card" data-tgroup="morpheus-8">
                         <button type="button" class="w-full text-left flex flex-col focus:outline-none" data-topen="morpheus-8" aria-expanded="false" aria-controls="tgroupStage">
                             <div class="tgroup-hero-media">
                                 <img src="assets/img/morpheus8.webp" alt="Morpheus 8 — Estética natural en BYAMOND" loading="lazy" decoding="async" style="object-position:50% 38%;">
@@ -2847,9 +2852,9 @@
                                 <div class="flex items-start justify-between gap-4">
                                     <div class="min-w-0 flex-1">
                                         <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                                            <span class="text-[10px] tracking-[0.24em] uppercase text-mauve-dark font-semibold">Remodelación</span>
+                                            <span class="text-[10px] tracking-[0.22em] uppercase text-mauve-dark font-medium">Remodelación</span>
                                             <span class="w-1 h-1 rounded-full bg-mauve-300" aria-hidden="true"></span>
-                                            <span class="text-[11px] font-medium text-plomo-500 tabular-nums">1 caso · 1 foto</span>
+                                            <span class="text-[11px] font-normal text-plomo-500 tabular-nums">1 caso · 1 foto</span>
                                         </div>
                                         <h3 class="font-serif text-xl sm:text-2xl text-carbon mt-1.5 leading-snug">Morpheus 8</h3>
                                         <p class="text-xs sm:text-sm text-plomo-500 font-light mt-1.5 leading-relaxed">Radiofrecuencia fraccionada con microagujas para tensado y remodelación profunda.</p>
@@ -2858,16 +2863,16 @@
                                         <i class="fa-solid fa-chevron-down text-xs"></i>
                                     </span>
                                 </div>
-                                <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-mauve-200/40">
-                                    <div class="flex flex-wrap gap-1.5"><span class="px-2.5 py-1 rounded-full bg-mauve-50/95 border border-mauve-200/45 text-[10px] text-mauve-900/85 font-medium">Caso Real</span><span class="px-2.5 py-1 rounded-full bg-mauve-50/95 border border-mauve-200/45 text-[10px] text-mauve-900/85 font-medium">Sobre el equipo</span></div>
-                                    <span class="tgroup-cta-txt text-[11px] font-semibold uppercase tracking-[0.16em] text-mauve-700 inline-flex items-center gap-1.5">
+                                <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-mauve-200/25">
+                                    <div class="flex flex-wrap gap-1.5"><span class="px-2.5 py-1 rounded-full bg-mauve-50/90 text-[10px] text-mauve-900/80 font-normal">Caso Real</span><span class="px-2.5 py-1 rounded-full bg-mauve-50/90 text-[10px] text-mauve-900/80 font-normal">Sobre el equipo</span></div>
+                                    <span class="tgroup-cta-txt text-[11px] font-medium uppercase tracking-[0.16em] text-mauve-700 inline-flex items-center gap-1.5">
                                         Ver resultados <i class="fa-solid fa-arrow-right text-[9px]"></i>
                                     </span>
                                 </div>
                             </div>
                         </button>
                     </article>
-                    <article class="tgroup-card luxe-spot v2-reveal" data-tgroup="skinbooster">
+                    <article class="tgroup-card" data-tgroup="skinbooster">
                         <button type="button" class="w-full text-left flex flex-col focus:outline-none" data-topen="skinbooster" aria-expanded="false" aria-controls="tgroupStage">
                             <div class="tgroup-hero-media">
                                 <img src="assets/casos/portadas/skinbooster.webp" alt="Skinbooster — Estética natural en BYAMOND" loading="lazy" decoding="async" style="object-position:50% 40%;">
@@ -2876,9 +2881,9 @@
                                 <div class="flex items-start justify-between gap-4">
                                     <div class="min-w-0 flex-1">
                                         <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                                            <span class="text-[10px] tracking-[0.24em] uppercase text-mauve-dark font-semibold">Calidad de Piel</span>
+                                            <span class="text-[10px] tracking-[0.22em] uppercase text-mauve-dark font-medium">Calidad de Piel</span>
                                             <span class="w-1 h-1 rounded-full bg-mauve-300" aria-hidden="true"></span>
-                                            <span class="text-[11px] font-medium text-plomo-500 tabular-nums">1 caso · 1 foto</span>
+                                            <span class="text-[11px] font-normal text-plomo-500 tabular-nums">1 caso · 1 foto</span>
                                         </div>
                                         <h3 class="font-serif text-xl sm:text-2xl text-carbon mt-1.5 leading-snug">Skinbooster</h3>
                                         <p class="text-xs sm:text-sm text-plomo-500 font-light mt-1.5 leading-relaxed">Hidratación intradérmica de larga duración para textura sedosa y efecto glow real.</p>
@@ -2887,9 +2892,9 @@
                                         <i class="fa-solid fa-chevron-down text-xs"></i>
                                     </span>
                                 </div>
-                                <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-mauve-200/40">
-                                    <div class="flex flex-wrap gap-1.5"><span class="px-2.5 py-1 rounded-full bg-mauve-50/95 border border-mauve-200/45 text-[10px] text-mauve-900/85 font-medium">Caso Real</span><span class="px-2.5 py-1 rounded-full bg-mauve-50/95 border border-mauve-200/45 text-[10px] text-mauve-900/85 font-medium">Sobre el protocolo</span></div>
-                                    <span class="tgroup-cta-txt text-[11px] font-semibold uppercase tracking-[0.16em] text-mauve-700 inline-flex items-center gap-1.5">
+                                <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-mauve-200/25">
+                                    <div class="flex flex-wrap gap-1.5"><span class="px-2.5 py-1 rounded-full bg-mauve-50/90 text-[10px] text-mauve-900/80 font-normal">Caso Real</span><span class="px-2.5 py-1 rounded-full bg-mauve-50/90 text-[10px] text-mauve-900/80 font-normal">Sobre el protocolo</span></div>
+                                    <span class="tgroup-cta-txt text-[11px] font-medium uppercase tracking-[0.16em] text-mauve-700 inline-flex items-center gap-1.5">
                                         Ver resultados <i class="fa-solid fa-arrow-right text-[9px]"></i>
                                     </span>
                                 </div>
@@ -2898,12 +2903,12 @@
                     </article>
                 </div>
 
-                <div class="mt-14 md:mt-20 max-w-2xl mx-auto text-center border-t border-mauve-200/45 pt-8">
-                    <p class="text-xs text-plomo-500 italic leading-relaxed">
+                <div class="mt-14 md:mt-20 max-w-2xl mx-auto text-center pt-6">
+                    <p class="text-xs text-plomo-500 italic font-light leading-relaxed">
                         Todas las imágenes corresponden a clientes reales de BYAMOND, publicadas con su autorización expresa. Los resultados son individuales y varían según cada evaluación estética.
                     </p>
                     <div class="mt-6">
-                        <a href="#contacto" class="btn-mauve inline-flex items-center justify-center gap-2.5 rounded-full px-8 py-3.5 min-h-[48px] text-xs font-semibold tracking-[0.2em] uppercase">
+                        <a href="#contacto" class="btn-mauve inline-flex items-center justify-center gap-2.5 rounded-full px-8 py-3.5 min-h-[48px] text-xs font-medium tracking-[0.2em] uppercase">
                             <i class="fa-regular fa-calendar"></i> Solicitar mi Evaluación Personalizada
                         </a>
                     </div>
@@ -3151,9 +3156,9 @@
 
     <div id="casoLightbox" class="caso-lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle" aria-hidden="true">
         <div class="caso-lb-panel">
-            <div class="flex items-center justify-between gap-4 px-5 sm:px-7 py-4 border-b border-plomo-200/50 bg-white">
+            <div class="flex items-center justify-between gap-4 px-5 sm:px-7 py-4 border-b border-plomo-200/40 bg-white">
                 <div class="min-w-0">
-                    <span id="lbCat" class="text-[10px] tracking-[0.22em] uppercase text-mauve-dark font-semibold block"></span>
+                    <span id="lbCat" class="text-[10px] tracking-[0.22em] uppercase text-mauve-dark font-medium block"></span>
                     <h3 id="lbTitle" class="font-serif text-lg sm:text-xl text-carbon truncate"></h3>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
@@ -3170,9 +3175,9 @@
                 </div>
             </div>
             <div id="lbBody" class="flex-1 overflow-y-auto bg-carbon/95 p-3 sm:p-5 flex flex-col items-center justify-center gap-3 min-h-[280px]"></div>
-            <div class="flex flex-col sm:flex-row items-center justify-between gap-3 px-5 sm:px-7 py-4 border-t border-plomo-200/50 bg-white">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-3 px-5 sm:px-7 py-4 border-t border-plomo-200/40 bg-white">
                 <p id="lbSub" class="text-xs text-plomo-500 font-light text-center sm:text-left"></p>
-                <a href="#contacto" id="lbCta" class="btn-mauve rounded-full px-6 py-2.5 min-h-[44px] text-[11px] font-semibold tracking-[0.18em] uppercase inline-flex items-center justify-center gap-2 w-full sm:w-auto shrink-0">
+                <a href="#contacto" id="lbCta" class="btn-mauve rounded-full px-6 py-2.5 min-h-[44px] text-[11px] font-medium tracking-[0.18em] uppercase inline-flex items-center justify-center gap-2 w-full sm:w-auto shrink-0">
                     <i class="fa-regular fa-calendar"></i> Consultar este tratamiento
                 </a>
             </div>
@@ -3210,9 +3215,9 @@
     </footer>
 
     <!-- Botón flotante de WhatsApp adaptable a iPhone y Android -->
-    <a id="waFloatBtn" href="#contacto" data-wa="Hola BYAMOND, deseo más información" aria-label="Contactar por WhatsApp" class="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-4 sm:right-6 z-50 flex items-center justify-center min-h-[48px] gap-2.5 bg-wa text-white px-4 sm:px-5 py-3 rounded-full shadow-[0_10px_30px_-8px_rgb(var(--wa-verde-rgb)/0.58)] active:scale-95 hover:scale-105 transition-all duration-300">
+    <a id="waFloatBtn" href="#contacto" data-wa="Hola BYAMOND, deseo más información" aria-label="Contactar por WhatsApp" class="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-4 sm:right-6 z-50 flex items-center justify-center min-h-[48px] gap-2.5 bg-wa text-white px-4 sm:px-5 py-3 rounded-full shadow-[0_10px_30px_-8px_rgb(var(--wa-verde-rgb)/0.56)] active:scale-95 hover:scale-105 transition-all duration-300">
         <i class="fa-brands fa-whatsapp text-xl"></i>
-        <span class="wa-float-lbl text-[11px] sm:text-xs font-semibold tracking-wider uppercase">WhatsApp</span>
+        <span class="wa-float-lbl text-[11px] sm:text-xs font-medium tracking-wider uppercase">WhatsApp</span>
     </a>
 
     <!-- =====================================================
@@ -3380,8 +3385,8 @@
             });
         }
     
-        // ===== BYAMOND V7 · GRAND ATELIER 2026 =====
-        (function initByamondV7() {
+        // ===== BYAMOND V8 · SOLAIRE FLUIDE (ULTRA-LIGERO 60/120 FPS SIN BLOQUEOS) =====
+        (function initByamondV8() {
             const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
             // A) PÍLDORA DESLIZANTE DEL NAVBAR + CIERRE ESCAPE EN MENÚ MÓVIL
@@ -3416,85 +3421,27 @@
                     navItems.forEach((a) => navMo.observe(a, { attributes: true, attributeFilter: ['class'] }));
                 }
                 requestAnimationFrame(syncActiveGlide);
-                setTimeout(syncActiveGlide, 240);
+                setTimeout(syncActiveGlide, 220);
             }
             document.addEventListener('keydown', (e) => {
                 if (e.key === 'Escape' && typeof closeMenu === 'function') { closeMenu(); if (typeof updateNavbarAppearance === 'function') updateNavbarAppearance(); }
             });
 
-            // B) MOVIMIENTO CINÉTICO DE SEDA EN 3 PLANOS + DESTELLOS NACARADOS AL DESLIZAR
-            const silkFar = document.getElementById('byaSilkFar');
-            const silkNear = document.getElementById('byaSilkNear');
-            const shimA = document.getElementById('byaShimmerA');
-            const shimB = document.getElementById('byaShimmerB');
+            // B) BARRA DE PROGRESO ULTRA-LIGERA (SOLO EVENTO SCROLL PASIVO, 0 BUCLE RAF PERMANENTE)
             const progBar = document.getElementById('luxeProgress');
+            let scrollPending = false;
+            const syncScrollBar = () => {
+                scrollPending = false;
+                if (!progBar) return;
+                const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+                progBar.style.transform = `scaleX(${Math.min(1, Math.max(0, window.scrollY / max)).toFixed(4)})`;
+            };
+            window.addEventListener('scroll', () => {
+                if (!scrollPending) { scrollPending = true; requestAnimationFrame(syncScrollBar); }
+            }, { passive: true });
+            window.addEventListener('hashchange', () => setTimeout(syncScrollBar, 80));
 
-            let targetY = window.scrollY;
-            let smoothY = window.scrollY;
-            let pX = 0, pY = 0;
-
-            window.addEventListener('scroll', () => { targetY = window.scrollY; }, { passive: true });
-            window.addEventListener('hashchange', () => setTimeout(() => { targetY = window.scrollY; }, 80));
-            if (window.matchMedia('(pointer: fine)').matches) {
-                window.addEventListener('pointermove', (e) => {
-                    pX = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
-                    pY = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
-                }, { passive: true });
-            }
-
-            if (!reduced) {
-                const animateKineticSilk = (now) => {
-                    requestAnimationFrame(animateKineticSilk);
-                    if (document.hidden) return;
-                    smoothY += (targetY - smoothY) * 0.085;
-                    const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-                    const p = Math.min(1, Math.max(0, smoothY / max));
-                    if (progBar) progBar.style.transform = `scaleX(${p.toFixed(4)})`;
-
-                    const sy = smoothY * 0.00145;
-                    const t = now * 0.00036;
-
-                    if (silkFar) {
-                        const fx = Math.sin(sy * 1.15 + t) * 7.2 - pX * 1.5;
-                        const fy = Math.cos(sy * 0.92 + t * 0.7) * 9.5 - pY * 1.2;
-                        const fsc = 1.06 + (0.5 - 0.5 * Math.cos(sy * 0.8 + t * 0.6)) * 0.11;
-                        const frot = Math.sin(sy * 0.75 + t * 0.5) * 3.2;
-                        silkFar.style.transform = `translate3d(${fx.toFixed(2)}%, ${fy.toFixed(2)}%, 0) scale(${fsc.toFixed(4)}) rotate(${frot.toFixed(2)}deg)`;
-                    }
-                    if (silkNear) {
-                        const nx = Math.cos(sy * 1.65 - t * 0.9) * 8.4 + pX * 2.0;
-                        const ny = Math.sin(sy * 1.35 + t * 0.6) * 8.8 + pY * 1.5;
-                        const nsc = 1.09 + (0.5 + 0.5 * Math.sin(sy * 1.1 + t * 0.8)) * 0.09;
-                        const nrot = Math.cos(sy * 0.95 - t * 0.45) * 2.8;
-                        silkNear.style.transform = `translate3d(${nx.toFixed(2)}%, ${ny.toFixed(2)}%, 0) scaleX(${(-nsc).toFixed(4)}) scaleY(${nsc.toFixed(4)}) rotate(${nrot.toFixed(2)}deg)`;
-                    }
-                    if (shimA) {
-                        const ax = 12 + Math.sin(sy * 1.2 + t * 0.7) * 26;
-                        const ay = 10 + Math.cos(sy * 0.85 + t * 0.5) * 24;
-                        shimA.style.transform = `translate3d(${ax.toFixed(1)}vw, ${ay.toFixed(1)}vh, 0)`;
-                    }
-                    if (shimB) {
-                        const bx = -10 + Math.cos(sy * 1.1 - t * 0.65) * 24;
-                        const by = -8 + Math.sin(sy * 0.95 + t * 0.55) * 22;
-                        shimB.style.transform = `translate3d(${bx.toFixed(1)}vw, ${by.toFixed(1)}vh, 0)`;
-                    }
-                };
-                requestAnimationFrame(animateKineticSilk);
-            }
-
-            // C) SPOTLIGHT TÁCTIL DE CRISTAL EN TARJETAS (ESCRITORIO)
-            if (!reduced && window.matchMedia('(pointer: fine)').matches) {
-                document.querySelectorAll('#accesos a.group, .tgroup-card').forEach((card) => {
-                    card.classList.add('luxe-spot');
-                    card.addEventListener('pointermove', (e) => {
-                        const r = card.getBoundingClientRect();
-                        card.style.setProperty('--mx', (e.clientX - r.left).toFixed(1) + 'px');
-                        card.style.setProperty('--my', (e.clientY - r.top).toFixed(1) + 'px');
-                    }, { passive: true });
-                });
-            }
-
-            // D) NAVEGADOR FIJO DE ESPECIALIDADES EN SERVICIOS
+            // C) NAVEGADOR FIJO DE ESPECIALIDADES EN SERVICIOS
             const srvBar = document.getElementById('srvQuickNav');
             if (srvBar) {
                 const jumpBtns = [...srvBar.querySelectorAll('[data-srvjump]')];
@@ -3519,31 +3466,7 @@
                 }
             }
 
-            // E) REVELADO FLUIDO COMPOSITOR-ONLY
-            const revealTargets = [...document.querySelectorAll('.v2-reveal, #accesos a.group, [data-view="servicios"] .card-luxe, [data-view="maquinas"] .card-luxe, [data-view="experiencia"] .card-luxe')];
-            revealTargets.forEach((el) => el.classList.add('v2-reveal'));
-            if (reduced || !('IntersectionObserver' in window)) {
-                revealTargets.forEach((el) => el.classList.add('is-in'));
-            } else {
-                const io = new IntersectionObserver((entries) => {
-                    entries.forEach((en) => {
-                        if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
-                    });
-                }, { rootMargin: '0px 0px -24px 0px', threshold: 0.03 });
-                revealTargets.forEach((el) => io.observe(el));
-                const revealVisibleNow = () => {
-                    const active = document.querySelector('[data-view].is-active');
-                    if (!active) return;
-                    active.querySelectorAll('.v2-reveal').forEach((el) => {
-                        if (el.getBoundingClientRect().top < window.innerHeight + 120) el.classList.add('is-in');
-                    });
-                };
-                revealVisibleNow();
-                setTimeout(revealVisibleNow, 160);
-                window.addEventListener('hashchange', () => setTimeout(revealVisibleNow, 110));
-            }
-
-            // F) PORTALES EDITORIALES + GALERÍA REAL SIN RECORTES NI HUECOS + COMPARADOR DESLIZANTE
+            // D) PORTALES EDITORIALES + GRID REAL ESTABLE EN ANDROID/iPHONE + CARRUSEL + COMPARADOR
             const GROUPS = [{"slug": "escultura-labial", "title": "Escultura Labial", "cat": "Contorno Facial", "tagline": "Definición del borde bermellón, hidratación profunda y proporción armónica.", "chips": ["Antes y Después", "Volumen y Definición", "Resultados Reales"], "photoCount": 10, "caseCount": 9, "cover": "assets/casos/portadas/escultura-labial.webp", "coverPos": "50% 48%", "subtabs": [{"id": "all", "label": "Todos", "count": 9}, {"id": "ba", "label": "Antes y Después", "count": 1}, {"id": "definicion", "label": "Volumen y Definición", "count": 4}, {"id": "resultados", "label": "Resultados Reales", "count": 4}], "cases": [{"type": "pair", "sub": "ba", "treatment": "Escultura Labial", "cat": "Contorno Facial", "subtitle": "Antes y Después", "before": "assets/casos/escultura-labial/01-antes-foto-1.webp", "after": "assets/casos/escultura-labial/02-despues-foto-1.webp", "altBefore": "Antes de Escultura Labial en BYAMOND", "altAfter": "Después de Escultura Labial en BYAMOND"}, {"type": "single", "sub": "definicion", "treatment": "Escultura Labial", "cat": "Contorno Facial", "subtitle": "Caso 02", "src": "assets/casos/escultura-labial/03-img-3333-jpg.webp", "ratio": 0.85, "alt": "Resultado real de Escultura Labial (Caso 02) en BYAMOND"}, {"type": "single", "sub": "definicion", "treatment": "Escultura Labial", "cat": "Contorno Facial", "subtitle": "Caso 03", "src": "assets/casos/escultura-labial/04-img-5388.webp", "ratio": 0.83, "alt": "Resultado real de Escultura Labial (Caso 03) en BYAMOND"}, {"type": "single", "sub": "definicion", "treatment": "Escultura Labial", "cat": "Contorno Facial", "subtitle": "Caso 04", "src": "assets/casos/escultura-labial/05-img-5493.webp", "ratio": 1.05, "alt": "Resultado real de Escultura Labial (Caso 04) en BYAMOND"}, {"type": "single", "sub": "definicion", "treatment": "Escultura Labial", "cat": "Contorno Facial", "subtitle": "Caso 05", "src": "assets/casos/escultura-labial/06-img-6576-jpg.webp", "ratio": 1.0, "alt": "Resultado real de Escultura Labial (Caso 05) en BYAMOND"}, {"type": "single", "sub": "resultados", "treatment": "Escultura Labial", "cat": "Contorno Facial", "subtitle": "Caso 06", "src": "assets/casos/escultura-labial/07-img-8202.webp", "ratio": 1.0, "alt": "Resultado real de Escultura Labial (Caso 06) en BYAMOND"}, {"type": "single", "sub": "resultados", "treatment": "Escultura Labial", "cat": "Contorno Facial", "subtitle": "Caso 07", "src": "assets/casos/escultura-labial/08-whatsapp-image-2025-05-09-at-5-16-13-pm.webp", "ratio": 1.02, "alt": "Resultado real de Escultura Labial (Caso 07) en BYAMOND"}, {"type": "single", "sub": "resultados", "treatment": "Escultura Labial", "cat": "Contorno Facial", "subtitle": "Caso 08", "src": "assets/casos/escultura-labial/09-whatsapp-image-2025-05-09-at-5-16-14-pm.webp", "ratio": 1.02, "alt": "Resultado real de Escultura Labial (Caso 08) en BYAMOND"}, {"type": "single", "sub": "resultados", "treatment": "Escultura Labial", "cat": "Contorno Facial", "subtitle": "Caso 09", "src": "assets/casos/escultura-labial/10-whatsapp-image-2025-05-09-at-5-16-15-pm.webp", "ratio": 0.82, "alt": "Resultado real de Escultura Labial (Caso 09) en BYAMOND"}]}, {"slug": "rinomodelacion", "title": "Rinomodelación", "cat": "Contorno Facial", "tagline": "Perfil nasal estilizado y equilibrado sin cirugía, con ácido hialurónico de alta precisión.", "chips": ["Perfil Nasal", "Comparativos Perfilados"], "photoCount": 10, "caseCount": 10, "cover": "assets/casos/portadas/rinomodelacion.webp", "coverPos": "52% 38%", "subtabs": [{"id": "all", "label": "Todos", "count": 10}, {"id": "perfil", "label": "Perfil Nasal", "count": 6}, {"id": "comparativos", "label": "Comparativos Perfilados", "count": 4}], "cases": [{"type": "single", "sub": "perfil", "treatment": "Rinomodelación", "cat": "Contorno Facial", "subtitle": "Perfil Nasal 01", "src": "assets/casos/rinomodelacion/01-img-4885.webp", "ratio": 1.27, "alt": "Resultado real de Rinomodelación (Caso 01) en BYAMOND"}, {"type": "single", "sub": "perfil", "treatment": "Rinomodelación", "cat": "Contorno Facial", "subtitle": "Perfil Nasal 02", "src": "assets/casos/rinomodelacion/02-img-5219-jpg.webp", "ratio": 0.94, "alt": "Resultado real de Rinomodelación (Caso 02) en BYAMOND"}, {"type": "single", "sub": "perfil", "treatment": "Rinomodelación", "cat": "Contorno Facial", "subtitle": "Perfil Nasal 03", "src": "assets/casos/rinomodelacion/03-img-5546.webp", "ratio": 0.79, "alt": "Resultado real de Rinomodelación (Caso 03) en BYAMOND"}, {"type": "single", "sub": "perfil", "treatment": "Rinomodelación", "cat": "Contorno Facial", "subtitle": "Perfil Nasal 04", "src": "assets/casos/rinomodelacion/04-img-6571-jpg.webp", "ratio": 0.8, "alt": "Resultado real de Rinomodelación (Caso 04) en BYAMOND"}, {"type": "single", "sub": "perfil", "treatment": "Rinomodelación", "cat": "Contorno Facial", "subtitle": "Perfil Nasal 05", "src": "assets/casos/rinomodelacion/05-img-8503.webp", "ratio": 1.16, "alt": "Resultado real de Rinomodelación (Caso 05) en BYAMOND"}, {"type": "single", "sub": "perfil", "treatment": "Rinomodelación", "cat": "Contorno Facial", "subtitle": "Perfil Nasal 06", "src": "assets/casos/rinomodelacion/06-img-8504.webp", "ratio": 1.16, "alt": "Resultado real de Rinomodelación (Caso 06) en BYAMOND"}, {"type": "single", "sub": "comparativos", "treatment": "Rinomodelación", "cat": "Contorno Facial", "subtitle": "Perfil Comparativo 07", "src": "assets/casos/rinomodelacion/07-tapar.webp", "ratio": 1.0, "alt": "Resultado real de Rinomodelación (Caso 07) en BYAMOND"}, {"type": "single", "sub": "comparativos", "treatment": "Rinomodelación", "cat": "Contorno Facial", "subtitle": "Perfil Comparativo 08", "src": "assets/casos/rinomodelacion/08-tapar-jpg.webp", "ratio": 0.8, "alt": "Resultado real de Rinomodelación (Caso 08) en BYAMOND"}, {"type": "single", "sub": "comparativos", "treatment": "Rinomodelación", "cat": "Contorno Facial", "subtitle": "Perfil Comparativo 09", "src": "assets/casos/rinomodelacion/09-tapar-identidad-jpg.webp", "ratio": 0.8, "alt": "Resultado real de Rinomodelación (Caso 09) en BYAMOND"}, {"type": "single", "sub": "comparativos", "treatment": "Rinomodelación", "cat": "Contorno Facial", "subtitle": "Perfil Comparativo 10", "src": "assets/casos/rinomodelacion/10-tapar-tapar-jpg.webp", "ratio": 1.0, "alt": "Resultado real de Rinomodelación (Caso 10) en BYAMOND"}]}, {"slug": "toxina-botulinica", "title": "Toxina Botulínica", "cat": "Expresión", "tagline": "Suavizado natural de líneas dinámicas preservando tu expresión auténtica.", "chips": ["Entrecejo", "Frente", "Patas de Gallo"], "photoCount": 6, "caseCount": 6, "cover": "assets/casos/portadas/toxina-botulinica.webp", "coverPos": "50% 34%", "subtabs": [{"id": "all", "label": "Todos", "count": 6}, {"id": "entrecejo", "label": "Entrecejo", "count": 1}, {"id": "frente", "label": "Frente", "count": 3}, {"id": "patas", "label": "Patas de Gallo", "count": 2}], "cases": [{"type": "single", "sub": "entrecejo", "treatment": "Toxina Botulínica", "cat": "Expresión", "subtitle": "Entrecejo", "src": "assets/casos/toxina-botulinica/01-entrecejo-jpg.webp", "ratio": 0.8, "alt": "Resultado real de Toxina Botulínica · Entrecejo en BYAMOND"}, {"type": "single", "sub": "frente", "treatment": "Toxina Botulínica", "cat": "Expresión", "subtitle": "Frente · Caso 01", "src": "assets/casos/toxina-botulinica/02-frente.webp", "ratio": 0.99, "alt": "Resultado real de Toxina Botulínica · Frente · Caso 01 en BYAMOND"}, {"type": "single", "sub": "frente", "treatment": "Toxina Botulínica", "cat": "Expresión", "subtitle": "Frente · Caso 02", "src": "assets/casos/toxina-botulinica/03-frente-jpg.webp", "ratio": 1.0, "alt": "Resultado real de Toxina Botulínica · Frente · Caso 02 en BYAMOND"}, {"type": "single", "sub": "frente", "treatment": "Toxina Botulínica", "cat": "Expresión", "subtitle": "Frente Masculina", "src": "assets/casos/toxina-botulinica/04-frente-hombre.webp", "ratio": 1.0, "alt": "Resultado real de Toxina Botulínica · Frente Masculina en BYAMOND"}, {"type": "single", "sub": "patas", "treatment": "Toxina Botulínica", "cat": "Expresión", "subtitle": "Patas de Gallo · Caso 01", "src": "assets/casos/toxina-botulinica/05-patas-de-gallo.webp", "ratio": 1.0, "alt": "Resultado real de Toxina Botulínica · Patas de Gallo · Caso 01 en BYAMOND"}, {"type": "single", "sub": "patas", "treatment": "Toxina Botulínica", "cat": "Expresión", "subtitle": "Patas de Gallo · Caso 02", "src": "assets/casos/toxina-botulinica/06-patas-de-gallo-2.webp", "ratio": 1.0, "alt": "Resultado real de Toxina Botulínica · Patas de Gallo · Caso 02 en BYAMOND"}]}, {"slug": "sonrisa-gingival", "title": "Toxina para Sonrisa Gingival", "cat": "Expresión", "tagline": "Armonización sutil del labio superior para una sonrisa equilibrada y natural.", "chips": ["Antes y Después", "Casos Reales"], "photoCount": 9, "caseCount": 6, "cover": "assets/casos/portadas/sonrisa-gingival.webp", "coverPos": "50% 34%", "subtabs": [{"id": "all", "label": "Todos", "count": 6}, {"id": "ba", "label": "Antes y Después", "count": 3}, {"id": "resultados", "label": "Casos Reales", "count": 3}], "cases": [{"type": "pair", "sub": "ba", "treatment": "Toxina para Sonrisa Gingival", "cat": "Expresión", "subtitle": "Antes y Después · Caso 01", "before": "assets/casos/sonrisa-gingival/01-antes-jpg.webp", "after": "assets/casos/sonrisa-gingival/04-despues.webp", "altBefore": "Antes de Toxina para Sonrisa Gingival (Antes y Después · Caso 01) en BYAMOND", "altAfter": "Después de Toxina para Sonrisa Gingival (Antes y Después · Caso 01) en BYAMOND"}, {"type": "pair", "sub": "ba", "treatment": "Toxina para Sonrisa Gingival", "cat": "Expresión", "subtitle": "Antes y Después · Caso 02", "before": "assets/casos/sonrisa-gingival/02-antes-foto-1-heic.webp", "after": "assets/casos/sonrisa-gingival/05-despues-foto-1.webp", "altBefore": "Antes de Toxina para Sonrisa Gingival (Antes y Después · Caso 02) en BYAMOND", "altAfter": "Después de Toxina para Sonrisa Gingival (Antes y Después · Caso 02) en BYAMOND"}, {"type": "pair", "sub": "ba", "treatment": "Toxina para Sonrisa Gingival", "cat": "Expresión", "subtitle": "Antes y Después · Caso 03", "before": "assets/casos/sonrisa-gingival/03-antes-foto-2.webp", "after": "assets/casos/sonrisa-gingival/06-despues-foto-2.webp", "altBefore": "Antes de Toxina para Sonrisa Gingival (Antes y Después · Caso 03) en BYAMOND", "altAfter": "Después de Toxina para Sonrisa Gingival (Antes y Después · Caso 03) en BYAMOND"}, {"type": "single", "sub": "resultados", "treatment": "Toxina para Sonrisa Gingival", "cat": "Expresión", "subtitle": "Caso Estético 04", "src": "assets/casos/sonrisa-gingival/07-img-3423-jpg.webp", "ratio": 1.0, "alt": "Resultado real de Toxina para Sonrisa Gingival (Caso 04) en BYAMOND"}, {"type": "single", "sub": "resultados", "treatment": "Toxina para Sonrisa Gingival", "cat": "Expresión", "subtitle": "Caso Estético 05", "src": "assets/casos/sonrisa-gingival/08-img-3503.webp", "ratio": 0.56, "alt": "Resultado real de Toxina para Sonrisa Gingival (Caso 05) en BYAMOND"}, {"type": "single", "sub": "resultados", "treatment": "Toxina para Sonrisa Gingival", "cat": "Expresión", "subtitle": "Caso Estético 06", "src": "assets/casos/sonrisa-gingival/09-img-6575-jpg.webp", "ratio": 0.8, "alt": "Resultado real de Toxina para Sonrisa Gingival (Caso 06) en BYAMOND"}]}, {"slug": "bioestimulacion-colageno", "title": "Bioestimulación de Colágeno", "cat": "Calidad de Piel", "tagline": "Firmeza progresiva, densidad dérmica y luminosidad desde las capas profundas.", "chips": ["Serie 01–03", "Serie 04–05"], "photoCount": 5, "caseCount": 5, "cover": "assets/casos/portadas/bioestimulacion-colageno.webp", "coverPos": "50% 34%", "subtabs": [{"id": "all", "label": "Todos", "count": 5}, {"id": "s1", "label": "Serie 01–03", "count": 3}, {"id": "s2", "label": "Serie 04–05", "count": 2}], "cases": [{"type": "single", "sub": "s1", "treatment": "Bioestimulación de Colágeno", "cat": "Calidad de Piel", "subtitle": "Caso 01", "src": "assets/casos/bioestimulacion-colageno/01-b99ef406-eb73-40cf-a7a3-30e02f439588.webp", "ratio": 1.15, "alt": "Resultado real de Bioestimulación de Colágeno (Caso 01) en BYAMOND"}, {"type": "single", "sub": "s1", "treatment": "Bioestimulación de Colágeno", "cat": "Calidad de Piel", "subtitle": "Caso 02", "src": "assets/casos/bioestimulacion-colageno/02-e09140d7-bfad-49d7-a7c6-b1ecb9a7ae11.webp", "ratio": 1.01, "alt": "Resultado real de Bioestimulación de Colágeno (Caso 02) en BYAMOND"}, {"type": "single", "sub": "s1", "treatment": "Bioestimulación de Colágeno", "cat": "Calidad de Piel", "subtitle": "Caso 03", "src": "assets/casos/bioestimulacion-colageno/03-img-3880.webp", "ratio": 0.8, "alt": "Resultado real de Bioestimulación de Colágeno (Caso 03) en BYAMOND"}, {"type": "single", "sub": "s2", "treatment": "Bioestimulación de Colágeno", "cat": "Calidad de Piel", "subtitle": "Caso 04", "src": "assets/casos/bioestimulacion-colageno/04-img-4351-jpg.webp", "ratio": 0.75, "alt": "Resultado real de Bioestimulación de Colágeno (Caso 04) en BYAMOND"}, {"type": "single", "sub": "s2", "treatment": "Bioestimulación de Colágeno", "cat": "Calidad de Piel", "subtitle": "Caso 05", "src": "assets/casos/bioestimulacion-colageno/05-img-4356-jpg.webp", "ratio": 0.8, "alt": "Resultado real de Bioestimulación de Colágeno (Caso 05) en BYAMOND"}]}, {"slug": "hydrafacial", "title": "Hydrafacial", "cat": "Calidad de Piel", "tagline": "Limpieza profunda, exfoliación suave e hidratación inmediata con tecnología original.", "chips": ["Caso 01", "Caso 02"], "photoCount": 2, "caseCount": 2, "cover": "assets/img/hydrafacial.webp", "coverPos": "50% 42%", "subtabs": [{"id": "all", "label": "Todos", "count": 2}, {"id": "c1", "label": "Caso 01", "count": 1}, {"id": "c2", "label": "Caso 02", "count": 1}], "cases": [{"type": "single", "sub": "c1", "treatment": "Hydrafacial", "cat": "Calidad de Piel", "subtitle": "Caso 01", "src": "assets/casos/hydrafacial/01-img-3473.webp", "ratio": 0.98, "alt": "Resultado real de Hydrafacial (Caso 01) en BYAMOND"}, {"type": "single", "sub": "c2", "treatment": "Hydrafacial", "cat": "Calidad de Piel", "subtitle": "Caso 02", "src": "assets/casos/hydrafacial/02-img-3514.webp", "ratio": 1.0, "alt": "Resultado real de Hydrafacial (Caso 02) en BYAMOND"}]}, {"slug": "morpheus-8", "title": "Morpheus 8", "cat": "Remodelación", "tagline": "Radiofrecuencia fraccionada con microagujas para tensado y remodelación profunda.", "chips": ["Caso Real", "Sobre el equipo"], "photoCount": 1, "caseCount": 1, "cover": "assets/img/morpheus8.webp", "coverPos": "50% 38%", "subtabs": [{"id": "all", "label": "Caso Real", "count": 1}, {"id": "info", "label": "Ver protocolo", "count": 0, "href": "#maquinas"}], "cases": [{"type": "single", "sub": "caso", "treatment": "Morpheus 8", "cat": "Remodelación", "subtitle": "Caso Real", "src": "assets/casos/morpheus-8/01-img-4778.webp", "ratio": 1.13, "alt": "Resultado real de Morpheus 8 en BYAMOND"}]}, {"slug": "skinbooster", "title": "Skinbooster", "cat": "Calidad de Piel", "tagline": "Hidratación intradérmica de larga duración para textura sedosa y efecto glow real.", "chips": ["Caso Real", "Sobre el protocolo"], "photoCount": 1, "caseCount": 1, "cover": "assets/casos/portadas/skinbooster.webp", "coverPos": "50% 40%", "subtabs": [{"id": "all", "label": "Caso Real", "count": 1}, {"id": "info", "label": "Ver protocolo", "count": 0, "href": "#servicios"}], "cases": [{"type": "single", "sub": "caso", "treatment": "Skinbooster", "cat": "Calidad de Piel", "subtitle": "Caso Real", "src": "assets/casos/skinbooster/01-img-6574-jpg.webp", "ratio": 0.8, "alt": "Resultado real de Skinbooster en BYAMOND"}]}];
             const groupMap = Object.fromEntries(GROUPS.map(g => [g.slug, g]));
             const stage = document.getElementById('tgroupStage');
@@ -3561,7 +3484,7 @@
             const lbCta = document.getElementById('lbCta');
             if (!stage || !grid || !lb) return;
 
-            let openSlug = null, activeSub = 'all', activeList = [], lbPos = 0, lbPairMode = 'split', stageLayout = 'masonry';
+            let openSlug = null, activeSub = 'all', activeList = [], lbPos = 0, lbPairMode = 'split', stageLayout = 'grid';
 
             function renderCaseCard(c, idx) {
                 let media = '';
@@ -3581,18 +3504,18 @@
                     media = `<img src="${c.src}" alt="${c.alt}" loading="eager" decoding="async">`;
                 }
                 const badge = c.type === 'pair'
-                    ? '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-mauve-50 text-mauve-700 text-[10px] font-semibold tracking-wider uppercase">Antes / Después</span>'
+                    ? '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-mauve-50 text-mauve-700 text-[10px] font-medium tracking-wider uppercase">Antes / Después</span>'
                     : `<span class="text-[11px] text-plomo-500 font-light">${c.subtitle}</span>`;
 
                 return `
-                    <button type="button" class="caso-card" style="animation-delay:${Math.min(idx * 45, 280)}ms" data-lbidx="${idx}" aria-label="Ampliar resultado real de ${c.treatment} — ${c.subtitle}">
+                    <button type="button" class="caso-card" data-lbidx="${idx}" aria-label="Ampliar resultado real de ${c.treatment} — ${c.subtitle}">
                         <div class="caso-media-natural">
                             ${media}
                             <span class="caso-zoom-badge" aria-hidden="true"><i class="fa-solid fa-up-right-and-down-left-from-center"></i></span>
                         </div>
                         <div class="px-5 py-4 flex flex-col gap-1 bg-white">
                             <div class="flex items-center justify-between gap-2">
-                                <span class="text-[10px] tracking-[0.2em] uppercase text-mauve-dark font-semibold">${c.cat}</span>
+                                <span class="text-[10px] tracking-[0.2em] uppercase text-mauve-dark font-medium">${c.cat}</span>
                                 ${badge}
                             </div>
                             <h4 class="font-serif text-lg text-carbon leading-snug">${c.treatment}</h4>
@@ -3623,21 +3546,21 @@
                         return `<a href="${st.href}" class="subtab-btn"><span>${st.label}</span><i class="fa-solid fa-arrow-right text-[10px] opacity-75"></i></a>`;
                     }
                     const on = st.id === activeSub;
-                    return `<button type="button" role="tab" class="subtab-btn" data-subtab="${st.id}" aria-selected="${on}"><span>${st.label}</span><span class="text-[11px] opacity-75 tabular-nums">${st.count}</span></button>`;
+                    return `<button type="button" role="tab" class="subtab-btn" data-subtab="${st.id}" aria-selected="${on}"><span>${st.label}</span><span class="text-[11px] opacity-70 tabular-nums">${st.count}</span></button>`;
                 }).join('');
 
-                const listClass = stageLayout === 'carousel' ? 'caso-carousel' : 'caso-masonry';
+                const listClass = stageLayout === 'carousel' ? 'caso-carousel' : 'caso-grid';
 
                 stage.innerHTML = `
                     <div class="tstage-panel">
-                        <div class="px-5 sm:px-9 py-6 sm:py-7 border-b border-mauve-200/40 bg-gradient-to-r from-white/95 via-marfil/90 to-mauve-50/65 flex flex-col gap-5">
+                        <div class="px-5 sm:px-9 py-6 sm:py-7 border-b border-mauve-200/25 bg-gradient-to-r from-white via-marfil to-mauve-50/50 flex flex-col gap-5">
                             <div class="flex items-start justify-between gap-3 sm:gap-4">
                                 <div>
-                                    <span class="text-[10px] tracking-[0.26em] uppercase text-mauve-dark font-semibold">${g.cat} · Casos Reales BYAMOND</span>
+                                    <span class="text-[10px] tracking-[0.24em] uppercase text-mauve-dark font-medium">${g.cat} · Casos Reales BYAMOND</span>
                                     <h3 class="font-serif fs-h2 text-carbon mt-1">${g.title}</h3>
                                     <p class="text-xs sm:text-sm text-plomo-500 font-light mt-1.5 max-w-2xl">${g.tagline}</p>
                                 </div>
-                                <button type="button" id="tstageClose" aria-label="Cerrar galería de ${g.title}" class="min-h-[44px] px-4 rounded-full bg-mauve-50/90 border border-mauve-200/50 text-mauve-900 hover:bg-mauve hover:text-white text-xs font-semibold uppercase tracking-[0.14em] inline-flex items-center gap-2 shrink-0 transition-colors">
+                                <button type="button" id="tstageClose" aria-label="Cerrar galería de ${g.title}" class="min-h-[44px] px-4 rounded-full bg-mauve-50 text-mauve-900 hover:bg-mauve hover:text-white text-xs font-medium uppercase tracking-[0.14em] inline-flex items-center gap-2 shrink-0 transition-colors">
                                     <span>Cerrar</span><i class="fa-solid fa-xmark text-xs"></i>
                                 </button>
                             </div>
@@ -3646,7 +3569,7 @@
                                     ${tabsHtml}
                                 </div>
                                 <div class="view-mode-switch" role="group" aria-label="Vista de galería">
-                                    <button type="button" class="view-mode-btn${stageLayout === 'masonry' ? ' is-on' : ''}" data-slayout="masonry"><i class="fa-solid fa-table-cells-large text-[10px]"></i> Cuadrícula</button>
+                                    <button type="button" class="view-mode-btn${stageLayout === 'grid' ? ' is-on' : ''}" data-slayout="grid"><i class="fa-solid fa-table-cells-large text-[10px]"></i> Cuadrícula</button>
                                     <button type="button" class="view-mode-btn${stageLayout === 'carousel' ? ' is-on' : ''}" data-slayout="carousel"><i class="fa-solid fa-sliders text-[10px]"></i> Carrusel</button>
                                 </div>
                             </div>
@@ -3665,7 +3588,7 @@
                 stage.querySelectorAll('[data-lbidx]').forEach(btn => btn.addEventListener('click', () => openLightbox(Number(btn.dataset.lbidx))));
 
                 if (scrollToStage) {
-                    const navOffset = window.innerWidth < 768 ? 90 : 112;
+                    const navOffset = window.innerWidth < 768 ? 88 : 110;
                     const y = stage.getBoundingClientRect().top + window.scrollY - navOffset;
                     window.scrollTo({ top: Math.max(0, y), behavior: reduced ? 'auto' : 'smooth' });
                 }
