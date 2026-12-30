@@ -438,11 +438,189 @@
         }
     
         /* =====================================================
-           BYAMOND V11 · ATELIER LUMIÈRE 2026 (SEDA · LUZ · ALTA COSTURA)
+           BYAMOND V14 · ÉDITION MAISON DEFINITIVA 2026
+           - Cortina de apertura Atelier (1.05s, una vez por sesión)
+           - Fondo arquitectónico travertino + seda organza (bg-atelier-maison) <-> cuarzo satinado
+           - Brillo sutil reactivo al cursor en PC + ondas translúcidas en paralaje
+           - Franja editorial Maison Ticker + Bloque "Tu visita en 3 momentos"
+           - Dock inferior flotante tipo app nativa en celular (<768px)
+           - Botones magnéticos sutiles en PC + swipe táctil en Lightbox
         ====================================================== */
         :root {
             --ease-silk: cubic-bezier(0.16, 1, 0.3, 1);
             --ease-velvet: cubic-bezier(0.22, 1, 0.36, 1);
+            --ease-curtain: cubic-bezier(0.76, 0, 0.24, 1);
+        }
+        .bya-intro-veil {
+            position: fixed;
+            inset: 0;
+            z-index: 120;
+            background: radial-gradient(circle at 50% 42%, #62464E 0%, #453036 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1.1rem;
+            pointer-events: auto;
+            transition: transform 860ms var(--ease-curtain), opacity 540ms ease;
+            will-change: transform, opacity;
+        }
+        .bya-intro-veil.is-done {
+            transform: translate3d(0, -104%, 0);
+            opacity: 0;
+            pointer-events: none;
+        }
+        .bya-intro-logo {
+            height: 46px;
+            width: auto;
+            object-fit: contain;
+            animation: introLogoGlow 900ms var(--ease-silk) both;
+            filter: drop-shadow(0 8px 28px rgba(255, 250, 246, 0.28));
+        }
+        .bya-intro-line {
+            width: 112px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #E4B9A6, #FFFDFB, #E4B9A6, transparent);
+            transform-origin: center;
+            animation: introLineExpand 820ms var(--ease-silk) 140ms both;
+        }
+        .bya-intro-sub {
+            font-size: 9.5px;
+            letter-spacing: 0.36em;
+            text-transform: uppercase;
+            color: rgba(255, 253, 251, 0.78);
+            animation: introLogoGlow 820ms var(--ease-silk) 220ms both;
+        }
+        @keyframes introLogoGlow {
+            from { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.97); }
+            to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+        }
+        @keyframes introLineExpand {
+            from { opacity: 0; transform: scaleX(0); }
+            to   { opacity: 1; transform: scaleX(1); }
+        }
+        .bya-maison-ticker {
+            position: relative;
+            overflow: hidden;
+            background: rgba(255, 253, 251, 0.84);
+            border-top: 1px solid rgba(158, 123, 130, 0.14);
+            border-bottom: 1px solid rgba(158, 123, 130, 0.14);
+            padding: 0.85rem 0;
+            user-select: none;
+        }
+        .bya-ticker-track {
+            display: flex;
+            align-items: center;
+            gap: 2.25rem;
+            width: max-content;
+            will-change: transform;
+            animation: maisonTicker 34s linear infinite;
+        }
+        .bya-maison-ticker:hover .bya-ticker-track { animation-play-state: paused; }
+        .bya-ticker-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 2.25rem;
+            font-size: 10.5px;
+            letter-spacing: 0.26em;
+            text-transform: uppercase;
+            color: #543D44;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+        .bya-ticker-dot {
+            width: 5px;
+            height: 5px;
+            transform: rotate(45deg);
+            background: linear-gradient(135deg, #C9A38E, #8B6570);
+            display: inline-block;
+            opacity: 0.85;
+        }
+        @keyframes maisonTicker {
+            from { transform: translate3d(0, 0, 0); }
+            to   { transform: translate3d(-50%, 0, 0); }
+        }
+        .bya-cursor-sheen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 440px;
+            height: 440px;
+            border-radius: 9999px;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0;
+            will-change: transform, opacity;
+            transition: opacity 420ms ease;
+            background: radial-gradient(circle, rgba(224, 184, 168, 0.20) 0%, rgba(188, 152, 162, 0.08) 46%, transparent 72%);
+            transform: translate3d(-500px, -500px, 0);
+        }
+        @media (hover: none), (pointer: coarse) {
+            .bya-cursor-sheen { display: none !important; }
+        }
+        .bya-mobile-dock { display: none; }
+        @media (max-width: 767.98px) {
+            .bya-mobile-dock {
+                position: fixed;
+                left: 0.75rem;
+                right: 0.75rem;
+                bottom: calc(0.65rem + var(--sab));
+                z-index: 65;
+                display: grid;
+                grid-template-columns: repeat(5, minmax(0, 1fr));
+                align-items: center;
+                padding: 0.35rem;
+                border-radius: 1.45rem;
+                background: rgba(255, 253, 251, 0.94);
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+                border: 1px solid rgba(158, 123, 130, 0.16);
+                box-shadow: 0 18px 42px -12px rgba(69, 48, 54, 0.24), 0 2px 8px rgba(69, 48, 54, 0.06);
+            }
+            .bya-dock-item {
+                min-height: 48px;
+                border-radius: 1.05rem;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 0.2rem;
+                color: #6B5E63;
+                font-size: 9.5px;
+                letter-spacing: 0.04em;
+                font-weight: 500;
+                transition: background-color 280ms ease, color 280ms ease, transform 240ms var(--ease-silk);
+            }
+            .bya-dock-item i { font-size: 14px; }
+            .bya-dock-item.is-on {
+                background: linear-gradient(135deg, #6E5159 0%, #523B42 100%);
+                color: #FFFDFB;
+                box-shadow: 0 8px 18px -8px rgba(69, 48, 54, 0.45);
+            }
+            .bya-dock-item:active { transform: scale(0.94); }
+        }
+        @keyframes casoCascadeIn {
+            from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.99); }
+            to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+        }
+        .caso-card-anim { animation: casoCascadeIn 520ms var(--ease-silk) both; }
+        .bya-moment-card {
+            background: rgba(255, 254, 253, 0.94);
+            border: 1px solid rgba(158, 123, 130, 0.14);
+            border-radius: 1.45rem;
+            padding: 1.35rem 1.5rem;
+            align-self: start;
+            box-shadow: 0 12px 32px -20px rgba(69, 48, 54, 0.12);
+            transition: transform 560ms var(--ease-silk), box-shadow 560ms var(--ease-silk), border-color 420ms ease;
+        }
+        .bya-moments-wrap {
+            align-self: start;
+            margin-block: 0.25rem;
+        }
+        .bya-moment-card:hover {
+            transform: translate3d(0, -3px, 0);
+            border-color: rgba(158, 123, 130, 0.30);
+            box-shadow: 0 22px 46px -22px rgba(69, 48, 54, 0.18);
         }
         html {
             background-color: #4E373E;
@@ -723,7 +901,7 @@
             }
             [data-view="inicio"] > section:first-child {
                 align-items: flex-end !important;
-                padding-bottom: calc(5.2rem + var(--sab)) !important;
+                padding-bottom: calc(7.6rem + var(--sab)) !important;
             }
         }
         @keyframes heroPrismShift {
@@ -1252,34 +1430,40 @@
         }
         .bya-footer-nav a:hover { color: #FFFFFF; }
 
-        @media (max-width: 639.98px) {
+        @media (max-width: 767.98px) {
             .bya-footer {
-                padding: 2.75rem 1.25rem calc(5.25rem + var(--sab));
+                padding: 2.75rem 1.25rem calc(7.25rem + var(--sab));
             }
             #waFloatBtn {
-                width: 52px; height: 52px; padding: 0 !important;
-                right: 1rem !important; bottom: calc(1rem + var(--sab)) !important;
+                width: 48px; height: 48px; padding: 0 !important;
+                right: 0.95rem !important; bottom: calc(5.25rem + var(--sab)) !important;
             }
             #waFloatBtn .wa-float-lbl { display: none !important; }
-        }
-        @media (max-width: 767.98px) {
             #navbar { padding: calc(0.5rem + var(--sat)) 0.7rem 0 !important; }
             #navbar > div:first-child { height: 60px; border-radius: 1.25rem; padding-inline: 1rem 0.75rem; }
             .srv-sticky-bar { top: calc(4.55rem + var(--sat)); border-radius: 1.15rem; }
         }
         @media (prefers-reduced-motion: reduce) {
-            .bya-silk-a, .bya-silk-b, .hero-ken-burns, .hero-prism-veil, .hero-scroll-line::after, [data-view].is-active, .tstage-panel { animation: none !important; }
+            .bya-intro-veil { display: none !important; }
+            .bya-ticker-track, .bya-silk-a, .bya-silk-b, .hero-ken-burns, .hero-prism-veil, .hero-scroll-line::after, [data-view].is-active, .tstage-panel, .caso-card-anim { animation: none !important; }
             .bya-reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
-            .tgroup-card:hover, .tgroup-card:hover img, .caso-card:hover, #accesos a.group:hover, .card-luxe:hover, .exp-feature-card:hover, .exp-pillar-card:hover { transform: none !important; }
+            .tgroup-card:hover, .tgroup-card:hover img, .caso-card:hover, #accesos a.group:hover, .card-luxe:hover, .exp-feature-card:hover, .exp-pillar-card:hover, .bya-moment-card:hover { transform: none !important; }
         }
 
     </style>
 </head>
 <body class="bg-perla text-carbon antialiased overflow-x-hidden selection:bg-quartz selection:text-mauve-deep">
+    <!-- Cortina de Apertura Atelier (1.05s · solo primera visita de sesión) -->
+    <div id="byaIntroVeil" class="bya-intro-veil" aria-hidden="true">
+        <img src="LOGO/logo-byamond-clean.png" alt="" class="bya-intro-logo">
+        <span class="bya-intro-line"></span>
+        <span class="bya-intro-sub">Salud Dental y Estética Orofacial</span>
+    </div>
+
     <div class="bya-backdrop-stage" aria-hidden="true">
         <div id="byaSilkParallax" class="bya-silk-parallax">
             <div id="byaSilkA" class="bya-silk-layer bya-silk-a">
-                <img src="assets/img/bg-silk-pearl.webp" alt="" fetchpriority="high" decoding="async">
+                <img src="assets/img/bg-atelier-maison.webp" alt="" fetchpriority="high" decoding="async">
             </div>
             <div id="byaSilkB" class="bya-silk-layer bya-silk-b">
                 <img src="assets/img/bg-velvet-quartz.webp" alt="" loading="eager" decoding="async">
@@ -1313,6 +1497,7 @@
         </div>
         <div class="bya-silk-veil"></div>
     </div>
+    <div id="byaCursorSheen" class="bya-cursor-sheen" aria-hidden="true"></div>
     <div id="luxeProgress" class="luxe-progress" aria-hidden="true"></div>
 
     <!-- =====================================================
@@ -1431,6 +1616,11 @@
                 <div class="hero-scroll-cue hidden sm:flex" aria-hidden="true"><span>Deslizar</span><span class="hero-scroll-line"></span></div>
             </section>
 
+            <!-- FRANJA EDITORIAL MAISON TICKER -->
+            <div class="bya-maison-ticker" aria-hidden="true">
+                <div class="bya-ticker-track"><span class="bya-ticker-item">Morpheus 8 Original <i class="bya-ticker-dot"></i></span><span class="bya-ticker-item">Hydrafacial Syndeo® <i class="bya-ticker-dot"></i></span><span class="bya-ticker-item">Armonización Orofacial <i class="bya-ticker-dot"></i></span><span class="bya-ticker-item">Diseño de Sonrisa <i class="bya-ticker-dot"></i></span><span class="bya-ticker-item">Cajamarca, Perú <i class="bya-ticker-dot"></i></span><span class="bya-ticker-item">Atención Privada Previa Cita <i class="bya-ticker-dot"></i></span><span class="bya-ticker-item">Morpheus 8 Original <i class="bya-ticker-dot"></i></span><span class="bya-ticker-item">Hydrafacial Syndeo® <i class="bya-ticker-dot"></i></span><span class="bya-ticker-item">Armonización Orofacial <i class="bya-ticker-dot"></i></span><span class="bya-ticker-item">Diseño de Sonrisa <i class="bya-ticker-dot"></i></span><span class="bya-ticker-item">Cajamarca, Perú <i class="bya-ticker-dot"></i></span><span class="bya-ticker-item">Atención Privada Previa Cita <i class="bya-ticker-dot"></i></span></div>
+            </div>
+
             <!-- DEBAJO DE LA PORTADA: ACCESOS BENTO -->
             <section id="accesos" class="bg-plomo-50 py-10 md:py-16 border-t border-plomo-200">
                 <div class="max-w-7xl mx-auto px-5 sm:px-8">
@@ -1511,6 +1701,34 @@
                                 </div>
                             </div>
                         </a>
+
+                        <!-- BLOQUE EDITORIAL: TU VISITA EN 3 MOMENTOS -->
+                        <div class="bya-moments-wrap col-span-12 grid grid-cols-1 md:grid-cols-3 gap-4 items-start">
+                            <div class="bya-moment-card bya-reveal">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-[10px] tracking-[0.22em] uppercase text-mauve-dark font-medium">01 · Diagnóstico</span>
+                                    <i class="fa-regular fa-compass text-mauve/70 text-xs"></i>
+                                </div>
+                                <h3 class="font-serif text-lg text-carbon">Evaluación Personalizada</h3>
+                                <p class="text-xs text-plomo-500 font-light mt-1.5 leading-relaxed">Análisis anatómico individual y escucha atenta para definir objetivos reales y naturales.</p>
+                            </div>
+                            <div class="bya-moment-card bya-reveal">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-[10px] tracking-[0.22em] uppercase text-mauve-dark font-medium">02 · Precisión</span>
+                                    <i class="fa-solid fa-gem text-mauve/70 text-xs"></i>
+                                </div>
+                                <h3 class="font-serif text-lg text-carbon">Tecnología Original</h3>
+                                <p class="text-xs text-plomo-500 font-light mt-1.5 leading-relaxed">Plataformas certificadas Morpheus 8 e Hydrafacial Syndeo® e insumos sellados frente a ti.</p>
+                            </div>
+                            <div class="bya-moment-card bya-reveal">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-[10px] tracking-[0.22em] uppercase text-mauve-dark font-medium">03 · Armonía</span>
+                                    <i class="fa-regular fa-heart text-mauve/70 text-xs"></i>
+                                </div>
+                                <h3 class="font-serif text-lg text-carbon">Seguimiento Cercano</h3>
+                                <p class="text-xs text-plomo-500 font-light mt-1.5 leading-relaxed">Resultados sutiles que realzan tu esencia, con control post-tratamiento a los 15 días.</p>
+                            </div>
+                        </div>
 
                         <!-- BENTO 5: CONTACTO (COL-SPAN-12) BARRA INTEGRADA CON LOGO PROTAGÓNICO, ARMONÍA VISUAL Y LETRAS EN NEGRO MATE (#1A1A1A) -->
                         <a href="#contacto" class="group relative col-span-12 rounded-3xl overflow-hidden bg-gradient-to-r from-white via-perla to-mauve-50 border border-plomo-200 px-6 py-7 sm:px-10 sm:py-8 md:px-12 shadow-sm flex flex-col md:flex-row items-center justify-between gap-6 hover:border-mauve/50 transition-all">
@@ -3536,6 +3754,15 @@
         </div>
     </div>
 
+    <!-- Dock Inferior Flotante Tipo App Nativa (SOLO MÓVIL < 768px) -->
+    <nav id="byaMobileDock" class="bya-mobile-dock" aria-label="Acceso rápido móvil">
+        <a href="#inicio" class="bya-dock-item" data-dock="inicio"><i class="fa-solid fa-house"></i><span>Inicio</span></a>
+        <a href="#servicios" class="bya-dock-item" data-dock="servicios"><i class="fa-solid fa-wand-magic-sparkles"></i><span>Servicios</span></a>
+        <a href="#maquinas" class="bya-dock-item" data-dock="maquinas"><i class="fa-solid fa-microchip"></i><span>Máquinas</span></a>
+        <a href="#clientes" class="bya-dock-item" data-dock="clientes"><i class="fa-regular fa-images"></i><span>Clientes</span></a>
+        <a href="#contacto" class="bya-dock-item" data-dock="contacto"><i class="fa-regular fa-calendar"></i><span>Cita</span></a>
+    </nav>
+
 
     <!-- =====================================================
          FOOTER OFICIAL CON LOGO REAL BYAMOND
@@ -3750,9 +3977,71 @@
             });
         }
     
-        // ===== BYAMOND V11 · ATELIER LUMIÈRE (CORRIENTE DE LUZ SERPENTEANTE + TRANSICIONES SEDOSAS + CARPETAS IN-SITU) =====
-        (function initByamondV11() {
+        // ===== BYAMOND V14 · ÉDITION MAISON DEFINITIVA (APERTURA ATELIER + DOCK MÓVIL + CURSOR SILK + MAGNETIC + SWIPE LIGHTBOX) =====
+        (function initByamondV14() {
             const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            // 0) CORTINA DE APERTURA ATELIER (1.05s · solo una vez por sesión, nunca bloquea)
+            const introVeil = document.getElementById('byaIntroVeil');
+            if (introVeil) {
+                let seen = false;
+                try { seen = sessionStorage.getItem('bya_v14_intro') === '1'; } catch (_) {}
+                if (reduced || seen) {
+                    introVeil.remove();
+                } else {
+                    try { sessionStorage.setItem('bya_v14_intro', '1'); } catch (_) {}
+                    setTimeout(() => {
+                        introVeil.classList.add('is-done');
+                        setTimeout(() => introVeil.remove(), 920);
+                    }, 980);
+                }
+            }
+
+            // 0B) SINCRONIZACIÓN DEL DOCK INFERIOR MÓVIL
+            const dockItems = [...document.querySelectorAll('#byaMobileDock [data-dock]')];
+            const syncDock = () => {
+                const cur = (location.hash.slice(1) || 'inicio');
+                const v = ['inicio','servicios','maquinas','clientes','experiencia','contacto'].includes(cur) ? cur : 'inicio';
+                dockItems.forEach((el) => el.classList.toggle('is-on', el.dataset.dock === v));
+            };
+            window.addEventListener('hashchange', syncDock);
+            window.addEventListener('load', syncDock);
+            syncDock();
+
+            // 0C) BRILLO SEDOSO SUTIL REACTIVO AL CURSOR + BOTONES MAGNÉTICOS SUAVES (SOLO PC)
+            if (!reduced && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+                const sheen = document.getElementById('byaCursorSheen');
+                let mx = -500, my = -500, sx = -500, sy = -500, sheenRunning = false, sheenTimer = null;
+                const tickSheen = () => {
+                    sx += (mx - sx) * 0.14;
+                    sy += (my - sy) * 0.14;
+                    if (sheen) sheen.style.transform = `translate3d(${(sx - 220).toFixed(1)}px, ${(sy - 220).toFixed(1)}px, 0)`;
+                    if (Math.abs(mx - sx) > 0.6 || Math.abs(my - sy) > 0.6) {
+                        requestAnimationFrame(tickSheen);
+                    } else {
+                        sheenRunning = false;
+                    }
+                };
+                window.addEventListener('pointermove', (e) => {
+                    if (e.pointerType !== 'mouse') return;
+                    mx = e.clientX; my = e.clientY;
+                    if (sheen) sheen.style.opacity = '1';
+                    if (!sheenRunning) { sheenRunning = true; requestAnimationFrame(tickSheen); }
+                    clearTimeout(sheenTimer);
+                    sheenTimer = setTimeout(() => { if (sheen) sheen.style.opacity = '0.35'; }, 1400);
+                }, { passive: true });
+
+                document.querySelectorAll('.btn-mauve, .btn-ivory').forEach((btn) => {
+                    btn.addEventListener('pointermove', (e) => {
+                        if (e.pointerType !== 'mouse') return;
+                        const r = btn.getBoundingClientRect();
+                        const dx = ((e.clientX - r.left) / r.width - 0.5) * 7;
+                        const dy = ((e.clientY - r.top) / r.height - 0.5) * 5;
+                        btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+                    });
+                    btn.addEventListener('pointerleave', () => { btn.style.transform = ''; });
+                });
+            }
 
             // A) PÍLDORA DESLIZANTE DEL NAVBAR + ESCAPE EN MENÚ MÓVIL + SALTO DIRECTO A ODONTOLOGÍA
             const deskNav = document.getElementById('deskNav');
@@ -3980,7 +4269,7 @@
                     : `<span class="text-[11px] text-plomo-500 font-light">${c.subtitle}</span>`;
 
                 return `
-                    <button type="button" class="caso-card" data-lbidx="${idx}" aria-label="Ampliar resultado real de ${c.treatment} — ${c.subtitle}">
+                    <button type="button" class="caso-card caso-card-anim" style="animation-delay:${Math.min(idx * 45, 270)}ms;" data-lbidx="${idx}" aria-label="Ampliar resultado real de ${c.treatment} — ${c.subtitle}">
                         <div class="caso-media-natural">
                             ${media}
                             <span class="caso-zoom-badge" aria-hidden="true"><i class="fa-solid fa-up-right-and-down-left-from-center"></i></span>
@@ -4236,6 +4525,20 @@
                 }
             });
             lb.addEventListener('click', (e) => { if (e.target === lb) closeLightbox(); });
+            let lbTouchX = 0;
+            lbBody?.addEventListener('touchstart', (e) => {
+                if (e.target && e.target.classList && e.target.classList.contains('lb-compare-range')) return;
+                lbTouchX = e.changedTouches[0].clientX;
+            }, { passive: true });
+            lbBody?.addEventListener('touchend', (e) => {
+                if (!lbTouchX) return;
+                const dx = e.changedTouches[0].clientX - lbTouchX;
+                lbTouchX = 0;
+                if (Math.abs(dx) > 54) {
+                    if (dx < 0) lbNext?.click();
+                    else lbPrev?.click();
+                }
+            }, { passive: true });
             document.addEventListener('keydown', (e) => {
                 if (!lb.classList.contains('is-open')) return;
                 if (e.key === 'Escape') closeLightbox();
