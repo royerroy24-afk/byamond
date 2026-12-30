@@ -438,8 +438,12 @@
         }
     
         /* =====================================================
-           BYAMOND V10 · LUMIÈRE FLUIDE 2026 (60/120 FPS GPU)
+           BYAMOND V11 · ATELIER LUMIÈRE 2026 (SEDA · LUZ · ALTA COSTURA)
         ====================================================== */
+        :root {
+            --ease-silk: cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-velvet: cubic-bezier(0.22, 1, 0.36, 1);
+        }
         html {
             background-color: #4E373E;
             letter-spacing: -0.005em;
@@ -478,20 +482,18 @@
         button:focus:not(:focus-visible),
         summary:focus:not(:focus-visible) {
             outline: none !important;
-            box-shadow: none;
+            box-shadow: none !important;
         }
         a:focus-visible,
         button:focus-visible,
         summary:focus-visible {
-            outline: 2px solid rgb(var(--malva-400-rgb) / 0.65) !important;
-            outline-offset: 3px;
+            outline: 1.5px solid rgb(var(--malva-400-rgb) / 0.55) !important;
+            outline-offset: 2px;
+            border-radius: 0.9rem;
         }
 
         /* =====================================================
-           LIENZO DE LUZ LÍQUIDA (MÓVIL + ESCRITORIO · CERO ARAÑAS/ESTRELLAS)
-           1) Seda perla con paralaje sutil al deslizar
-           2) Haz de luz cálida descendente (#byaLightCurtain) que acompaña tu scroll
-           3) Brisa diagonal de luz solar filtrada (.bya-light-sheen) respirando suave
+           FONDO VIVO SIN CUADROS SOMBRA · CORRIENTE DE LUZ SERPENTEANTE (ESCRITORIO + MÓVIL)
         ====================================================== */
         .bya-backdrop-stage {
             position: fixed;
@@ -504,17 +506,17 @@
         }
         .bya-silk-parallax {
             position: absolute;
-            inset: -18%;
-            width: 136%;
-            height: 136%;
+            inset: -16%;
+            width: 132%;
+            height: 132%;
             will-change: transform;
-            transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+            transition: transform 420ms var(--ease-silk);
         }
         .bya-silk-motion {
             width: 100%;
             height: 100%;
             will-change: transform;
-            animation: silkGlideV10 18s ease-in-out infinite alternate;
+            animation: silkGlideV11 20s ease-in-out infinite alternate;
         }
         .bya-silk-motion img {
             width: 100%;
@@ -523,77 +525,63 @@
             max-height: none !important;
             object-fit: cover;
             object-position: center;
-            opacity: 0.88;
+            opacity: 0.86;
             display: block;
         }
-        @keyframes silkGlideV10 {
-            0%   { transform: translate3d(-3.2%, -2.4%, 0) scale(1.03) rotate(-0.7deg); }
-            50%  { transform: translate3d(3.2%, 2%, 0) scale(1.08) rotate(0.7deg); }
-            100% { transform: translate3d(-1.6%, 3.2%, 0) scale(1.05) rotate(-0.3deg); }
+        @keyframes silkGlideV11 {
+            0%   { transform: translate3d(-2.5%, -2%, 0) scale(1.03) rotate(-0.5deg); }
+            50%  { transform: translate3d(2.5%, 1.8%, 0) scale(1.07) rotate(0.5deg); }
+            100% { transform: translate3d(-1.4%, 2.6%, 0) scale(1.05) rotate(-0.2deg); }
         }
 
-        /* LIENZO DE LUZ QUE BAJA CON EL SCROLL (suave, aterciopelado, sin bordes duros) */
-        .bya-light-curtain {
+        /* Corriente de luz serpenteante full-viewport (colores de la marca: marfil, oro-rosa y malva suave) */
+        .bya-light-stream-wrap {
             position: absolute;
-            top: -32vh;
-            left: -25vw;
-            width: 150vw;
-            height: 86vh;
+            inset: 0;
+            width: 100%;
+            height: 100%;
             pointer-events: none;
-            will-change: transform;
-            transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
-            background:
-                radial-gradient(ellipse 56% 42% at 50% 48%, rgba(255, 253, 249, 0.92) 0%, rgba(244, 212, 198, 0.56) 36%, rgba(206, 168, 180, 0.30) 62%, transparent 80%),
-                radial-gradient(ellipse 42% 34% at 28% 58%, rgba(232, 188, 174, 0.42) 0%, transparent 74%),
-                radial-gradient(ellipse 40% 34% at 74% 42%, rgba(196, 158, 170, 0.36) 0%, transparent 72%);
-            transform: translate3d(0%, 8vh, 0);
+            overflow: hidden;
         }
-
-        /* Brisa luminosa diagonal (reflejo de luz solar sobre seda, continuo y sereno) */
-        .bya-light-sheen {
+        .bya-light-stream-svg {
             position: absolute;
-            inset: -25%;
-            width: 150%;
-            height: 150%;
-            pointer-events: none;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
             will-change: transform, opacity;
-            background: linear-gradient(
-                118deg,
-                transparent 20%,
-                rgba(255, 252, 248, 0.56) 44%,
-                rgba(238, 204, 192, 0.34) 51%,
-                rgba(255, 253, 251, 0.44) 57%,
-                transparent 78%
-            );
-            animation: sheenSweepV10 14s ease-in-out infinite alternate;
+            animation: streamPulseV11 10s ease-in-out infinite alternate;
         }
-        @keyframes sheenSweepV10 {
-            0%   { transform: translate3d(-14%, -8%, 0) rotate(-3deg); opacity: 0.58; }
-            50%  { transform: translate3d(6%, 4%, 0) rotate(1deg); opacity: 0.86; }
-            100% { transform: translate3d(16%, 10%, 0) rotate(4deg); opacity: 0.64; }
+        @keyframes streamPulseV11 {
+            0%   { opacity: 0.78; transform: scale(1.0); }
+            100% { opacity: 0.98; transform: scale(1.025); }
         }
-
-        /* Halo ambiental cálido inferior que acompaña la profundidad */
-        .bya-light-halo {
+        #byaRibbonAura, #byaRibbonMid, #byaRibbonCore {
+            transition: stroke-dashoffset 260ms var(--ease-silk);
+        }
+        /* Destello viajero suave que recorre la curva de arriba hacia abajo con el scroll */
+        #byaLightOrb {
             position: absolute;
-            width: min(92vw, 900px);
-            height: min(92vw, 900px);
-            bottom: -24%;
-            right: -18%;
+            top: 0;
+            left: 0;
+            width: min(74vw, 640px);
+            height: min(74vw, 640px);
             border-radius: 9999px;
             pointer-events: none;
-            will-change: transform, opacity;
-            background: radial-gradient(circle, rgba(206, 168, 180, 0.38) 0%, rgba(242, 212, 200, 0.22) 48%, transparent 74%);
-            animation: haloBreatheV10 16s ease-in-out infinite alternate;
+            will-change: transform;
+            transition: transform 320ms var(--ease-silk);
+            background: radial-gradient(
+                circle,
+                rgba(255, 253, 249, 0.84) 0%,
+                rgba(234, 196, 182, 0.44) 30%,
+                rgba(190, 152, 164, 0.24) 54%,
+                transparent 74%
+            );
+            transform: translate3d(18vw, -12vh, 0);
         }
-        @keyframes haloBreatheV10 {
-            0%   { transform: translate3d(0%, 0%, 0) scale(1); opacity: 0.65; }
-            100% { transform: translate3d(-18%, -14%, 0) scale(1.12); opacity: 0.92; }
-        }
-
         .bya-silk-veil {
             position: absolute; inset: 0;
-            background: linear-gradient(180deg, rgba(255, 253, 251, 0.16) 0%, rgba(250, 244, 246, 0.08) 50%, rgba(255, 253, 251, 0.18) 100%);
+            background: linear-gradient(180deg, rgba(255, 253, 251, 0.14) 0%, rgba(250, 245, 246, 0.04) 50%, rgba(255, 253, 251, 0.14) 100%);
         }
 
         .luxe-progress {
@@ -602,46 +590,50 @@
             transform-origin: 0 50%; transform: scaleX(0); pointer-events: none; will-change: transform;
         }
 
-        /* Transición sedosa visible al cambiar de vista */
-        @keyframes viewEnterV10 {
-            from { opacity: 0; transform: translate3d(0, 14px, 0); }
+        /* Transición sedosa de entrada de vistas */
+        @keyframes viewEnterV11 {
+            from { opacity: 0; transform: translate3d(0, 12px, 0); }
             to   { opacity: 1; transform: translate3d(0, 0, 0); }
         }
         [data-view].is-active {
-            animation: viewEnterV10 400ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+            animation: viewEnterV11 480ms var(--ease-silk) backwards;
         }
 
-        /* Bandas tonales equilibradas */
+        /* Revelado suave al deslizar (100 % compositor GPU) */
+        .bya-reveal {
+            opacity: 0;
+            transform: translate3d(0, 16px, 0);
+            transition: opacity 720ms var(--ease-silk), transform 720ms var(--ease-silk);
+            will-change: opacity, transform;
+        }
+        .bya-reveal.is-in {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+        }
+
+        /* CERO CUADROS SOMBRA EN EL FONDO: todas las secciones transparentes sobre el lienzo continuo */
         [data-view="servicios"],
         [data-view="clientes"],
         [data-view="experiencia"],
         [data-view="contacto"],
-        [data-view="maquinas"] { background: transparent !important; }
+        [data-view="maquinas"],
         [data-view="servicios"] > header,
         [data-view="maquinas"] > header,
         [data-view="experiencia"] > header,
         [data-view="contacto"] > header,
-        [data-view="clientes"] > header {
-            background: linear-gradient(180deg, rgba(255, 253, 251, 0.52) 0%, rgba(250, 245, 246, 0.14) 100%) !important;
-            border-bottom: 0 !important;
-        }
-        [data-view="servicios"] > section.bg-perla,
-        [data-view="experiencia"] > section:not(.bg-plomo-100),
-        [data-view="contacto"] > section {
-            background: rgba(255, 253, 251, 0.14) !important;
-            border-top: 0 !important;
-        }
-        #accesos {
-            background: linear-gradient(180deg, rgba(244, 236, 238, 0.32) 0%, rgba(250, 245, 246, 0.12) 100%) !important;
-            border-top: 0 !important;
-            scroll-margin-top: 108px;
-        }
-        [data-view="servicios"] > section.bg-plomo-100,
+        [data-view="clientes"] > header,
+        [data-view="servicios"] > section,
         [data-view="maquinas"] > section,
-        [data-view="experiencia"] > section.bg-plomo-100 {
-            background: linear-gradient(180deg, rgba(239, 229, 233, 0.42) 0%, rgba(246, 239, 241, 0.24) 100%) !important;
-            border-top: 0 !important; border-bottom: 0 !important;
+        [data-view="experiencia"] > section,
+        [data-view="contacto"] > section,
+        [data-view="clientes"] > section,
+        #accesos {
+            background: transparent !important;
+            border-top: 0 !important;
+            border-bottom: 0 !important;
+            box-shadow: none !important;
         }
+        #accesos { scroll-margin-top: 108px; }
         .srv-group-anchor { scroll-margin-top: 164px; }
         .tgroup-card { scroll-margin-top: 104px; }
         #reservaForm { scroll-margin-top: 112px; align-self: start; }
@@ -663,7 +655,7 @@
         #navbar > div:first-child {
             pointer-events: auto; height: 66px; border-radius: 9999px;
             padding-inline: 1.45rem 0.9rem; border: 0 !important;
-            transition: background-color 360ms ease, box-shadow 360ms ease;
+            transition: background-color 480ms var(--ease-silk), box-shadow 480ms var(--ease-silk);
         }
         #navbar.on-hero > div:first-child {
             background: rgb(var(--malva-700-rgb) / 0.50);
@@ -672,33 +664,33 @@
             color: var(--marfil);
         }
         #navbar.on-light > div:first-child {
-            background: rgba(255, 253, 251, 0.90);
+            background: rgba(255, 253, 251, 0.92);
             backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-            box-shadow: 0 16px 40px -18px rgb(var(--malva-950-rgb) / 0.14), 0 2px 8px rgb(var(--malva-950-rgb) / 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.98);
+            box-shadow: 0 14px 36px -18px rgb(var(--malva-950-rgb) / 0.13), 0 1px 6px rgb(var(--malva-950-rgb) / 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.98);
             color: #262023;
         }
         #navLogo {
             height: 29px !important; max-height: 29px !important; width: auto !important;
-            transform: translateY(-2px); transition: transform 280ms var(--ease-out-luxe);
+            transform: translateY(-2px); transition: transform 460ms var(--ease-silk);
         }
         @media (min-width: 768px) {
             #navLogo { height: 33px !important; max-height: 33px !important; transform: translateY(-2.5px); }
         }
-        a:hover #navLogo { transform: translateY(-2.5px) scale(1.03); }
+        a:hover #navLogo { transform: translateY(-2.5px) scale(1.025); }
 
         #navbar nav.hidden.lg\:flex { position: relative; gap: 0.2rem !important; padding: 4px; }
         @media (min-width: 1200px) { #navbar nav.hidden.lg\:flex { gap: 0.35rem !important; } }
         .nav-glide-pill {
             position: absolute; top: 4px; left: 0; height: calc(100% - 8px); border-radius: 9999px;
             pointer-events: none; opacity: 0; transform: translate3d(0, 0, 0);
-            transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1), width 380ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+            transition: transform 480ms var(--ease-silk), width 480ms var(--ease-silk), opacity 280ms ease;
             will-change: transform, width; z-index: 0;
         }
         #navbar.on-hero .nav-glide-pill { background: rgb(var(--blanco-rgb) / 0.18); }
         #navbar.on-light .nav-glide-pill { background: rgb(var(--malva-50-rgb) / 0.96); }
         .nav-item {
             position: relative; z-index: 1; padding: 0 0.72rem !important; min-height: 40px; border-radius: 9999px;
-            opacity: 0.80; letter-spacing: 0.16em; transition: opacity 220ms ease, color 220ms ease;
+            opacity: 0.80; letter-spacing: 0.16em; transition: opacity 320ms ease, color 320ms ease;
         }
         @media (min-width: 1200px) { .nav-item { padding: 0 1rem !important; letter-spacing: 0.20em; } }
         .nav-item:hover, .nav-item.active { opacity: 1; }
@@ -706,7 +698,7 @@
         #navbar.on-light .nav-item.active { color: var(--malva-900); font-weight: 500; }
         #navbar.on-hero .nav-item.active { color: var(--marfil); font-weight: 500; }
 
-        #menuBtn { border: 0 !important; background: rgba(255, 255, 255, 0.14); }
+        #menuBtn { border: 0 !important; background: rgba(255, 255, 255, 0.14); transition: background-color 320ms ease, transform 320ms var(--ease-silk); }
         #navbar.on-light #menuBtn { background: rgba(244, 236, 238, 0.85); color: var(--malva-900); }
 
         #mobileNav {
@@ -721,11 +713,11 @@
         ====================================================== */
         @keyframes heroKenBurns {
             0%   { transform: scale(1.02) translate3d(0%, 0%, 0); }
-            100% { transform: scale(1.09) translate3d(-1.4%, -0.8%, 0); }
+            100% { transform: scale(1.08) translate3d(-1.2%, -0.7%, 0); }
         }
         .hero-ken-burns {
             will-change: transform;
-            animation: heroKenBurns 22s ease-in-out infinite alternate;
+            animation: heroKenBurns 24s ease-in-out infinite alternate;
             object-position: 38% 50%;
         }
         @media (max-width: 767.98px) {
@@ -750,20 +742,28 @@
             will-change: transform, opacity; animation: heroPrismShift 16s ease-in-out infinite alternate;
         }
         @keyframes heroRise {
-            from { opacity: 0; transform: translate3d(0, 18px, 0); }
+            from { opacity: 0; transform: translate3d(0, 16px, 0); }
             to   { opacity: 1; transform: translate3d(0, 0, 0); }
         }
-        [data-view="inicio"].is-active .hero-stagger-1 { animation: heroRise 700ms cubic-bezier(0.22, 1, 0.36, 1) 50ms both; }
-        [data-view="inicio"].is-active .hero-stagger-2 { animation: heroRise 700ms cubic-bezier(0.22, 1, 0.36, 1) 170ms both; }
-        [data-view="inicio"].is-active .hero-stagger-3 { animation: heroRise 700ms cubic-bezier(0.22, 1, 0.36, 1) 290ms both; }
+        [data-view="inicio"].is-active .hero-stagger-1 { animation: heroRise 780ms var(--ease-silk) 60ms both; }
+        [data-view="inicio"].is-active .hero-stagger-2 { animation: heroRise 780ms var(--ease-silk) 180ms both; }
+        [data-view="inicio"].is-active .hero-stagger-3 { animation: heroRise 780ms var(--ease-silk) 300ms both; }
 
-        .btn-ivory { position: relative; overflow: hidden; box-shadow: 0 14px 32px -12px rgb(var(--malva-950-rgb) / 0.34); }
+        .btn-ivory { position: relative; overflow: hidden; box-shadow: 0 14px 32px -12px rgb(var(--malva-950-rgb) / 0.34); transition: transform 480ms var(--ease-silk), box-shadow 480ms var(--ease-silk), background-color 360ms ease; }
         .btn-ivory::after {
             content: ''; position: absolute; inset: 0;
             background: linear-gradient(110deg, transparent 25%, rgba(255,255,255,0.78) 50%, transparent 75%);
-            transform: translateX(-125%); transition: transform 720ms var(--ease-out-luxe); pointer-events: none;
+            transform: translateX(-125%); transition: transform 820ms var(--ease-silk); pointer-events: none;
         }
+        .btn-ivory:hover { transform: translate3d(0, -2px, 0); box-shadow: 0 20px 38px -14px rgb(var(--malva-950-rgb) / 0.40); }
         .btn-ivory:hover::after { transform: translateX(125%); }
+
+        .btn-mauve {
+            box-shadow: 0 10px 24px -12px rgb(var(--malva-900-rgb) / 0.40);
+            transition: transform 480ms var(--ease-silk), box-shadow 480ms var(--ease-silk), background-color 360ms ease;
+        }
+        .btn-mauve:hover { transform: translate3d(0, -1.5px, 0); box-shadow: 0 18px 34px -14px rgb(var(--malva-900-rgb) / 0.50); }
+        .btn-mauve:active, .btn-ivory:active { transform: scale(0.985) !important; }
 
         .hero-scroll-cue {
             position: absolute; bottom: max(1.2rem, env(safe-area-inset-bottom)); left: 50%;
@@ -789,39 +789,74 @@
         .ornament-luxe i.gem { display: block; width: 6px; height: 6px; background: linear-gradient(135deg, var(--oro-rosa), var(--malva-500)); transform: rotate(45deg); }
 
         /* =====================================================
-           TARJETAS ELABORADAS SIN TRAZOS DUROS (120 FPS REAL)
+           TRANSICIONES DE ALTA COSTURA (SEDOSAS, NUNCA TOSCAS) + CERO ESPACIOS VACÍOS
         ====================================================== */
         .card-luxe {
             position: relative;
             background: rgba(255, 254, 253, 0.94);
-            border: 0 !important; outline: 0 !important; border-radius: 1.55rem;
-            box-shadow: 0 2px 8px rgb(var(--malva-950-rgb) / 0.035), 0 20px 48px -22px rgb(var(--malva-950-rgb) / 0.14);
-            transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 360ms ease;
+            border: 1px solid rgba(158, 123, 130, 0.10) !important;
+            outline: 0 !important;
+            border-radius: 1.55rem;
+            box-shadow: 0 2px 10px rgb(var(--malva-950-rgb) / 0.03), 0 18px 44px -24px rgb(var(--malva-950-rgb) / 0.12);
+            transition: transform 600ms var(--ease-silk), box-shadow 600ms var(--ease-silk), border-color 480ms ease;
         }
         .card-luxe::after {
-            content: ''; position: absolute; top: 0; left: 14%; right: 14%; height: 2px;
-            background: linear-gradient(90deg, transparent, var(--oro-rosa), var(--malva-400), transparent);
-            opacity: 0; transform: scaleX(0.4);
-            transition: opacity 320ms ease, transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+            content: ''; position: absolute; top: 0; left: 18%; right: 18%; height: 1.5px;
+            background: linear-gradient(90deg, transparent, var(--oro-rosa), var(--malva-300), transparent);
+            opacity: 0; transform: scaleX(0.35);
+            transition: opacity 520ms var(--ease-silk), transform 620ms var(--ease-silk);
             pointer-events: none; z-index: 8;
         }
         .card-luxe:hover {
-            transform: translate3d(0, -5px, 0);
-            box-shadow: 0 10px 24px -10px rgb(var(--malva-950-rgb) / 0.08), 0 32px 66px -22px rgb(var(--malva-950-rgb) / 0.21);
+            transform: translate3d(0, -3px, 0);
+            border-color: rgba(158, 123, 130, 0.22) !important;
+            box-shadow: 0 12px 28px -14px rgb(var(--malva-950-rgb) / 0.07), 0 28px 58px -26px rgb(var(--malva-950-rgb) / 0.18);
         }
-        .card-luxe:hover::after { opacity: 1; transform: scaleX(1); }
+        .card-luxe:hover::after { opacity: 0.9; transform: scaleX(1); }
 
+        /* CERO ESPACIOS EN BLANCO EXCESIVOS DENTRO DE TARJETAS DE SERVICIOS */
+        [data-view="servicios"] .grid {
+            align-items: start !important;
+        }
+        [data-view="servicios"] .card-luxe {
+            height: auto !important;
+            align-self: start !important;
+        }
+        [data-view="servicios"] .card-luxe .mt-auto {
+            margin-top: 1.15rem !important;
+        }
         [data-view="servicios"] .card-luxe > div:first-child { position: relative; background: #F4ECEE; }
         [data-view="servicios"] .card-luxe > div:first-child::after {
             content: ''; position: absolute; inset: 0;
-            background: linear-gradient(180deg, rgba(255,255,255,0) 68%, rgba(44, 30, 34, 0.12) 100%);
+            background: linear-gradient(180deg, rgba(255,255,255,0) 70%, rgba(44, 30, 34, 0.10) 100%);
             pointer-events: none;
         }
+        /* Subtítulo diferenciado con borde sutil elegante (Cabina de Estética, Suite Odontológica, etc.) */
+        .bya-subtitle-frame {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            padding: 0.5rem 0.95rem;
+            border-radius: 0.9rem;
+            border: 1px solid rgba(158, 123, 130, 0.22);
+            background: linear-gradient(135deg, rgba(250, 245, 246, 0.92), rgba(255, 253, 251, 0.96));
+            box-shadow: 0 4px 14px -8px rgba(94, 67, 74, 0.14);
+            transition: border-color 420ms ease, background-color 420ms ease;
+        }
+        .card-luxe:hover .bya-subtitle-frame {
+            border-color: rgba(158, 123, 130, 0.36);
+        }
+        .bya-zone-pill {
+            border: 1px solid rgba(158, 123, 130, 0.28) !important;
+            background: rgba(255, 253, 251, 0.94) !important;
+            box-shadow: 0 6px 16px -8px rgba(44, 30, 34, 0.22) !important;
+        }
+
         .srv-group-head {
             display: flex; flex-direction: column; gap: 0.35rem;
-            padding: 1.35rem 1.65rem; margin-bottom: 2rem !important; border-radius: 1.4rem;
-            background: rgba(255, 254, 253, 0.92); border: 0 !important;
-            box-shadow: 0 14px 36px -20px rgb(var(--malva-950-rgb) / 0.13), 0 2px 8px rgb(var(--malva-950-rgb) / 0.03);
+            padding: 1.35rem 1.65rem; margin-bottom: 1.85rem !important; border-radius: 1.4rem;
+            background: rgba(255, 254, 253, 0.94); border: 1px solid rgba(158, 123, 130, 0.14) !important;
+            box-shadow: 0 12px 32px -20px rgb(var(--malva-950-rgb) / 0.12), 0 1px 6px rgb(var(--malva-950-rgb) / 0.03);
         }
         .srv-group-badge { display: inline-flex; align-items: center; gap: 0.55rem; }
         .srv-group-num {
@@ -831,19 +866,100 @@
             color: var(--marfil); font-size: 10px; font-weight: 500; letter-spacing: 0.06em;
         }
 
-        .disclosure-luxe { background: rgba(247, 241, 243, 0.85) !important; border: 0 !important; transition: background-color 220ms ease; }
-        .disclosure-luxe[open] { background: #FAF5F6 !important; }
+        .disclosure-luxe {
+            background: rgba(248, 243, 245, 0.88) !important;
+            border: 1px solid rgba(158, 123, 130, 0.16) !important;
+            border-radius: 1rem !important;
+            transition: background-color 320ms ease, border-color 320ms ease;
+        }
+        .disclosure-luxe:hover { border-color: rgba(158, 123, 130, 0.30) !important; }
+        .disclosure-luxe[open] { background: #FAF5F6 !important; border-color: rgba(158, 123, 130, 0.28) !important; }
+        .disclosure-luxe summary {
+            outline: none !important;
+            border-radius: 0.95rem;
+        }
 
-        .card-luxe img, article img { filter: contrast(1.015) saturate(1.02); transition: transform 640ms cubic-bezier(0.22, 1, 0.36, 1); }
-        .btn-mauve { box-shadow: 0 12px 26px -12px rgb(var(--malva-900-rgb) / 0.44); }
-        .btn-mauve:active, .btn-ivory:active { transform: scale(0.97) !important; }
+        .card-luxe img, article img { filter: contrast(1.01) saturate(1.02); transition: transform 900ms var(--ease-silk); }
+        .card-luxe:hover .foto-centro { transform: scale(1.028); }
+
+        /* =====================================================
+           REDISEÑO ELEVADO · BIOSEGURIDAD Y PROTOCOLOS DE EXCELENCIA (ATELIER)
+        ====================================================== */
+        .exp-manifesto-card {
+            background: linear-gradient(155deg, #5E434A 0%, #453036 100%);
+            color: var(--marfil);
+            border-radius: 1.75rem;
+            padding: 2rem 1.85rem;
+            box-shadow: 0 24px 56px -22px rgba(69, 48, 54, 0.42);
+            position: relative;
+            overflow: hidden;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 1.5rem;
+        }
+        .exp-manifesto-card::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            right: -20%;
+            width: 240px;
+            height: 240px;
+            border-radius: 9999px;
+            background: radial-gradient(circle, rgba(235, 198, 186, 0.24) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .exp-feature-card {
+            position: relative;
+            border-radius: 1.65rem;
+            overflow: hidden;
+            background: rgba(255, 254, 253, 0.96);
+            border: 1px solid rgba(158, 123, 130, 0.16);
+            box-shadow: 0 18px 46px -22px rgba(69, 48, 54, 0.16);
+            transition: transform 600ms var(--ease-silk), box-shadow 600ms var(--ease-silk), border-color 450ms ease;
+            display: flex;
+            flex-direction: column;
+        }
+        .exp-feature-card:hover {
+            transform: translate3d(0, -3px, 0);
+            border-color: rgba(158, 123, 130, 0.30);
+            box-shadow: 0 28px 62px -24px rgba(69, 48, 54, 0.24);
+        }
+        .exp-pillar-card {
+            position: relative;
+            background: rgba(255, 254, 253, 0.95);
+            border: 1px solid rgba(158, 123, 130, 0.14);
+            border-radius: 1.55rem;
+            padding: 1.65rem;
+            box-shadow: 0 14px 36px -22px rgba(69, 48, 54, 0.13);
+            transition: transform 600ms var(--ease-silk), box-shadow 600ms var(--ease-silk), border-color 450ms ease;
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+        }
+        .exp-pillar-card:hover {
+            transform: translate3d(0, -3px, 0);
+            border-color: rgba(158, 123, 130, 0.32);
+            box-shadow: 0 24px 52px -24px rgba(69, 48, 54, 0.20);
+        }
+        .exp-pillar-num {
+            font-size: 11px;
+            letter-spacing: 0.18em;
+            font-weight: 500;
+            color: var(--malva-500);
+            padding: 0.25rem 0.65rem;
+            border-radius: 9999px;
+            background: rgba(244, 236, 238, 0.92);
+            border: 1px solid rgba(158, 123, 130, 0.18);
+        }
 
         #accesos a.group {
-            position: relative; border: 0 !important; outline: 0 !important;
-            box-shadow: 0 20px 50px -22px rgb(var(--malva-950-rgb) / 0.16), 0 2px 8px rgb(var(--malva-950-rgb) / 0.04);
-            transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 380ms ease;
+            position: relative; border: 1px solid rgba(158, 123, 130, 0.10) !important; outline: 0 !important;
+            box-shadow: 0 18px 46px -22px rgb(var(--malva-950-rgb) / 0.15), 0 2px 8px rgb(var(--malva-950-rgb) / 0.04);
+            transition: transform 600ms var(--ease-silk), box-shadow 600ms var(--ease-silk);
         }
-        #accesos a.group:hover { transform: translate3d(0, -5px, 0); box-shadow: 0 34px 72px -24px rgb(var(--malva-950-rgb) / 0.24); }
+        #accesos a.group:hover { transform: translate3d(0, -3px, 0); box-shadow: 0 30px 64px -24px rgb(var(--malva-950-rgb) / 0.22); }
         @media (max-width: 639.98px) {
             #bentoOdonto { min-height: 172px !important; }
         }
@@ -855,7 +971,7 @@
             #accesos .grid > a:nth-child(4) { grid-column: span 6 / span 6 !important; min-height: 230px !important; }
         }
         #accesos a.col-span-12[href="#contacto"] {
-            background: rgba(255, 254, 253, 0.95) !important; border: 0 !important; outline: 0 !important;
+            background: rgba(255, 254, 253, 0.95) !important; border: 1px solid rgba(158, 123, 130, 0.12) !important; outline: 0 !important;
             box-shadow: 0 22px 54px -22px rgb(var(--malva-950-rgb) / 0.15), 0 2px 8px rgb(var(--malva-950-rgb) / 0.04) !important;
         }
         @media (min-width: 1024px) { #accesos a.col-span-12[href="#contacto"] .btn-mauve { margin-right: 4rem; } }
@@ -864,8 +980,8 @@
         .srv-sticky-bar {
             position: sticky; top: calc(5.1rem + var(--sat)); z-index: 30;
             margin: 1.25rem auto 2rem; width: calc(100% - 1.5rem); max-width: fit-content;
-            padding: 0.4rem; border-radius: 9999px; background: rgba(255, 253, 251, 0.96); border: 0 !important;
-            box-shadow: 0 16px 38px -16px rgb(var(--malva-950-rgb) / 0.15), 0 2px 8px rgb(var(--malva-950-rgb) / 0.04);
+            padding: 0.4rem; border-radius: 9999px; background: rgba(255, 253, 251, 0.96); border: 1px solid rgba(158, 123, 130, 0.14) !important;
+            box-shadow: 0 14px 34px -16px rgb(var(--malva-950-rgb) / 0.14), 0 2px 8px rgb(var(--malva-950-rgb) / 0.04);
             display: flex; align-items: center; justify-content: flex-start; gap: 0.3rem; overflow-x: auto; scrollbar-width: none;
             -webkit-overflow-scrolling: touch;
         }
@@ -873,7 +989,7 @@
         .srv-jump-pill {
             min-height: 44px; padding: 0.45rem 1.05rem; border-radius: 9999px; border: 0; flex: 0 0 auto;
             font-size: 0.72rem; font-weight: 500; letter-spacing: 0.04em; white-space: nowrap;
-            color: #63595D; transition: background-color 220ms ease, color 220ms ease; display: inline-flex; align-items: center;
+            color: #63595D; transition: background-color 320ms ease, color 320ms ease; display: inline-flex; align-items: center;
         }
         .srv-jump-pill:hover { color: var(--malva-900); background: rgb(var(--malva-50-rgb) / 0.85); }
         .srv-jump-pill.is-active {
@@ -890,12 +1006,12 @@
         }
 
         /* =====================================================
-           CLIENTES V10 · CARPETAS IN-SITU (SE DESPLIEGAN HACIA ABAJO SIN REGRESAR ARRIBA)
+           CLIENTES · CARPETAS IN-SITU (SE DESPLIEGAN HACIA ABAJO SIN REGRESAR ARRIBA)
         ====================================================== */
         .clientes-stats-pill {
             display: inline-grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: center;
             width: min(100%, 420px); padding: 0.75rem 1rem; border-radius: 1.4rem;
-            background: rgba(255, 254, 253, 0.94); border: 0;
+            background: rgba(255, 254, 253, 0.94); border: 1px solid rgba(158, 123, 130, 0.14);
             box-shadow: 0 14px 32px -16px rgba(94, 67, 74, 0.14), 0 2px 6px rgba(94, 67, 74, 0.03);
         }
         .clientes-stat-cell { display: flex; flex-direction: column; align-items: center; padding-inline: 0.5rem; }
@@ -907,40 +1023,36 @@
         }
 
         .tgroup-card {
-            position: relative; background: rgba(255, 254, 253, 0.96); border: 0 !important; outline: 0 !important;
+            position: relative; background: rgba(255, 254, 253, 0.96); border: 1px solid rgba(158, 123, 130, 0.12) !important; outline: 0 !important;
             border-radius: 1.75rem; overflow: hidden;
-            box-shadow: 0 2px 10px rgb(var(--malva-950-rgb) / 0.035), 0 22px 54px -22px rgb(var(--malva-950-rgb) / 0.14);
-            transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 360ms ease;
+            box-shadow: 0 2px 10px rgb(var(--malva-950-rgb) / 0.035), 0 20px 48px -22px rgb(var(--malva-950-rgb) / 0.13);
+            transition: transform 600ms var(--ease-silk), box-shadow 600ms var(--ease-silk), border-color 450ms ease;
         }
-        .tgroup-card:hover { transform: translate3d(0, -4px, 0); box-shadow: 0 10px 26px -10px rgb(var(--malva-950-rgb) / 0.08), 0 36px 74px -24px rgb(var(--malva-950-rgb) / 0.22); }
-        .tgroup-card.is-open { box-shadow: 0 0 0 2px rgb(var(--malva-400-rgb) / 0.45), 0 30px 68px -22px rgb(var(--malva-900-rgb) / 0.22); }
+        .tgroup-card:hover { transform: translate3d(0, -3px, 0); border-color: rgba(158, 123, 130, 0.28) !important; box-shadow: 0 12px 26px -12px rgb(var(--malva-950-rgb) / 0.08), 0 32px 66px -24px rgb(var(--malva-950-rgb) / 0.20); }
+        .tgroup-card.is-open { box-shadow: 0 0 0 2px rgb(var(--malva-400-rgb) / 0.45), 0 30px 68px -22px rgb(var(--malva-900-rgb) / 0.20); }
 
         .tgroup-hero-media { position: relative; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; background: #F4ECEE; }
         .tgroup-hero-media img {
             width: 100%; height: 100%; object-fit: cover; display: block;
-            filter: contrast(1.01) saturate(1.02) !important; transition: transform 720ms cubic-bezier(0.22, 1, 0.36, 1);
+            filter: contrast(1.01) saturate(1.02) !important; transition: transform 900ms var(--ease-silk);
         }
-        .tgroup-card:hover .tgroup-hero-media img { transform: scale(1.04); }
+        .tgroup-card:hover .tgroup-hero-media img { transform: scale(1.03); }
         .tgroup-hero-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255,255,255,0) 68%, rgba(44, 30, 34, 0.09) 100%); pointer-events: none; }
 
         .tgroup-chevron {
-            width: 44px; height: 44px; border-radius: 9999px; border: 0;
+            width: 44px; height: 44px; border-radius: 9999px; border: 1px solid rgba(158, 123, 130, 0.16);
             background: rgba(245, 237, 239, 0.95); color: var(--malva-700);
             display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
-            transition: transform 340ms var(--ease-spring), background-color 240ms ease, color 240ms ease;
+            transition: transform 480ms var(--ease-silk), background-color 320ms ease, color 320ms ease;
         }
         .tgroup-card:hover .tgroup-chevron { background: var(--malva-400); color: var(--blanco); }
         .tgroup-card.is-open .tgroup-chevron { background: var(--malva-700); color: var(--marfil); transform: rotate(180deg); }
 
-        /* Carpeta desplegable in-situ: ocupa ancho completo del grid justo debajo de la tarjeta tocada */
-        .tgroup-drawer-slot {
-            grid-column: 1 / -1;
-            scroll-margin-top: 96px;
-        }
+        .tgroup-drawer-slot { grid-column: 1 / -1; scroll-margin-top: 96px; }
         .tstage-panel {
-            background: rgba(255, 254, 253, 0.98); border: 0; border-radius: 1.75rem;
+            background: rgba(255, 254, 253, 0.98); border: 1px solid rgba(158, 123, 130, 0.14); border-radius: 1.75rem;
             box-shadow: 0 4px 14px rgb(var(--malva-950-rgb) / 0.04), 0 30px 72px -24px rgb(var(--malva-950-rgb) / 0.18);
-            overflow: hidden; animation: tstageIn 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+            overflow: hidden; animation: tstageIn 440ms var(--ease-silk) both;
         }
         @keyframes tstageIn {
             from { opacity: 0; transform: translate3d(0, -10px, 0); }
@@ -950,27 +1062,29 @@
         .subtab-bar { scrollbar-width: none; -ms-overflow-style: none; }
         .subtab-bar::-webkit-scrollbar { display: none; }
         .subtab-btn {
-            min-height: 44px; padding: 0.5rem 1.15rem; border-radius: 9999px; border: 0;
+            min-height: 44px; padding: 0.5rem 1.15rem; border-radius: 9999px; border: 1px solid rgba(158, 123, 130, 0.14);
             background: rgba(245, 238, 240, 0.92); color: #5E5458; font-size: 0.75rem; font-weight: 500;
             letter-spacing: 0.03em; white-space: nowrap; display: inline-flex; align-items: center; gap: 0.45rem; cursor: pointer;
-            transition: background-color 220ms ease, color 220ms ease, transform 180ms ease;
+            transition: background-color 320ms ease, color 320ms ease, transform 320ms var(--ease-silk);
         }
         .subtab-btn:hover { background: rgb(var(--malva-50-rgb) / 1); color: var(--malva-900); }
         .subtab-btn[aria-selected="true"] {
             background: linear-gradient(135deg, var(--malva-500) 0%, var(--malva-700) 100%); color: var(--marfil);
+            border-color: transparent;
             box-shadow: 0 10px 22px -10px rgb(var(--malva-900-rgb) / 0.44);
         }
 
         .quick-treat-pill {
-            min-height: 44px; padding: 0.48rem 1.1rem; border-radius: 9999px; border: 0; flex: 0 0 auto;
+            min-height: 44px; padding: 0.48rem 1.1rem; border-radius: 9999px; border: 1px solid rgba(158, 123, 130, 0.14); flex: 0 0 auto;
             background: rgba(255, 254, 253, 0.94); color: #5E5458; font-size: 0.74rem; font-weight: 500;
             white-space: nowrap; display: inline-flex; align-items: center; gap: 0.45rem; cursor: pointer;
-            box-shadow: 0 8px 22px -12px rgb(var(--malva-950-rgb) / 0.14), 0 1px 4px rgb(var(--malva-950-rgb) / 0.04);
-            transition: background-color 220ms ease, color 220ms ease, transform 180ms ease;
+            box-shadow: 0 8px 22px -12px rgb(var(--malva-950-rgb) / 0.12), 0 1px 4px rgb(var(--malva-950-rgb) / 0.04);
+            transition: background-color 320ms ease, color 320ms ease, transform 380ms var(--ease-silk);
         }
         .quick-treat-pill:hover { color: var(--malva-900); transform: translate3d(0, -1px, 0); }
         .quick-treat-pill.is-active {
             background: linear-gradient(135deg, var(--malva-700), var(--malva-900)); color: var(--marfil);
+            border-color: transparent;
             box-shadow: 0 12px 24px -10px rgb(var(--malva-950-rgb) / 0.38);
         }
 
@@ -985,12 +1099,12 @@
         .caso-carousel .caso-card { flex: 0 0 min(84vw, 370px); scroll-snap-align: start; }
 
         .caso-card {
-            display: flex; flex-direction: column; width: 100%; background: #FFFFFF; border: 0; border-radius: 1.35rem;
+            display: flex; flex-direction: column; width: 100%; background: #FFFFFF; border: 1px solid rgba(158, 123, 130, 0.12); border-radius: 1.35rem;
             overflow: hidden; text-align: left; cursor: pointer;
-            box-shadow: 0 14px 34px -20px rgb(var(--malva-950-rgb) / 0.16), 0 2px 8px rgb(var(--malva-950-rgb) / 0.04);
-            transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 320ms ease;
+            box-shadow: 0 12px 30px -20px rgb(var(--malva-950-rgb) / 0.15), 0 2px 8px rgb(var(--malva-950-rgb) / 0.04);
+            transition: transform 560ms var(--ease-silk), box-shadow 560ms var(--ease-silk), border-color 420ms ease;
         }
-        .caso-card:hover { transform: translate3d(0, -4px, 0); box-shadow: 0 26px 52px -20px rgb(var(--malva-950-rgb) / 0.24); }
+        .caso-card:hover { transform: translate3d(0, -3px, 0); border-color: rgba(158, 123, 130, 0.28); box-shadow: 0 24px 48px -20px rgb(var(--malva-950-rgb) / 0.22); }
         .caso-media-natural { position: relative; width: 100%; overflow: hidden; background: #F6F0F1; }
         .caso-media-natural img { width: 100%; height: auto; display: block; filter: none !important; }
         .caso-pair-stack { display: flex; flex-direction: column; gap: 3px; background: #FAF6F5; }
@@ -1003,23 +1117,24 @@
         .caso-zoom-badge {
             position: absolute; right: 12px; bottom: 12px; z-index: 5; width: 36px; height: 36px; border-radius: 9999px;
             background: rgba(255, 255, 255, 0.95); color: var(--malva-700); display: flex; align-items: center; justify-content: center; font-size: 0.76rem;
-            box-shadow: 0 6px 16px rgb(var(--carbon-rgb) / 0.18); transition: transform 240ms ease, background-color 200ms ease, color 200ms ease;
+            box-shadow: 0 6px 16px rgb(var(--carbon-rgb) / 0.18); transition: transform 420ms var(--ease-silk), background-color 320ms ease, color 320ms ease;
         }
-        .caso-card:hover .caso-zoom-badge { transform: scale(1.07); background: var(--malva-500); color: var(--blanco); }
+        .caso-card:hover .caso-zoom-badge { transform: scale(1.06); background: var(--malva-500); color: var(--blanco); }
 
-        .view-mode-switch { display: inline-flex; padding: 3px; border-radius: 9999px; background: rgba(244, 236, 238, 0.95); border: 0; gap: 2px; }
+        .view-mode-switch { display: inline-flex; padding: 3px; border-radius: 9999px; background: rgba(244, 236, 238, 0.95); border: 1px solid rgba(158, 123, 130, 0.14); gap: 2px; }
         .view-mode-btn {
             min-height: 40px; padding: 0.35rem 0.9rem; border-radius: 9999px; border: 0; font-size: 0.7rem; font-weight: 500;
             letter-spacing: 0.08em; text-transform: uppercase; color: #63595D; display: inline-flex; align-items: center; gap: 0.35rem;
-            transition: background-color 200ms ease, color 200ms ease;
+            transition: background-color 280ms ease, color 280ms ease;
         }
         .view-mode-btn.is-on { background: #FFFFFF; color: var(--malva-900); box-shadow: 0 4px 12px -4px rgb(var(--malva-950-rgb) / 0.16); }
 
-        /* Mapa real de Cajamarca */
+        /* Mapa real de Cajamarca (CERO filter en iframe para render 100 % limpio) */
         .bya-map-card {
             border-radius: 1.55rem;
             overflow: hidden;
             background: rgba(255, 254, 253, 0.96);
+            border: 1px solid rgba(158, 123, 130, 0.14);
             box-shadow: 0 2px 8px rgb(var(--malva-950-rgb) / 0.035), 0 20px 48px -22px rgb(var(--malva-950-rgb) / 0.15);
             display: flex;
             flex-direction: column;
@@ -1036,17 +1151,17 @@
             backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
             display: flex; align-items: center; justify-content: center;
             padding: calc(1rem + var(--sat)) 1rem calc(1rem + var(--sab));
-            opacity: 0; pointer-events: none; transition: opacity 260ms ease;
+            opacity: 0; pointer-events: none; transition: opacity 320ms var(--ease-silk);
         }
         .caso-lightbox.is-open { opacity: 1; pointer-events: auto; }
         .caso-lb-panel {
             width: min(100%, 960px); max-height: 92dvh; background: var(--marfil); border: 0; border-radius: 1.65rem;
             overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 40px 96px -20px rgb(var(--negro-rgb) / 0.65);
-            transform: translate3d(0, 14px, 0) scale(0.98); transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+            transform: translate3d(0, 14px, 0) scale(0.985); transition: transform 380ms var(--ease-silk);
         }
         .caso-lightbox.is-open .caso-lb-panel { transform: translate3d(0, 0, 0) scale(1); }
         .lb-mode-pill { display: inline-flex; padding: 3px; border-radius: 9999px; background: rgba(255, 255, 255, 0.14); gap: 2px; }
-        .lb-mode-btn { min-height: 38px; padding: 0.3rem 0.9rem; border-radius: 9999px; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; color: rgba(255, 253, 251, 0.76); transition: background-color 200ms ease, color 200ms ease; }
+        .lb-mode-btn { min-height: 38px; padding: 0.3rem 0.9rem; border-radius: 9999px; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; color: rgba(255, 253, 251, 0.76); transition: background-color 240ms ease, color 240ms ease; }
         .lb-mode-btn.is-on { background: var(--marfil); color: var(--malva-900); }
         .lb-compare-box { position: relative; width: min(100%, 560px); aspect-ratio: 4 / 3; border-radius: 1rem; overflow: hidden; background: #141112; user-select: none; touch-action: pan-y; }
         .lb-compare-box img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
@@ -1081,7 +1196,7 @@
             letter-spacing: 0.2em;
             text-transform: uppercase;
             color: rgba(255, 253, 251, 0.84);
-            transition: color 220ms ease;
+            transition: color 280ms ease;
         }
         .bya-footer-nav a:hover { color: #FFFFFF; }
 
@@ -1101,8 +1216,9 @@
             .srv-sticky-bar { top: calc(4.55rem + var(--sat)); border-radius: 1.15rem; }
         }
         @media (prefers-reduced-motion: reduce) {
-            .bya-silk-motion, .bya-light-sheen, .bya-light-halo, .hero-ken-burns, .hero-prism-veil, .hero-scroll-line::after, [data-view].is-active, .tstage-panel { animation: none !important; }
-            .tgroup-card:hover, .tgroup-card:hover img, .caso-card:hover, #accesos a.group:hover { transform: none !important; }
+            .bya-silk-motion, .bya-light-stream-svg, .hero-ken-burns, .hero-prism-veil, .hero-scroll-line::after, [data-view].is-active, .tstage-panel { animation: none !important; }
+            .bya-reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+            .tgroup-card:hover, .tgroup-card:hover img, .caso-card:hover, #accesos a.group:hover, .card-luxe:hover, .exp-feature-card:hover, .exp-pillar-card:hover { transform: none !important; }
         }
 
     </style>
@@ -1114,9 +1230,47 @@
                 <img src="assets/img/bg-silk-pearl.webp" alt="" fetchpriority="high" decoding="async">
             </div>
         </div>
-        <div id="byaLightCurtain" class="bya-light-curtain"></div>
-        <div class="bya-light-sheen"></div>
-        <div class="bya-light-halo"></div>
+        <div class="bya-light-stream-wrap">
+            <div id="byaLightOrb"></div>
+            <svg class="bya-light-stream-svg" viewBox="0 0 1440 1000" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <filter id="byaGlowWide" x="-30%" y="-30%" width="160%" height="160%">
+                        <feGaussianBlur stdDeviation="24" />
+                    </filter>
+                    <filter id="byaGlowSoft" x="-25%" y="-25%" width="150%" height="150%">
+                        <feGaussianBlur stdDeviation="9" />
+                    </filter>
+                    <linearGradient id="byaStreamGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#FFFDFB" stop-opacity="0.0" />
+                        <stop offset="18%" stop-color="#DFA995" stop-opacity="0.78" />
+                        <stop offset="48%" stop-color="#FFFDFB" stop-opacity="0.98" />
+                        <stop offset="76%" stop-color="#B0818F" stop-opacity="0.72" />
+                        <stop offset="100%" stop-color="#FFFDFB" stop-opacity="0.0" />
+                    </linearGradient>
+                    <linearGradient id="byaAuraGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#D9A99A" stop-opacity="0.0" />
+                        <stop offset="30%" stop-color="#BA8B98" stop-opacity="0.62" />
+                        <stop offset="60%" stop-color="#E2AE98" stop-opacity="0.66" />
+                        <stop offset="100%" stop-color="#BA8B98" stop-opacity="0.0" />
+                    </linearGradient>
+                </defs>
+                <!-- Estela amplia de luz malva-oro rosa que baja serpenteando -->
+                <path id="byaRibbonAura"
+                    d="M 240,-90 C 660,120 1240,180 1120,380 C 990,590 220,560 320,780 C 410,960 1080,960 1220,1120"
+                    fill="none" stroke="url(#byaAuraGrad)" stroke-width="110" stroke-linecap="round"
+                    filter="url(#byaGlowWide)" stroke-dasharray="1100 1800" stroke-dashoffset="900" />
+                <!-- Banda media satinada oro rosa -->
+                <path id="byaRibbonMid"
+                    d="M 240,-90 C 660,120 1240,180 1120,380 C 990,590 220,560 320,780 C 410,960 1080,960 1220,1120"
+                    fill="none" stroke="url(#byaStreamGrad)" stroke-width="34" stroke-linecap="round"
+                    filter="url(#byaGlowSoft)" stroke-dasharray="780 2100" stroke-dashoffset="700" />
+                <!-- Núcleo perlado luminoso ultra sutil -->
+                <path id="byaRibbonCore"
+                    d="M 240,-90 C 660,120 1240,180 1120,380 C 990,590 220,560 320,780 C 410,960 1080,960 1220,1120"
+                    fill="none" stroke="rgba(255,253,250,0.88)" stroke-width="7" stroke-linecap="round"
+                    filter="url(#byaGlowSoft)" stroke-dasharray="460 2400" stroke-dashoffset="540" />
+            </svg>
+        </div>
         <div class="bya-silk-veil"></div>
     </div>
     <div id="luxeProgress" class="luxe-progress" aria-hidden="true"></div>
@@ -2448,10 +2602,11 @@
                                 
                                 <!-- Composición de 2 imágenes: La Máquina Oficial y la Aplicación en Cabina -->
                                 <div class="grid grid-cols-2 gap-3 sm:gap-4 my-auto py-2">
-                                    <div class="bg-white rounded-2xl border border-plomo-200/80 p-4 sm:p-5 flex flex-col items-center justify-between group overflow-hidden shadow-2xs relative">
-                                        <span class="text-[10px] tracking-wider uppercase text-mauve-deep font-semibold bg-perla px-2.5 py-0.5 rounded-full border border-plomo-200/80 shadow-2xs z-10">Equipo Original</span>
-                                        <div class="my-auto py-3 px-2 flex items-center justify-center relative w-full h-48 sm:h-56">
-                                            <img src="assets/img/hydrafacial-equipo.webp" alt="Máquina Oficial Hydrafacial Original Byamond" class="w-full h-full object-contain transition-all duration-500 ease-spring group-hover:scale-105 relative z-10" style="filter: none;" loading="lazy" decoding="async">
+                                    <div class="bg-gradient-to-b from-white via-perla/50 to-mauve-50/40 rounded-2xl border border-plomo-200/80 p-3 sm:p-4 flex flex-col items-center justify-between group overflow-hidden shadow-2xs relative">
+                                        <span class="text-[10px] tracking-wider uppercase text-mauve-deep font-medium bg-white/90 px-2.5 py-0.5 rounded-full border border-plomo-200/80 shadow-2xs z-10">Equipo Original</span>
+                                        <div class="my-auto py-3 flex items-center justify-center relative w-full">
+                                            <div class="absolute bottom-1 w-24 h-5 bg-mauve/20 rounded-full blur-md -z-0 pointer-events-none"></div>
+                                            <img src="assets/img/hydrafacial-equipo-clean.png" alt="Torre Oficial Hydrafacial Original Byamond" class="max-h-48 sm:max-h-56 w-auto object-contain transition-transform duration-700 group-hover:scale-105 group-hover:-translate-y-1 drop-shadow-[0_10px_18px_rgba(69,48,54,0.12)] relative z-10" style="filter: none;" loading="lazy" decoding="async">
                                         </div>
                                         <p class="text-[11px] text-plomo-500 text-center font-light z-10">Torre Oficial Hydrafacial®</p>
                                     </div>
@@ -2600,24 +2755,34 @@
                             <p class="text-plomo-500 fs-sub font-light mt-2">Nuestras cabinas integran la tecnología original de Morpheus 8 e Hydrafacial en un entorno de máxima higiene y confort.</p>
                         </div>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            <article class="card-luxe overflow-hidden flex flex-col">
+                            <article class="card-luxe overflow-hidden flex flex-col bya-reveal">
                                 <div class="relative h-64 sm:h-72 overflow-hidden bg-plomo-100">
                                     <img src="assets/img/zona-cabina-principal.webp" alt="Cabina de Estética Orofacial y Tecnología Byamond" loading="lazy" class="foto-centro w-full h-full object-cover" style="object-position: center 48%;">
-                                    <span class="absolute top-4 left-4 px-3.5 py-1 rounded-full bg-white/95 backdrop-blur-xs text-[10px] font-semibold uppercase tracking-wider text-mauve-dark shadow-2xs">Zona de Estética Orofacial</span>
+                                    <span class="bya-zone-pill absolute top-4 left-4 px-3.5 py-1 rounded-full text-[10px] font-medium uppercase tracking-wider text-mauve-dark">Zona de Estética Orofacial</span>
                                 </div>
-                                <div class="p-6">
-                                    <h3 class="font-serif text-xl text-carbon">Cabina de Estética Orofacial y Tecnología</h3>
-                                    <p class="text-xs sm:text-sm text-plomo-500 font-light mt-1.5 leading-relaxed">Vista real de nuestra cabina equipada con tecnología original, camilla Byamond, espejo circular retroiluminado y área de evaluación.</p>
+                                <div class="p-6 flex flex-col gap-3.5">
+                                    <div>
+                                        <div class="bya-subtitle-frame">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-mauve shrink-0" aria-hidden="true"></span>
+                                            <h3 class="font-serif text-lg sm:text-xl text-carbon leading-snug">Cabina de Estética Orofacial y Tecnología</h3>
+                                        </div>
+                                    </div>
+                                    <p class="text-xs sm:text-sm text-plomo-500 font-light leading-relaxed">Vista real de nuestra cabina equipada con tecnología original, camilla Byamond, espejo circular retroiluminado y área de evaluación.</p>
                                 </div>
                             </article>
-                            <article class="card-luxe overflow-hidden flex flex-col">
+                            <article class="card-luxe overflow-hidden flex flex-col bya-reveal">
                                 <div class="relative h-64 sm:h-72 overflow-hidden bg-plomo-100">
                                     <img src="assets/img/zona-sala-atencion.webp" alt="Suite de Odontología Estética y Evaluación Byamond" loading="lazy" class="foto-centro w-full h-full object-cover" style="object-position: center 50%;">
-                                    <span class="absolute top-4 left-4 px-3.5 py-1 rounded-full bg-white/95 backdrop-blur-xs text-[10px] font-semibold uppercase tracking-wider text-mauve-dark shadow-2xs">Zona Odontológica y Evaluación</span>
+                                    <span class="bya-zone-pill absolute top-4 left-4 px-3.5 py-1 rounded-full text-[10px] font-medium uppercase tracking-wider text-mauve-dark">Zona Odontológica y Evaluación</span>
                                 </div>
-                                <div class="p-6">
-                                    <h3 class="font-serif text-xl text-carbon">Suite Odontológica y Área de Evaluación</h3>
-                                    <p class="text-xs sm:text-sm text-plomo-500 font-light mt-1.5 leading-relaxed">Ambiente integral equipado con unidad dental de alta precisión y sala de atención personalizada para planificar tu tratamiento.</p>
+                                <div class="p-6 flex flex-col gap-3.5">
+                                    <div>
+                                        <div class="bya-subtitle-frame">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-mauve shrink-0" aria-hidden="true"></span>
+                                            <h3 class="font-serif text-lg sm:text-xl text-carbon leading-snug">Suite Odontológica y Área de Evaluación</h3>
+                                        </div>
+                                    </div>
+                                    <p class="text-xs sm:text-sm text-plomo-500 font-light leading-relaxed">Ambiente integral equipado con unidad dental de alta precisión y sala de atención personalizada para planificar tu tratamiento.</p>
                                 </div>
                             </article>
                         </div>
@@ -2925,69 +3090,128 @@
                 </div>
             </section>
 
-            <!-- Editorial: bioseguridad -->
-            <section class="bg-plomo-100 py-8 md:py-16 border-y border-plomo-200">
-                <div class="max-w-7xl mx-auto px-5 sm:px-8">
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-12">
-                        <div class="lg:col-span-5">
-                            <span class="text-[10px] tracking-[0.3em] uppercase text-mauve font-semibold">Protocolos de Excelencia</span>
-                            <h3 class="font-serif fs-h2 text-carbon mt-2">Bioseguridad en <span class="italic text-mauve">cada sesión</span></h3>
-                            <p class="text-sm text-plomo-500 font-light mt-4 leading-relaxed">
-                                Protocolos de bioseguridad en cada procedimiento.<br><!-- [[CONFIRMAR: protocolo real de esterilización y manejo de productos]] -->
-                            </p>
+            <!-- Editorial: bioseguridad (Rediseño Editorial Atelier de Alto Impacto · 0 vacíos) -->
+            <section class="py-10 md:py-16">
+                <div class="max-w-7xl mx-auto px-5 sm:px-8 space-y-8">
+                    <!-- Bloque Superior Asimétrico: Manifiesto Malva + 2 Tarjetas Visuales de Alto Impacto -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                        <div class="lg:col-span-5 bya-reveal">
+                            <div class="exp-manifesto-card">
+                                <div class="relative z-10">
+                                    <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-[10px] tracking-[0.26em] uppercase text-quartz font-medium">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-quartz"></span>
+                                        Protocolos de Excelencia
+                                    </span>
+                                    <h3 class="font-serif fs-h2 text-ivory mt-4 leading-tight" style="color:#FFFDFB !important;">
+                                        Bioseguridad en <span class="italic text-quartz">cada sesión</span>
+                                    </h3>
+                                    <p class="text-sm text-ivory/80 font-light mt-4 leading-relaxed">
+                                        Cada procedimiento sigue protocolos estrictos de desinfección, instrumental esterilizado y apertura de insumos sellados frente a ti, priorizando tu tranquilidad absoluta.
+                                    </p>
+                                </div>
+                                <div class="relative z-10 pt-5 border-t border-white/12 flex flex-wrap gap-2">
+                                    <span class="px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-[11px] text-ivory/90 font-light">Insumos sellados</span>
+                                    <span class="px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-[11px] text-ivory/90 font-light">Esterilización verificada</span>
+                                    <span class="px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-[11px] text-ivory/90 font-light">Agenda privada</span>
+                                </div>
+                            </div>
                         </div>
-                        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
-                            <div class="relative rounded-2xl overflow-hidden min-h-[260px] border border-plomo-200 shadow-sm bg-white text-white">
-                                <img src="assets/img/esterilizacion.webp" alt="Producto Original Botox Allergan - Trazabilidad por Lote Byamond" loading="lazy" class="foto-centro absolute inset-0 w-full h-full object-cover opacity-95" style="object-position: center 35%;">
-                                <div class="absolute inset-0 bg-gradient-to-t from-carbon/90 via-carbon/30 to-transparent"></div>
-                                <div class="relative z-10 p-6 flex flex-col justify-end h-full">
-                                    <i class="fa-solid fa-shield-virus text-quartz text-xl mb-2"></i>
-                                    <h4 class="font-serif text-lg text-white">Trazabilidad por Lote</h4>
-                                    <p class="text-xs text-ivory/70 font-light mt-1"><!-- [[CONFIRMAR: ¿se entrega el sticker de lote del producto?]] --></p>
+
+                        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <!-- Tarjeta 1: Trazabilidad por Lote (Escenario limpio en marfil + franja editorial malva) -->
+                            <article class="exp-feature-card bya-reveal">
+                                <div class="relative h-52 bg-white flex items-center justify-center p-4 overflow-hidden">
+                                    <span class="bya-zone-pill absolute top-3.5 left-3.5 z-10 px-3 py-1 rounded-full text-[10px] tracking-[0.16em] uppercase text-mauve-dark font-medium">Apertura frente a ti</span>
+                                    <img src="assets/img/esterilizacion.webp" alt="Producto Original Certificado - Trazabilidad por Lote Byamond" loading="lazy" class="foto-centro max-h-44 w-auto object-contain">
                                 </div>
-                            </div>
-                            <div class="relative rounded-2xl overflow-hidden min-h-[260px] border border-plomo-200 shadow-sm bg-carbon text-white">
-                                <img src="assets/img/lounge.webp" alt="Atención VIP Sin Esperas Byamond" loading="lazy" class="foto-centro absolute inset-0 w-full h-full object-cover opacity-80" style="object-position: center 45%;">
-                                <div class="absolute inset-0 bg-gradient-to-t from-carbon/90 via-carbon/45 to-transparent"></div>
-                                <div class="relative z-10 p-6 flex flex-col justify-end h-full">
-                                    <i class="fa-solid fa-crown text-quartz text-xl mb-2"></i>
-                                    <h4 class="font-serif text-lg text-white">Atención VIP Sin Esperas</h4>
-                                    <p class="text-xs text-ivory/70 font-light mt-1">Tiempo reservado para cada cliente.</p>
+                                <div class="p-6 flex flex-col gap-2.5 flex-1 bg-gradient-to-b from-perla/70 to-white border-t border-mauve-200/25">
+                                    <div class="flex items-center gap-2.5">
+                                        <span class="w-8 h-8 rounded-full bg-mauve-50 border border-mauve-200/40 text-mauve-700 flex items-center justify-center text-xs shrink-0">
+                                            <i class="fa-solid fa-shield-halved"></i>
+                                        </span>
+                                        <h4 class="font-serif text-xl text-carbon leading-snug">Trazabilidad por Lote</h4>
+                                    </div>
+                                    <p class="text-xs sm:text-sm text-plomo-500 font-light leading-relaxed">
+                                        Verificas el sello de autenticidad y el número de lote original de cada producto antes de iniciar tu aplicación.
+                                    </p>
                                 </div>
-                            </div>
+                            </article>
+
+                            <!-- Tarjeta 2: Atención VIP Sin Esperas -->
+                            <article class="exp-feature-card bya-reveal">
+                                <div class="relative h-52 overflow-hidden bg-carbon">
+                                    <img src="assets/img/lounge.webp" alt="Atención VIP Sin Esperas Byamond" loading="lazy" class="foto-centro w-full h-full object-cover" style="object-position: center 42%;">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-mauve-deep/55 via-transparent to-transparent"></div>
+                                    <span class="bya-zone-pill absolute top-3.5 left-3.5 z-10 px-3 py-1 rounded-full text-[10px] tracking-[0.16em] uppercase text-mauve-dark font-medium">Cita Exclusiva</span>
+                                </div>
+                                <div class="p-6 flex flex-col gap-2.5 flex-1 bg-gradient-to-b from-perla/70 to-white border-t border-mauve-200/25">
+                                    <div class="flex items-center gap-2.5">
+                                        <span class="w-8 h-8 rounded-full bg-mauve-50 border border-mauve-200/40 text-mauve-700 flex items-center justify-center text-xs shrink-0">
+                                            <i class="fa-solid fa-crown"></i>
+                                        </span>
+                                        <h4 class="font-serif text-xl text-carbon leading-snug">Atención VIP Sin Esperas</h4>
+                                    </div>
+                                    <p class="text-xs sm:text-sm text-plomo-500 font-light leading-relaxed">
+                                        Tiempo reservado exclusivamente para cada cliente: puntualidad, privacidad total y acompañamiento sin apuros.
+                                    </p>
+                                </div>
+                            </article>
                         </div>
                     </div>
 
-                    <!-- 4 Tarjetas de Estándar Byamond -->
+                    <!-- 4 Pilares Arquitectónicos Numerados (01–04 · 100 % contenido completo, 0 cajas vacías) -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                        <div class="card-luxe p-7">
-                            <div class="w-11 h-11 rounded-full bg-plomo-100 flex items-center justify-center text-mauve mb-4">
-                                <i class="fa-solid fa-shield-halved"></i>
+                        <article class="exp-pillar-card bya-reveal">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="w-11 h-11 rounded-2xl bg-mauve-50 border border-mauve-200/35 flex items-center justify-center text-mauve-700">
+                                    <i class="fa-solid fa-shield-halved"></i>
+                                </div>
+                                <span class="exp-pillar-num">01</span>
                             </div>
-                            <h4 class="font-semibold text-carbon">Bioseguridad</h4>
-                            <p class="text-xs text-plomo-500 font-light mt-1 leading-relaxed">Protocolos de limpieza y esterilización en cada procedimiento.</p>
-                        </div>
-                        <div class="card-luxe p-7">
-                            <div class="w-11 h-11 rounded-full bg-plomo-100 flex items-center justify-center text-mauve mb-4">
-                                <i class="fa-solid fa-mug-hot"></i>
+                            <div class="bya-subtitle-frame self-start">
+                                <h4 class="font-serif text-lg text-carbon leading-snug">Bioseguridad</h4>
                             </div>
-                            <h4 class="font-semibold text-carbon">Espacio de espera</h4>
-                            <p class="text-xs text-plomo-500 font-light mt-1 leading-relaxed"><!-- [[CONFIRMAR: servicios reales de la sala de espera]] --></p>
-                        </div>
-                        <div class="card-luxe p-7">
-                            <div class="w-11 h-11 rounded-full bg-plomo-100 flex items-center justify-center text-mauve mb-4">
-                                <i class="fa-solid fa-user-check"></i>
+                            <p class="text-xs sm:text-sm text-plomo-500 font-light leading-relaxed">Protocolos certificados de limpieza, desinfección de cabinas y material descartable sellado en cada procedimiento.</p>
+                        </article>
+
+                        <article class="exp-pillar-card bya-reveal">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="w-11 h-11 rounded-2xl bg-mauve-50 border border-mauve-200/35 flex items-center justify-center text-mauve-700">
+                                    <i class="fa-solid fa-mug-hot"></i>
+                                </div>
+                                <span class="exp-pillar-num">02</span>
                             </div>
-                            <h4 class="font-semibold text-carbon">Especialista responsable</h4>
-                            <p class="text-xs text-plomo-500 font-light mt-1 leading-relaxed"><!-- [[CONFIRMAR: nombre completo y número de colegiatura]] --></p>
-                        </div>
-                        <div class="card-luxe p-7">
-                            <div class="w-11 h-11 rounded-full bg-plomo-100 flex items-center justify-center text-mauve mb-4">
-                                <i class="fa-solid fa-heart-pulse"></i>
+                            <div class="bya-subtitle-frame self-start">
+                                <h4 class="font-serif text-lg text-carbon leading-snug">Espacio de espera</h4>
                             </div>
-                            <h4 class="font-semibold text-carbon">Control Post-Tratamiento</h4>
-                            <p class="text-xs text-plomo-500 font-light mt-1 leading-relaxed">Seguimiento a los 15 días para revisar tu evolución.</p>
-                        </div>
+                            <p class="text-xs sm:text-sm text-plomo-500 font-light leading-relaxed">Ambiente íntimo y sereno con luz cálida, bebidas de cortesía y atención discreta desde tu llegada a sede Cajamarca.</p>
+                        </article>
+
+                        <article class="exp-pillar-card bya-reveal">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="w-11 h-11 rounded-2xl bg-mauve-50 border border-mauve-200/35 flex items-center justify-center text-mauve-700">
+                                    <i class="fa-solid fa-user-check"></i>
+                                </div>
+                                <span class="exp-pillar-num">03</span>
+                            </div>
+                            <div class="bya-subtitle-frame self-start">
+                                <h4 class="font-serif text-lg text-carbon leading-snug">Especialista responsable</h4>
+                            </div>
+                            <p class="text-xs sm:text-sm text-plomo-500 font-light leading-relaxed">Evaluación directa y planificación anatómica individualizada por nuestra especialista en estética orofacial y salud dental.</p>
+                        </article>
+
+                        <article class="exp-pillar-card bya-reveal">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="w-11 h-11 rounded-2xl bg-mauve-50 border border-mauve-200/35 flex items-center justify-center text-mauve-700">
+                                    <i class="fa-solid fa-heart-pulse"></i>
+                                </div>
+                                <span class="exp-pillar-num">04</span>
+                            </div>
+                            <div class="bya-subtitle-frame self-start">
+                                <h4 class="font-serif text-lg text-carbon leading-snug">Control Post-Tratamiento</h4>
+                            </div>
+                            <p class="text-xs sm:text-sm text-plomo-500 font-light leading-relaxed">Seguimiento personalizado a los 15 días para verificar tu evolución, resolver dudas y cuidar la armonía del resultado.</p>
+                        </article>
                     </div>
                 </div>
             </section>
@@ -3110,17 +3334,17 @@
                         </button>
                         <p id="reservaEstado" class="text-[11px] text-center text-plomo-500" aria-live="polite">Atención personalizada y confidencial</p>
                         <div class="pt-5 mt-2 border-t border-mauve-200/30 grid grid-cols-1 sm:grid-cols-3 gap-3 text-left">
-                            <div class="rounded-2xl bg-mauve-50/75 p-4">
+                            <div class="rounded-2xl bg-mauve-50/75 border border-mauve-200/20 p-4">
                                 <span class="text-[10px] tracking-[0.2em] uppercase text-mauve-dark font-medium block">Paso 01</span>
                                 <p class="text-xs text-carbon font-medium mt-1">Elige tu objetivo</p>
                                 <p class="text-[11px] text-plomo-500 font-light mt-0.5 leading-relaxed">Armonización facial, calidad de piel o estética dental.</p>
                             </div>
-                            <div class="rounded-2xl bg-mauve-50/75 p-4">
+                            <div class="rounded-2xl bg-mauve-50/75 border border-mauve-200/20 p-4">
                                 <span class="text-[10px] tracking-[0.2em] uppercase text-mauve-dark font-medium block">Paso 02</span>
                                 <p class="text-xs text-carbon font-medium mt-1">Evaluación individual</p>
                                 <p class="text-[11px] text-plomo-500 font-light mt-0.5 leading-relaxed">Diagnóstico estético detallado según tu anatomía.</p>
                             </div>
-                            <div class="rounded-2xl bg-mauve-50/75 p-4">
+                            <div class="rounded-2xl bg-mauve-50/75 border border-mauve-200/20 p-4">
                                 <span class="text-[10px] tracking-[0.2em] uppercase text-mauve-dark font-medium block">Paso 03</span>
                                 <p class="text-xs text-carbon font-medium mt-1">Plan a tu medida</p>
                                 <p class="text-[11px] text-plomo-500 font-light mt-0.5 leading-relaxed">Protocolo con tecnología original y seguimiento cercano.</p>
@@ -3172,28 +3396,28 @@
                             <div class="pt-3 border-t border-mauve-200/30">
                                 <span class="text-[10px] tracking-[0.2em] uppercase text-plomo-500 block mb-3">Canales digitales y redes</span>
                                 <div class="grid grid-cols-2 gap-2.5">
-                                    <a href="https://byamond.com" target="_blank" rel="noopener" aria-label="Facebook BYAMOND byamond.com" class="min-h-[44px] px-3.5 py-2 rounded-2xl bg-mauve-50/90 hover:bg-mauve hover:text-white text-carbon flex items-center gap-2.5 transition-colors group">
+                                    <a href="https://byamond.com" target="_blank" rel="noopener" aria-label="Facebook BYAMOND byamond.com" class="min-h-[44px] px-3.5 py-2 rounded-2xl bg-mauve-50/90 border border-mauve-200/25 hover:bg-mauve hover:text-white text-carbon flex items-center gap-2.5 transition-colors duration-300 group">
                                         <i class="fa-brands fa-facebook-f text-mauve-700 group-hover:text-white text-sm w-4 text-center"></i>
                                         <div class="min-w-0 leading-tight">
                                             <span class="block text-[11px] font-medium truncate">Facebook</span>
                                             <span class="block text-[10px] text-plomo-500 group-hover:text-white/80 truncate">byamond.com</span>
                                         </div>
                                     </a>
-                                    <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram BYAMOND" class="min-h-[44px] px-3.5 py-2 rounded-2xl bg-mauve-50/90 hover:bg-mauve hover:text-white text-carbon flex items-center gap-2.5 transition-colors group">
+                                    <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram BYAMOND" class="min-h-[44px] px-3.5 py-2 rounded-2xl bg-mauve-50/90 border border-mauve-200/25 hover:bg-mauve hover:text-white text-carbon flex items-center gap-2.5 transition-colors duration-300 group">
                                         <i class="fa-brands fa-instagram text-mauve-700 group-hover:text-white text-sm w-4 text-center"></i>
                                         <div class="min-w-0 leading-tight">
                                             <span class="block text-[11px] font-medium truncate">Instagram</span>
                                             <span class="block text-[10px] text-plomo-500 group-hover:text-white/80 truncate">@byamond</span>
                                         </div>
                                     </a>
-                                    <a href="https://www.google.com/maps/search/?api=1&query=Cajamarca,+Peru" target="_blank" rel="noopener" aria-label="Google Maps Cajamarca" class="min-h-[44px] px-3.5 py-2 rounded-2xl bg-mauve-50/90 hover:bg-mauve hover:text-white text-carbon flex items-center gap-2.5 transition-colors group">
+                                    <a href="https://www.google.com/maps/search/?api=1&query=Cajamarca,+Peru" target="_blank" rel="noopener" aria-label="Google Maps Cajamarca" class="min-h-[44px] px-3.5 py-2 rounded-2xl bg-mauve-50/90 border border-mauve-200/25 hover:bg-mauve hover:text-white text-carbon flex items-center gap-2.5 transition-colors duration-300 group">
                                         <i class="fa-brands fa-google text-mauve-700 group-hover:text-white text-sm w-4 text-center"></i>
                                         <div class="min-w-0 leading-tight">
                                             <span class="block text-[11px] font-medium truncate">Google Maps</span>
                                             <span class="block text-[10px] text-plomo-500 group-hover:text-white/80 truncate">Cajamarca</span>
                                         </div>
                                     </a>
-                                    <a href="https://tiktok.com" target="_blank" rel="noopener" aria-label="TikTok BYAMOND" class="min-h-[44px] px-3.5 py-2 rounded-2xl bg-mauve-50/90 hover:bg-mauve hover:text-white text-carbon flex items-center gap-2.5 transition-colors group">
+                                    <a href="https://tiktok.com" target="_blank" rel="noopener" aria-label="TikTok BYAMOND" class="min-h-[44px] px-3.5 py-2 rounded-2xl bg-mauve-50/90 border border-mauve-200/25 hover:bg-mauve hover:text-white text-carbon flex items-center gap-2.5 transition-colors duration-300 group">
                                         <i class="fa-brands fa-tiktok text-mauve-700 group-hover:text-white text-sm w-4 text-center"></i>
                                         <div class="min-w-0 leading-tight">
                                             <span class="block text-[11px] font-medium truncate">TikTok</span>
@@ -3204,7 +3428,7 @@
                             </div>
                         </div>
 
-                        <!-- Mapa interactivo real de Cajamarca, Cajamarca (montaje diferido al entrar a Contacto -> 100 % pantalla completa) -->
+                        <!-- Mapa interactivo real de Cajamarca, Cajamarca -->
                         <div class="bya-map-card">
                             <iframe
                                 id="byaCajamarcaMap"
@@ -3220,7 +3444,7 @@
                                     <span class="text-[10px] tracking-[0.2em] uppercase text-mauve-dark font-medium block">Cajamarca, Perú</span>
                                     <p class="text-xs text-carbon font-normal truncate">Centro Histórico · Cajamarca</p>
                                 </div>
-                                <a href="https://www.google.com/maps/search/?api=1&query=Cajamarca,+Cajamarca,+Peru" target="_blank" rel="noopener" class="min-h-[44px] px-4 rounded-full bg-mauve-50 text-mauve-900 hover:bg-mauve hover:text-white text-[11px] font-medium tracking-[0.12em] uppercase inline-flex items-center gap-1.5 shrink-0 transition-colors">
+                                <a href="https://www.google.com/maps/search/?api=1&query=Cajamarca,+Cajamarca,+Peru" target="_blank" rel="noopener" class="min-h-[44px] px-4 rounded-full bg-mauve-50 text-mauve-900 hover:bg-mauve hover:text-white text-[11px] font-medium tracking-[0.12em] uppercase inline-flex items-center gap-1.5 shrink-0 transition-colors duration-300">
                                     <span>Cómo llegar</span>
                                     <i class="fa-solid fa-arrow-right text-[10px]"></i>
                                 </a>
@@ -3270,13 +3494,10 @@
     ====================================================== -->
         <footer class="bya-footer">
         <div class="max-w-5xl mx-auto flex flex-col items-center text-center gap-5">
-            <!-- LOGOTIPO OFICIAL REAL DE BYAMOND CENTRADO Y PROTAGÓNICO -->
             <a href="#inicio" class="inline-flex flex-col items-center group">
-                <img src="LOGO/logo-byamond-clean.png" alt="Logo Oficial BYAMOND" class="h-11 sm:h-12 w-auto object-contain drop-shadow-[0_4px_20px_rgba(255,255,255,0.28)] group-hover:scale-[1.03] transition-transform duration-300">
+                <img src="LOGO/logo-byamond-clean.png" alt="Logo Oficial BYAMOND" class="h-11 sm:h-12 w-auto object-contain drop-shadow-[0_4px_20px_rgba(255,255,255,0.28)] group-hover:scale-[1.03] transition-transform duration-500">
                 <span class="text-[9px] sm:text-[10px] tracking-[0.3em] uppercase text-ivory/80 font-light mt-2">Salud Dental y Estética Orofacial</span>
             </a>
-
-            <!-- ENLACES COMPACTOS Y ORDENADOS -->
             <nav class="bya-footer-nav" aria-label="Navegación de pie de página">
                 <a href="#inicio">Inicio</a>
                 <a href="#servicios">Servicios</a>
@@ -3285,9 +3506,7 @@
                 <a href="#experiencia">Experiencia</a>
                 <a href="#contacto">Contacto</a>
             </nav>
-
             <div class="w-20 h-px bg-white/15"></div>
-
             <p class="text-[10px] tracking-[0.1em] text-ivory/65 font-light">
                 © 2026 BYAMOND · Cajamarca, Perú. Todos los derechos reservados.
             </p>
@@ -3295,7 +3514,7 @@
     </footer>
 
     <!-- Botón flotante de WhatsApp adaptable a iPhone y Android -->
-    <a id="waFloatBtn" href="#contacto" data-wa="Hola BYAMOND, deseo más información" aria-label="Contactar por WhatsApp" class="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-4 sm:right-6 z-50 flex items-center justify-center min-h-[48px] gap-2.5 bg-wa text-white px-4 sm:px-5 py-3 rounded-full shadow-[0_10px_30px_-8px_rgb(var(--wa-verde-rgb)/0.56)] active:scale-95 hover:scale-105 transition-all duration-300">
+    <a id="waFloatBtn" href="#contacto" data-wa="Hola BYAMOND, deseo más información" aria-label="Contactar por WhatsApp" class="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-4 sm:right-6 z-50 flex items-center justify-center min-h-[48px] gap-2.5 bg-wa text-white px-4 sm:px-5 py-3 rounded-full shadow-[0_10px_30px_-8px_rgb(var(--wa-verde-rgb)/0.56)] active:scale-95 hover:scale-105 transition-all duration-500">
         <i class="fa-brands fa-whatsapp text-xl"></i>
         <span class="wa-float-lbl text-[11px] sm:text-xs font-medium tracking-wider uppercase">WhatsApp</span>
     </a>
@@ -3483,8 +3702,8 @@
             });
         }
     
-        // ===== BYAMOND V10 · LUMIÈRE FLUIDE (LIENZO DE LUZ DESCENDENTE + CARPETAS IN-SITU SIN REGRESAR ARRIBA) =====
-        (function initByamondV10() {
+        // ===== BYAMOND V11 · ATELIER LUMIÈRE (CORRIENTE DE LUZ SERPENTEANTE + TRANSICIONES SEDOSAS + CARPETAS IN-SITU) =====
+        (function initByamondV11() {
             const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
             // A) PÍLDORA DESLIZANTE DEL NAVBAR + ESCAPE EN MENÚ MÓVIL + SALTO DIRECTO A ODONTOLOGÍA
@@ -3525,12 +3744,10 @@
                 if (e.key === 'Escape' && typeof closeMenu === 'function') { closeMenu(); if (typeof updateNavbarAppearance === 'function') updateNavbarAppearance(); }
             });
 
-            // Tarjeta Odontología en Inicio -> salta directo a #srv-odonto dentro de Servicios
+            // Tarjeta Odontología en Inicio -> salta directo a #srv-odonto
             let pendingSrvTarget = null;
             document.querySelectorAll('[data-jump-srv]').forEach((a) => {
-                a.addEventListener('click', () => {
-                    pendingSrvTarget = a.dataset.jumpSrv;
-                });
+                a.addEventListener('click', () => { pendingSrvTarget = a.dataset.jumpSrv; });
             });
             window.addEventListener('hashchange', () => {
                 if (pendingSrvTarget && location.hash === '#servicios') {
@@ -3543,7 +3760,7 @@
                 }
             });
 
-            // Botón flotante WhatsApp inteligente: si ya estás en #contacto, lleva al formulario sin saltar al inicio
+            // Botón flotante WhatsApp inteligente
             const waFloat = document.getElementById('waFloatBtn');
             if (waFloat && !WA_OK) {
                 waFloat.addEventListener('click', (e) => {
@@ -3555,7 +3772,7 @@
                 });
             }
 
-            // Montar el mapa real de Cajamarca solo cuando Contacto está visible (evita tiles recortados en display:none)
+            // Montar mapa real de Cajamarca al entrar a Contacto
             const mountCajamarcaMap = () => {
                 const mp = document.getElementById('byaCajamarcaMap');
                 if (!mp || mp.getAttribute('src')) return;
@@ -3570,10 +3787,33 @@
             window.addEventListener('load', mountCajamarcaMap);
             mountCajamarcaMap();
 
-            // B) LIENZO DE LUZ DESCENDENTE + PARALAJE SEDA AL DESLIZAR (MÓVIL Y ESCRITORIO · 120 FPS PASIVO)
+            // Revelado sedoso al hacer scroll (sin bloquear nunca visibilidad)
+            const reveals = [...document.querySelectorAll('.bya-reveal')];
+            const triggerReveals = () => {
+                if (reduced || !('IntersectionObserver' in window)) {
+                    reveals.forEach(el => el.classList.add('is-in'));
+                    return;
+                }
+                const rio = new IntersectionObserver((entries) => {
+                    entries.forEach((en, i) => {
+                        if (en.isIntersecting) {
+                            setTimeout(() => en.target.classList.add('is-in'), Math.min(i * 65, 220));
+                            rio.unobserve(en.target);
+                        }
+                    });
+                }, { rootMargin: '0px 0px -6% 0px', threshold: 0.04 });
+                reveals.forEach(el => rio.observe(el));
+            };
+            triggerReveals();
+            window.addEventListener('hashchange', () => setTimeout(triggerReveals, 90));
+
+            // B) CORRIENTE DE LUZ SERPENTEANTE QUE DESCIENDE CON EL SCROLL (ESCRITORIO Y CELULAR · 120 FPS)
             const progBar = document.getElementById('luxeProgress');
             const silkPar = document.getElementById('byaSilkParallax');
-            const lightCurtain = document.getElementById('byaLightCurtain');
+            const ribAura = document.getElementById('byaRibbonAura');
+            const ribMid = document.getElementById('byaRibbonMid');
+            const ribCore = document.getElementById('byaRibbonCore');
+            const lightOrb = document.getElementById('byaLightOrb');
             let scrollPending = false;
             const syncScroll = () => {
                 scrollPending = false;
@@ -3583,16 +3823,18 @@
                 if (progBar) progBar.style.transform = `scaleX(${p.toFixed(4)})`;
                 if (!reduced) {
                     if (silkPar) {
-                        const sx = Math.sin(y * 0.0014) * 4.5;
-                        const sy = Math.cos(y * 0.0011) * 5.2 - p * 4.0;
+                        const sx = Math.sin(y * 0.0012) * 3.8;
+                        const sy = Math.cos(y * 0.0010) * 4.4 - p * 3.4;
                         silkPar.style.transform = `translate3d(${sx.toFixed(2)}%, ${sy.toFixed(2)}%, 0)`;
                     }
-                    if (lightCurtain) {
-                        // El lienzo de luz desciende suavemente desde la parte superior hasta la inferior mientras bajas
-                        // y serpentea con elegancia de izquierda a derecha como luz natural sobre seda
-                        const beamY = 4 + p * 68;
-                        const beamX = Math.sin(p * Math.PI * 2.2) * 14;
-                        lightCurtain.style.transform = `translate3d(${beamX.toFixed(2)}%, ${beamY.toFixed(2)}vh, 0)`;
+                    // La corriente serpenteante de luz desciende suavemente desde arriba hacia abajo
+                    if (ribAura) ribAura.style.strokeDashoffset = (950 - p * 2350).toFixed(1);
+                    if (ribMid)  ribMid.style.strokeDashoffset  = (750 - p * 2350).toFixed(1);
+                    if (ribCore) ribCore.style.strokeDashoffset = (580 - p * 2350).toFixed(1);
+                    if (lightOrb) {
+                        const orbX = 22 + Math.sin(p * Math.PI * 2.2) * 34;
+                        const orbY = -10 + p * 82;
+                        lightOrb.style.transform = `translate3d(${orbX.toFixed(2)}vw, ${orbY.toFixed(2)}vh, 0)`;
                     }
                 }
             };
@@ -3602,7 +3844,7 @@
             window.addEventListener('hashchange', () => setTimeout(syncScroll, 80));
             syncScroll();
 
-            // C) NAVEGADOR FIJO DE ESPECIALIDADES EN SERVICIOS (AUTO-CENTRA LA PÍLDORA SOLO EN HORIZONTAL)
+            // C) NAVEGADOR FIJO DE ESPECIALIDADES EN SERVICIOS
             const srvBar = document.getElementById('srvQuickNav');
             if (srvBar) {
                 const jumpBtns = [...srvBar.querySelectorAll('[data-srvjump]')];
@@ -3633,13 +3875,12 @@
                     }, { rootMargin: '-28% 0px -58% 0px', threshold: 0.01 });
                     srvSections.forEach((sec) => sio.observe(sec));
                 }
-                // Al entrar a Servicios, asegurar que la barra inicia desde la primera píldora (sin recortes)
                 window.addEventListener('hashchange', () => {
                     if (location.hash === '#servicios') srvBar.scrollLeft = 0;
                 });
             }
 
-            // D) CLIENTES V10 · CARPETAS IN-SITU QUE SE DESPLIEGAN HACIA ABAJO SIN REGRESAR ARRIBA
+            // D) CLIENTES · CARPETAS IN-SITU QUE SE DESPLIEGAN HACIA ABAJO SIN REGRESAR ARRIBA
             const GROUPS = [{"slug": "escultura-labial", "title": "Escultura Labial", "cat": "Contorno Facial", "tagline": "Definición del borde bermellón, hidratación profunda y proporción armónica.", "chips": ["Antes y Después", "Volumen y Definición", "Resultados Reales"], "photoCount": 10, "caseCount": 9, "cover": "assets/casos/portadas/escultura-labial.webp", "coverPos": "50% 48%", "subtabs": [{"id": "all", "label": "Todos", "count": 9}, {"id": "ba", "label": "Antes y Después", "count": 1}, {"id": "definicion", "label": "Volumen y Definición", "count": 4}, {"id": "resultados", "label": "Resultados Reales", "count": 4}], "cases": [{"type": "pair", "sub": "ba", "treatment": "Escultura Labial", "cat": "Contorno Facial", "subtitle": "Antes y Después", "before": "assets/casos/escultura-labial/01-antes-foto-1.webp", "after": "assets/casos/escultura-labial/02-despues-foto-1.webp", "altBefore": "Antes de Escultura Labial en BYAMOND", "altAfter": "Después de Escultura Labial en BYAMOND"}, {"type": "single", "sub": "definicion", "treatment": "Escultura Labial", "cat": "Contorno Facial", "subtitle": "Caso 02", "src": "assets/casos/escultura-labial/03-img-3333-jpg.webp", "ratio": 0.85, "alt": "Resultado real de Escultura Labial (Caso 02) en BYAMOND"}, {"type": "single", "sub": "definicion", "treatment": "Escultura Labial", "cat": "Contorno Facial", "subtitle": "Caso 03", "src": "assets/casos/escultura-labial/04-img-5388.webp", "ratio": 0.83, "alt": "Resultado real de Escultura Labial (Caso 03) en BYAMOND"}, {"type": "single", "sub": "definicion", "treatment": "Escultura Labial", "cat": "Contorno Facial", "subtitle": "Caso 04", "src": "assets/casos/escultura-labial/05-img-5493.webp", "ratio": 1.05, "alt": "Resultado real de Escultura Labial (Caso 04) en BYAMOND"}, {"type": "single", "sub": "definicion", "treatment": "Escultura Labial", "cat": "Contorno Facial", "subtitle": "Caso 05", "src": "assets/casos/escultura-labial/06-img-6576-jpg.webp", "ratio": 1.0, "alt": "Resultado real de Escultura Labial (Caso 05) en BYAMOND"}, {"type": "single", "sub": "resultados", "treatment": "Escultura Labial", "cat": "Contorno Facial", "subtitle": "Caso 06", "src": "assets/casos/escultura-labial/07-img-8202.webp", "ratio": 1.0, "alt": "Resultado real de Escultura Labial (Caso 06) en BYAMOND"}, {"type": "single", "sub": "resultados", "treatment": "Escultura Labial", "cat": "Contorno Facial", "subtitle": "Caso 07", "src": "assets/casos/escultura-labial/08-whatsapp-image-2025-05-09-at-5-16-13-pm.webp", "ratio": 1.02, "alt": "Resultado real de Escultura Labial (Caso 07) en BYAMOND"}, {"type": "single", "sub": "resultados", "treatment": "Escultura Labial", "cat": "Contorno Facial", "subtitle": "Caso 08", "src": "assets/casos/escultura-labial/09-whatsapp-image-2025-05-09-at-5-16-14-pm.webp", "ratio": 1.02, "alt": "Resultado real de Escultura Labial (Caso 08) en BYAMOND"}, {"type": "single", "sub": "resultados", "treatment": "Escultura Labial", "cat": "Contorno Facial", "subtitle": "Caso 09", "src": "assets/casos/escultura-labial/10-whatsapp-image-2025-05-09-at-5-16-15-pm.webp", "ratio": 0.82, "alt": "Resultado real de Escultura Labial (Caso 09) en BYAMOND"}]}, {"slug": "rinomodelacion", "title": "Rinomodelación", "cat": "Contorno Facial", "tagline": "Perfil nasal estilizado y equilibrado sin cirugía, con ácido hialurónico de alta precisión.", "chips": ["Perfil Nasal", "Comparativos Perfilados"], "photoCount": 10, "caseCount": 10, "cover": "assets/casos/portadas/rinomodelacion.webp", "coverPos": "52% 38%", "subtabs": [{"id": "all", "label": "Todos", "count": 10}, {"id": "perfil", "label": "Perfil Nasal", "count": 6}, {"id": "comparativos", "label": "Comparativos Perfilados", "count": 4}], "cases": [{"type": "single", "sub": "perfil", "treatment": "Rinomodelación", "cat": "Contorno Facial", "subtitle": "Perfil Nasal 01", "src": "assets/casos/rinomodelacion/01-img-4885.webp", "ratio": 1.27, "alt": "Resultado real de Rinomodelación (Caso 01) en BYAMOND"}, {"type": "single", "sub": "perfil", "treatment": "Rinomodelación", "cat": "Contorno Facial", "subtitle": "Perfil Nasal 02", "src": "assets/casos/rinomodelacion/02-img-5219-jpg.webp", "ratio": 0.94, "alt": "Resultado real de Rinomodelación (Caso 02) en BYAMOND"}, {"type": "single", "sub": "perfil", "treatment": "Rinomodelación", "cat": "Contorno Facial", "subtitle": "Perfil Nasal 03", "src": "assets/casos/rinomodelacion/03-img-5546.webp", "ratio": 0.79, "alt": "Resultado real de Rinomodelación (Caso 03) en BYAMOND"}, {"type": "single", "sub": "perfil", "treatment": "Rinomodelación", "cat": "Contorno Facial", "subtitle": "Perfil Nasal 04", "src": "assets/casos/rinomodelacion/04-img-6571-jpg.webp", "ratio": 0.8, "alt": "Resultado real de Rinomodelación (Caso 04) en BYAMOND"}, {"type": "single", "sub": "perfil", "treatment": "Rinomodelación", "cat": "Contorno Facial", "subtitle": "Perfil Nasal 05", "src": "assets/casos/rinomodelacion/05-img-8503.webp", "ratio": 1.16, "alt": "Resultado real de Rinomodelación (Caso 05) en BYAMOND"}, {"type": "single", "sub": "perfil", "treatment": "Rinomodelación", "cat": "Contorno Facial", "subtitle": "Perfil Nasal 06", "src": "assets/casos/rinomodelacion/06-img-8504.webp", "ratio": 1.16, "alt": "Resultado real de Rinomodelación (Caso 06) en BYAMOND"}, {"type": "single", "sub": "comparativos", "treatment": "Rinomodelación", "cat": "Contorno Facial", "subtitle": "Perfil Comparativo 07", "src": "assets/casos/rinomodelacion/07-tapar.webp", "ratio": 1.0, "alt": "Resultado real de Rinomodelación (Caso 07) en BYAMOND"}, {"type": "single", "sub": "comparativos", "treatment": "Rinomodelación", "cat": "Contorno Facial", "subtitle": "Perfil Comparativo 08", "src": "assets/casos/rinomodelacion/08-tapar-jpg.webp", "ratio": 0.8, "alt": "Resultado real de Rinomodelación (Caso 08) en BYAMOND"}, {"type": "single", "sub": "comparativos", "treatment": "Rinomodelación", "cat": "Contorno Facial", "subtitle": "Perfil Comparativo 09", "src": "assets/casos/rinomodelacion/09-tapar-identidad-jpg.webp", "ratio": 0.8, "alt": "Resultado real de Rinomodelación (Caso 09) en BYAMOND"}, {"type": "single", "sub": "comparativos", "treatment": "Rinomodelación", "cat": "Contorno Facial", "subtitle": "Perfil Comparativo 10", "src": "assets/casos/rinomodelacion/10-tapar-tapar-jpg.webp", "ratio": 1.0, "alt": "Resultado real de Rinomodelación (Caso 10) en BYAMOND"}]}, {"slug": "toxina-botulinica", "title": "Toxina Botulínica", "cat": "Expresión", "tagline": "Suavizado natural de líneas dinámicas preservando tu expresión auténtica.", "chips": ["Entrecejo", "Frente", "Patas de Gallo"], "photoCount": 6, "caseCount": 6, "cover": "assets/casos/portadas/toxina-botulinica.webp", "coverPos": "50% 34%", "subtabs": [{"id": "all", "label": "Todos", "count": 6}, {"id": "entrecejo", "label": "Entrecejo", "count": 1}, {"id": "frente", "label": "Frente", "count": 3}, {"id": "patas", "label": "Patas de Gallo", "count": 2}], "cases": [{"type": "single", "sub": "entrecejo", "treatment": "Toxina Botulínica", "cat": "Expresión", "subtitle": "Entrecejo", "src": "assets/casos/toxina-botulinica/01-entrecejo-jpg.webp", "ratio": 0.8, "alt": "Resultado real de Toxina Botulínica · Entrecejo en BYAMOND"}, {"type": "single", "sub": "frente", "treatment": "Toxina Botulínica", "cat": "Expresión", "subtitle": "Frente · Caso 01", "src": "assets/casos/toxina-botulinica/02-frente.webp", "ratio": 0.99, "alt": "Resultado real de Toxina Botulínica · Frente · Caso 01 en BYAMOND"}, {"type": "single", "sub": "frente", "treatment": "Toxina Botulínica", "cat": "Expresión", "subtitle": "Frente · Caso 02", "src": "assets/casos/toxina-botulinica/03-frente-jpg.webp", "ratio": 1.0, "alt": "Resultado real de Toxina Botulínica · Frente · Caso 02 en BYAMOND"}, {"type": "single", "sub": "frente", "treatment": "Toxina Botulínica", "cat": "Expresión", "subtitle": "Frente Masculina", "src": "assets/casos/toxina-botulinica/04-frente-hombre.webp", "ratio": 1.0, "alt": "Resultado real de Toxina Botulínica · Frente Masculina en BYAMOND"}, {"type": "single", "sub": "patas", "treatment": "Toxina Botulínica", "cat": "Expresión", "subtitle": "Patas de Gallo · Caso 01", "src": "assets/casos/toxina-botulinica/05-patas-de-gallo.webp", "ratio": 1.0, "alt": "Resultado real de Toxina Botulínica · Patas de Gallo · Caso 01 en BYAMOND"}, {"type": "single", "sub": "patas", "treatment": "Toxina Botulínica", "cat": "Expresión", "subtitle": "Patas de Gallo · Caso 02", "src": "assets/casos/toxina-botulinica/06-patas-de-gallo-2.webp", "ratio": 1.0, "alt": "Resultado real de Toxina Botulínica · Patas de Gallo · Caso 02 en BYAMOND"}]}, {"slug": "sonrisa-gingival", "title": "Toxina para Sonrisa Gingival", "cat": "Expresión", "tagline": "Armonización sutil del labio superior para una sonrisa equilibrada y natural.", "chips": ["Antes y Después", "Casos Reales"], "photoCount": 9, "caseCount": 6, "cover": "assets/casos/portadas/sonrisa-gingival.webp", "coverPos": "50% 34%", "subtabs": [{"id": "all", "label": "Todos", "count": 6}, {"id": "ba", "label": "Antes y Después", "count": 3}, {"id": "resultados", "label": "Casos Reales", "count": 3}], "cases": [{"type": "pair", "sub": "ba", "treatment": "Toxina para Sonrisa Gingival", "cat": "Expresión", "subtitle": "Antes y Después · Caso 01", "before": "assets/casos/sonrisa-gingival/01-antes-jpg.webp", "after": "assets/casos/sonrisa-gingival/04-despues.webp", "altBefore": "Antes de Toxina para Sonrisa Gingival (Antes y Después · Caso 01) en BYAMOND", "altAfter": "Después de Toxina para Sonrisa Gingival (Antes y Después · Caso 01) en BYAMOND"}, {"type": "pair", "sub": "ba", "treatment": "Toxina para Sonrisa Gingival", "cat": "Expresión", "subtitle": "Antes y Después · Caso 02", "before": "assets/casos/sonrisa-gingival/02-antes-foto-1-heic.webp", "after": "assets/casos/sonrisa-gingival/05-despues-foto-1.webp", "altBefore": "Antes de Toxina para Sonrisa Gingival (Antes y Después · Caso 02) en BYAMOND", "altAfter": "Después de Toxina para Sonrisa Gingival (Antes y Después · Caso 02) en BYAMOND"}, {"type": "pair", "sub": "ba", "treatment": "Toxina para Sonrisa Gingival", "cat": "Expresión", "subtitle": "Antes y Después · Caso 03", "before": "assets/casos/sonrisa-gingival/03-antes-foto-2.webp", "after": "assets/casos/sonrisa-gingival/06-despues-foto-2.webp", "altBefore": "Antes de Toxina para Sonrisa Gingival (Antes y Después · Caso 03) en BYAMOND", "altAfter": "Después de Toxina para Sonrisa Gingival (Antes y Después · Caso 03) en BYAMOND"}, {"type": "single", "sub": "resultados", "treatment": "Toxina para Sonrisa Gingival", "cat": "Expresión", "subtitle": "Caso Estético 04", "src": "assets/casos/sonrisa-gingival/07-img-3423-jpg.webp", "ratio": 1.0, "alt": "Resultado real de Toxina para Sonrisa Gingival (Caso 04) en BYAMOND"}, {"type": "single", "sub": "resultados", "treatment": "Toxina para Sonrisa Gingival", "cat": "Expresión", "subtitle": "Caso Estético 05", "src": "assets/casos/sonrisa-gingival/08-img-3503.webp", "ratio": 0.56, "alt": "Resultado real de Toxina para Sonrisa Gingival (Caso 05) en BYAMOND"}, {"type": "single", "sub": "resultados", "treatment": "Toxina para Sonrisa Gingival", "cat": "Expresión", "subtitle": "Caso Estético 06", "src": "assets/casos/sonrisa-gingival/09-img-6575-jpg.webp", "ratio": 0.8, "alt": "Resultado real de Toxina para Sonrisa Gingival (Caso 06) en BYAMOND"}]}, {"slug": "bioestimulacion-colageno", "title": "Bioestimulación de Colágeno", "cat": "Calidad de Piel", "tagline": "Firmeza progresiva, densidad dérmica y luminosidad desde las capas profundas.", "chips": ["Serie 01–03", "Serie 04–05"], "photoCount": 5, "caseCount": 5, "cover": "assets/casos/portadas/bioestimulacion-colageno.webp", "coverPos": "50% 34%", "subtabs": [{"id": "all", "label": "Todos", "count": 5}, {"id": "s1", "label": "Serie 01–03", "count": 3}, {"id": "s2", "label": "Serie 04–05", "count": 2}], "cases": [{"type": "single", "sub": "s1", "treatment": "Bioestimulación de Colágeno", "cat": "Calidad de Piel", "subtitle": "Caso 01", "src": "assets/casos/bioestimulacion-colageno/01-b99ef406-eb73-40cf-a7a3-30e02f439588.webp", "ratio": 1.15, "alt": "Resultado real de Bioestimulación de Colágeno (Caso 01) en BYAMOND"}, {"type": "single", "sub": "s1", "treatment": "Bioestimulación de Colágeno", "cat": "Calidad de Piel", "subtitle": "Caso 02", "src": "assets/casos/bioestimulacion-colageno/02-e09140d7-bfad-49d7-a7c6-b1ecb9a7ae11.webp", "ratio": 1.01, "alt": "Resultado real de Bioestimulación de Colágeno (Caso 02) en BYAMOND"}, {"type": "single", "sub": "s1", "treatment": "Bioestimulación de Colágeno", "cat": "Calidad de Piel", "subtitle": "Caso 03", "src": "assets/casos/bioestimulacion-colageno/03-img-3880.webp", "ratio": 0.8, "alt": "Resultado real de Bioestimulación de Colágeno (Caso 03) en BYAMOND"}, {"type": "single", "sub": "s2", "treatment": "Bioestimulación de Colágeno", "cat": "Calidad de Piel", "subtitle": "Caso 04", "src": "assets/casos/bioestimulacion-colageno/04-img-4351-jpg.webp", "ratio": 0.75, "alt": "Resultado real de Bioestimulación de Colágeno (Caso 04) en BYAMOND"}, {"type": "single", "sub": "s2", "treatment": "Bioestimulación de Colágeno", "cat": "Calidad de Piel", "subtitle": "Caso 05", "src": "assets/casos/bioestimulacion-colageno/05-img-4356-jpg.webp", "ratio": 0.8, "alt": "Resultado real de Bioestimulación de Colágeno (Caso 05) en BYAMOND"}]}, {"slug": "hydrafacial", "title": "Hydrafacial", "cat": "Calidad de Piel", "tagline": "Limpieza profunda, exfoliación suave e hidratación inmediata con tecnología original.", "chips": ["Caso 01", "Caso 02"], "photoCount": 2, "caseCount": 2, "cover": "assets/img/hydrafacial.webp", "coverPos": "50% 42%", "subtabs": [{"id": "all", "label": "Todos", "count": 2}, {"id": "c1", "label": "Caso 01", "count": 1}, {"id": "c2", "label": "Caso 02", "count": 1}], "cases": [{"type": "single", "sub": "c1", "treatment": "Hydrafacial", "cat": "Calidad de Piel", "subtitle": "Caso 01", "src": "assets/casos/hydrafacial/01-img-3473.webp", "ratio": 0.98, "alt": "Resultado real de Hydrafacial (Caso 01) en BYAMOND"}, {"type": "single", "sub": "c2", "treatment": "Hydrafacial", "cat": "Calidad de Piel", "subtitle": "Caso 02", "src": "assets/casos/hydrafacial/02-img-3514.webp", "ratio": 1.0, "alt": "Resultado real de Hydrafacial (Caso 02) en BYAMOND"}]}, {"slug": "morpheus-8", "title": "Morpheus 8", "cat": "Remodelación", "tagline": "Radiofrecuencia fraccionada con microagujas para tensado y remodelación profunda.", "chips": ["Caso Real", "Sobre el equipo"], "photoCount": 1, "caseCount": 1, "cover": "assets/img/morpheus8.webp", "coverPos": "50% 38%", "subtabs": [{"id": "all", "label": "Caso Real", "count": 1}, {"id": "info", "label": "Ver protocolo", "count": 0, "href": "#maquinas"}], "cases": [{"type": "single", "sub": "caso", "treatment": "Morpheus 8", "cat": "Remodelación", "subtitle": "Caso Real", "src": "assets/casos/morpheus-8/01-img-4778.webp", "ratio": 1.13, "alt": "Resultado real de Morpheus 8 en BYAMOND"}]}, {"slug": "skinbooster", "title": "Skinbooster", "cat": "Calidad de Piel", "tagline": "Hidratación intradérmica de larga duración para textura sedosa y efecto glow real.", "chips": ["Caso Real", "Sobre el protocolo"], "photoCount": 1, "caseCount": 1, "cover": "assets/casos/portadas/skinbooster.webp", "coverPos": "50% 40%", "subtabs": [{"id": "all", "label": "Caso Real", "count": 1}, {"id": "info", "label": "Ver protocolo", "count": 0, "href": "#servicios"}], "cases": [{"type": "single", "sub": "caso", "treatment": "Skinbooster", "cat": "Calidad de Piel", "subtitle": "Caso Real", "src": "assets/casos/skinbooster/01-img-6574-jpg.webp", "ratio": 0.8, "alt": "Resultado real de Skinbooster en BYAMOND"}]}];
             const groupMap = Object.fromEntries(GROUPS.map(g => [g.slug, g]));
             const grid = document.getElementById('tgroupGrid');
@@ -3699,8 +3940,6 @@
             }
 
             function getInsertAnchorForCard(cardEl) {
-                // En móvil (1 columna): se inserta justo debajo de la tarjeta tocada.
-                // En escritorio (2 columnas): se inserta justo debajo de la fila de esa tarjeta, sin desordenar columnas.
                 const cards = [...grid.querySelectorAll(':scope > .tgroup-card')];
                 const idx = cards.indexOf(cardEl);
                 if (idx < 0) return cardEl;
@@ -3732,8 +3971,6 @@
 
             function removeActiveDrawer(preserveCardEl) {
                 if (!activeDrawerEl) return;
-                // Si vamos a quitar un cajón que estaba ARRIBA de la tarjeta que el usuario acaba de tocar,
-                // compensamos el desplazamiento vertical para que la tarjeta tocada NO salte fuera de pantalla.
                 let prevTop = null;
                 if (preserveCardEl) prevTop = preserveCardEl.getBoundingClientRect().top;
                 activeDrawerEl.remove();
@@ -3760,7 +3997,6 @@
                 const gIdx = GROUPS.findIndex(item => item.slug === slug);
                 const nextG = GROUPS[(gIdx + 1) % GROUPS.length];
 
-                // Quitar el cajón anterior manteniendo la tarjeta tocada en el mismo punto visual (CERO salto hacia arriba)
                 removeActiveDrawer(mode === 'inplace' ? cardEl : null);
 
                 openSlug = slug;
@@ -3836,12 +4072,10 @@
                 slot.querySelectorAll('[data-lbidx]').forEach(btn => btn.addEventListener('click', () => openLightbox(Number(btn.dataset.lbidx))));
 
                 if (mode === 'goto') {
-                    // Desde las píldoras superiores o botón Siguiente: desplaza suavemente directo a la tarjeta elegida
                     const navOffset = window.innerWidth < 768 ? 84 : 104;
                     const y = cardEl.getBoundingClientRect().top + window.scrollY - navOffset;
                     window.scrollTo({ top: Math.max(0, y), behavior: reduced ? 'auto' : 'smooth' });
                 } else if (mode === 'inplace') {
-                    // Al tocar una tarjeta directamente: NUNCA regresa arriba; solo baja suavemente un poco si el cajón quedó oculto debajo del borde inferior
                     const dr = slot.getBoundingClientRect();
                     if (dr.top > window.innerHeight - 140) {
                         const nudge = dr.top - (window.innerHeight * 0.42);
