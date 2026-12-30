@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>BYAMOND · Vista iPhone / Móvil</title>
+    <link rel="icon" type="image/png" href="LOGO/BYAMOND (1).png">
+    <script>
+        // Si se abre directamente desde un iPhone o Android, ir al instante a la experiencia móvil nativa a pantalla completa
+        if (window.innerWidth <= 820 || /iPhone|iPod|Android|Mobile/i.test(navigator.userAgent)) {
+            window.location.replace('./' + (window.location.hash || ''));
+        }
+    </script>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            min-height: 100dvh;
+            background: radial-gradient(circle at 50% 25%, #FFFDFB 0%, #F4ECEE 65%, #EAE0E3 100%);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            color: #262023;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem 1rem;
+            gap: 1.15rem;
+        }
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.25rem;
+            background: rgba(255, 253, 251, 0.92);
+            border: 1px solid rgba(158, 123, 130, 0.18);
+            border-radius: 9999px;
+            padding: 0.55rem 1.1rem 0.55rem 1.35rem;
+            box-shadow: 0 14px 32px -18px rgba(69, 48, 54, 0.18);
+        }
+        .top-bar img { height: 24px; width: auto; display: block; }
+        .top-bar span { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #6E5159; font-weight: 500; }
+        .top-bar a {
+            text-decoration: none;
+            font-size: 11px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            background: #6E5159;
+            color: #FFFDFB;
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            font-weight: 500;
+            transition: opacity 220ms ease;
+        }
+        .top-bar a:hover { opacity: 0.88; }
+        .iphone-shell {
+            width: 398px;
+            height: min(844px, calc(100dvh - 110px));
+            padding: 10px;
+            border-radius: 50px;
+            background: linear-gradient(145deg, #2D2528 0%, #171315 100%);
+            box-shadow: 0 36px 80px -20px rgba(42, 28, 32, 0.42), 0 0 0 1px rgba(255,255,255,0.14) inset;
+            position: relative;
+        }
+        .iphone-notch {
+            position: absolute;
+            top: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 96px;
+            height: 24px;
+            background: #0B090A;
+            border-radius: 9999px;
+            z-index: 10;
+            pointer-events: none;
+        }
+        .iphone-screen {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            border-radius: 40px;
+            background: #FAF6F5;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <img src="LOGO/logo-byamond-dark.png" alt="BYAMOND">
+        <span>Vista previa iPhone</span>
+        <a href="./">Ver en Escritorio</a>
+    </div>
+    <div class="iphone-shell">
+        <div class="iphone-notch" aria-hidden="true"></div>
+        <iframe class="iphone-screen" src="./" title="BYAMOND Vista iPhone"></iframe>
+    </div>
+</body>
+</html>
